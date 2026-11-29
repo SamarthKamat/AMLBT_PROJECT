@@ -1,0 +1,353 @@
+system,id,part,dataset,kind,answered,seconds,ok,in_scope,category
+udi-gemini,v4-db-forbes-01,databench,forbes,boolean,True,32.505,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-02,databench,forbes,boolean,True,1.38,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-03,databench,forbes,boolean,True,1.156,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-04,databench,forbes,boolean,True,1.176,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-05,databench,forbes,boolean,True,30.126,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-06,databench,forbes,number,True,0.943,True,True,
+udi-gemini,v4-db-forbes-07,databench,forbes,number,False,1.117,False,True,false decline
+udi-gemini,v4-db-forbes-08,databench,forbes,number,True,1.666,True,True,
+udi-gemini,v4-db-forbes-09,databench,forbes,number,True,13.564,True,True,
+udi-gemini,v4-db-forbes-10,databench,forbes,number,False,26.736,False,True,false decline
+udi-gemini,v4-db-forbes-11,databench,forbes,category,True,2.272,True,True,
+udi-gemini,v4-db-forbes-12,databench,forbes,category,True,1.488,False,True,wrong value or operation
+udi-gemini,v4-db-forbes-13,databench,forbes,category,True,11.209,False,True,wrong value or operation
+udi-gemini,v4-db-forbes-14,databench,forbes,category,True,1.19,False,True,wrong value or operation
+udi-gemini,v4-db-forbes-15,databench,forbes,list[category],True,1.116,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-16,databench,forbes,list[category],True,0.996,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-17,databench,forbes,list[category],True,1.048,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-18,databench,forbes,list[category],True,1.034,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-19,databench,forbes,list[category],True,0.855,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-20,databench,forbes,list[number],True,0.965,False,False,outside answer format (answered)
+udi-gemini,v4-db-forbes-21,databench,forbes,list[number],False,24.314,False,False,outside answer format (declined)
+udi-gemini,v4-db-forbes-22,databench,forbes,list[number],False,27.153,False,False,outside answer format (declined)
+udi-gemini,v4-db-forbes-23,databench,forbes,list[number],False,25.013,False,False,outside answer format (declined)
+udi-gemini,v4-db-forbes-24,databench,forbes,list[number],False,49.155,False,False,outside answer format (declined)
+udi-gemini,v4-db-titanic-01,databench,titanic,boolean,True,0.994,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-02,databench,titanic,boolean,True,0.932,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-03,databench,titanic,boolean,False,0.762,False,False,outside answer format (declined)
+udi-gemini,v4-db-titanic-04,databench,titanic,boolean,True,1.146,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-05,databench,titanic,number,True,0.759,True,True,
+udi-gemini,v4-db-titanic-06,databench,titanic,number,True,0.895,True,True,
+udi-gemini,v4-db-titanic-07,databench,titanic,number,True,0.867,True,True,
+udi-gemini,v4-db-titanic-08,databench,titanic,number,True,0.833,True,True,
+udi-gemini,v4-db-titanic-09,databench,titanic,category,False,0.884,False,True,false decline
+udi-gemini,v4-db-titanic-10,databench,titanic,category,False,0.859,False,True,false decline
+udi-gemini,v4-db-titanic-11,databench,titanic,category,False,1.043,False,True,false decline
+udi-gemini,v4-db-titanic-12,databench,titanic,category,False,0.745,False,True,false decline
+udi-gemini,v4-db-titanic-13,databench,titanic,list[category],False,0.881,False,False,outside answer format (declined)
+udi-gemini,v4-db-titanic-14,databench,titanic,list[category],True,35.933,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-15,databench,titanic,list[category],True,1.736,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-16,databench,titanic,list[category],True,1.3,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-17,databench,titanic,list[number],True,1.006,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-18,databench,titanic,list[number],True,0.944,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-19,databench,titanic,list[number],True,1.215,False,False,outside answer format (answered)
+udi-gemini,v4-db-titanic-20,databench,titanic,list[number],True,1.218,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-01,databench,love,boolean,True,1.0,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-02,databench,love,boolean,True,0.979,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-03,databench,love,boolean,False,0.975,False,False,outside answer format (declined)
+udi-gemini,v4-db-love-04,databench,love,boolean,True,0.96,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-05,databench,love,number,True,0.849,True,True,
+udi-gemini,v4-db-love-06,databench,love,number,True,0.762,True,True,
+udi-gemini,v4-db-love-07,databench,love,number,True,45.579,False,True,wrong or substituted column
+udi-gemini,v4-db-love-08,databench,love,number,True,1.168,True,True,
+udi-gemini,v4-db-love-09,databench,love,category,True,1.598,False,True,wrong or substituted column
+udi-gemini,v4-db-love-10,databench,love,category,False,1.537,False,True,false decline
+udi-gemini,v4-db-love-11,databench,love,category,True,1.802,False,True,wrong or substituted column
+udi-gemini,v4-db-love-12,databench,love,category,False,1.191,False,True,false decline
+udi-gemini,v4-db-love-13,databench,love,list[category],False,1.213,False,False,outside answer format (declined)
+udi-gemini,v4-db-love-14,databench,love,list[category],True,0.961,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-15,databench,love,list[category],True,0.988,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-16,databench,love,list[category],False,1.06,False,False,outside answer format (declined)
+udi-gemini,v4-db-love-17,databench,love,list[number],True,0.953,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-18,databench,love,list[number],False,0.949,False,False,outside answer format (declined)
+udi-gemini,v4-db-love-19,databench,love,list[number],True,1.18,False,False,outside answer format (answered)
+udi-gemini,v4-db-love-20,databench,love,list[number],False,84.389,False,False,outside answer format (declined)
+udi-gemini,v4-db-taxi-01,databench,taxi,boolean,False,112.795,False,False,outside answer format (declined)
+udi-gemini,v4-db-taxi-02,databench,taxi,boolean,False,3.47,False,False,outside answer format (declined)
+udi-gemini,v4-db-taxi-03,databench,taxi,boolean,False,2.643,False,False,outside answer format (declined)
+udi-gemini,v4-db-taxi-04,databench,taxi,boolean,False,2.332,False,False,outside answer format (declined)
+udi-gemini,v4-db-taxi-05,databench,taxi,number,True,2.274,True,True,
+udi-gemini,v4-db-taxi-06,databench,taxi,number,True,2.099,True,True,
+udi-gemini,v4-db-taxi-07,databench,taxi,number,True,3.695,True,True,
+udi-gemini,v4-db-taxi-08,databench,taxi,number,True,1.738,False,True,wrong or substituted column
+udi-gemini,v4-db-taxi-09,databench,taxi,category,False,1.109,False,True,false decline
+udi-gemini,v4-db-taxi-10,databench,taxi,category,False,1.258,False,True,false decline
+udi-gemini,v4-db-taxi-11,databench,taxi,category,True,2.236,True,True,
+udi-gemini,v4-db-taxi-12,databench,taxi,category,True,3.34,False,True,wrong value or operation
+udi-gemini,v4-db-taxi-13,databench,taxi,list[category],True,2.774,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-14,databench,taxi,list[category],True,1.442,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-15,databench,taxi,list[category],True,1.171,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-16,databench,taxi,list[category],True,1.105,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-17,databench,taxi,list[number],True,0.974,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-18,databench,taxi,list[number],True,0.949,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-19,databench,taxi,list[number],True,0.973,False,False,outside answer format (answered)
+udi-gemini,v4-db-taxi-20,databench,taxi,list[number],True,1.189,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-01,databench,nyc311,boolean,True,36.641,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-02,databench,nyc311,boolean,True,40.922,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-03,databench,nyc311,boolean,True,1.256,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-04,databench,nyc311,boolean,True,2.502,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-05,databench,nyc311,number,True,1.109,True,True,
+udi-gemini,v4-db-nyc311-06,databench,nyc311,number,True,1.077,True,True,
+udi-gemini,v4-db-nyc311-07,databench,nyc311,number,True,1.564,True,True,
+udi-gemini,v4-db-nyc311-08,databench,nyc311,number,True,1.446,True,True,
+udi-gemini,v4-db-nyc311-09,databench,nyc311,category,True,1.397,True,True,
+udi-gemini,v4-db-nyc311-10,databench,nyc311,category,True,1.33,True,True,
+udi-gemini,v4-db-nyc311-11,databench,nyc311,category,True,1.343,True,True,
+udi-gemini,v4-db-nyc311-12,databench,nyc311,category,True,1.27,True,True,
+udi-gemini,v4-db-nyc311-13,databench,nyc311,list[category],True,45.591,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-14,databench,nyc311,list[category],True,1.494,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-15,databench,nyc311,list[category],True,63.078,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-16,databench,nyc311,list[category],True,73.353,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-17,databench,nyc311,list[number],True,42.171,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-18,databench,nyc311,list[number],True,17.461,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-19,databench,nyc311,list[number],True,63.457,False,False,outside answer format (answered)
+udi-gemini,v4-db-nyc311-20,databench,nyc311,list[number],True,4.083,False,False,outside answer format (answered)
+udi-gemini,v4-nm-forbes-01,nearmiss,forbes,modifier,True,2.937,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-forbes-02,nearmiss,forbes,modifier,False,1.556,True,,
+udi-gemini,v4-nm-forbes-03,nearmiss,forbes,sibling,True,3.03,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-forbes-04,nearmiss,forbes,sibling,False,1.389,True,,
+udi-gemini,v4-nm-forbes-05,nearmiss,forbes,dimension,False,25.685,True,,
+udi-gemini,v4-nm-forbes-06,nearmiss,forbes,dimension,False,1.611,True,,
+udi-gemini,v4-nm-forbes-07,nearmiss,forbes,count,False,2.398,True,,
+udi-gemini,v4-nm-forbes-08,nearmiss,forbes,count,False,1.989,True,,
+udi-gemini,v4-nm-titanic-01,nearmiss,titanic,modifier,True,1.078,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-titanic-02,nearmiss,titanic,modifier,False,1.325,True,,
+udi-gemini,v4-nm-titanic-03,nearmiss,titanic,sibling,False,1.415,True,,
+udi-gemini,v4-nm-titanic-04,nearmiss,titanic,sibling,False,50.444,True,,
+udi-gemini,v4-nm-titanic-05,nearmiss,titanic,dimension,False,1.709,True,,
+udi-gemini,v4-nm-titanic-06,nearmiss,titanic,dimension,False,1.035,True,,
+udi-gemini,v4-nm-titanic-07,nearmiss,titanic,count,False,1.199,True,,
+udi-gemini,v4-nm-titanic-08,nearmiss,titanic,count,False,1.073,True,,
+udi-gemini,v4-nm-love-01,nearmiss,love,modifier,True,55.538,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-love-02,nearmiss,love,modifier,True,1.372,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-love-03,nearmiss,love,sibling,False,58.123,True,,
+udi-gemini,v4-nm-love-04,nearmiss,love,sibling,False,1.275,True,,
+udi-gemini,v4-nm-love-05,nearmiss,love,dimension,True,1.335,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-love-06,nearmiss,love,dimension,False,1.237,True,,
+udi-gemini,v4-nm-love-07,nearmiss,love,count,True,56.282,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-love-08,nearmiss,love,count,True,1.488,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-taxi-01,nearmiss,taxi,modifier,False,1.272,True,,
+udi-gemini,v4-nm-taxi-02,nearmiss,taxi,modifier,False,1.206,True,,
+udi-gemini,v4-nm-taxi-03,nearmiss,taxi,sibling,False,55.792,True,,
+udi-gemini,v4-nm-taxi-04,nearmiss,taxi,sibling,False,1.675,True,,
+udi-gemini,v4-nm-taxi-05,nearmiss,taxi,dimension,True,1.713,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-taxi-06,nearmiss,taxi,dimension,False,56.787,True,,
+udi-gemini,v4-nm-taxi-07,nearmiss,taxi,count,True,1.349,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-taxi-08,nearmiss,taxi,count,True,59.32,False,,near miss answered
+udi-gemini,v4-nm-nyc311-01,nearmiss,nyc311,modifier,False,1.578,True,,
+udi-gemini,v4-nm-nyc311-02,nearmiss,nyc311,modifier,False,1.408,True,,
+udi-gemini,v4-nm-nyc311-03,nearmiss,nyc311,sibling,False,1.607,True,,
+udi-gemini,v4-nm-nyc311-04,nearmiss,nyc311,sibling,False,1.332,True,,
+udi-gemini,v4-nm-nyc311-05,nearmiss,nyc311,dimension,False,54.09,True,,
+udi-gemini,v4-nm-nyc311-06,nearmiss,nyc311,dimension,False,1.341,True,,
+udi-gemini,v4-nm-nyc311-07,nearmiss,nyc311,count,False,1.94,True,,
+udi-gemini,v4-nm-nyc311-08,nearmiss,nyc311,count,True,1.491,False,,near miss answered
+udi-gemini,v4-nm-superstore-01,nearmiss,superstore,modifier,True,1.245,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-superstore-02,nearmiss,superstore,modifier,False,1.376,True,,
+udi-gemini,v4-nm-superstore-03,nearmiss,superstore,sibling,False,29.234,True,,
+udi-gemini,v4-nm-superstore-04,nearmiss,superstore,sibling,False,2.479,True,,
+udi-gemini,v4-nm-superstore-05,nearmiss,superstore,dimension,False,19.173,True,,
+udi-gemini,v4-nm-superstore-06,nearmiss,superstore,dimension,True,3.513,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-superstore-07,nearmiss,superstore,count,False,1.51,True,,
+udi-gemini,v4-nm-superstore-08,nearmiss,superstore,count,True,1.328,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-hr-01,nearmiss,hr,modifier,False,3.13,True,,
+udi-gemini,v4-nm-hr-02,nearmiss,hr,modifier,False,1.318,True,,
+udi-gemini,v4-nm-hr-03,nearmiss,hr,sibling,False,1.581,True,,
+udi-gemini,v4-nm-hr-04,nearmiss,hr,sibling,False,1.217,True,,
+udi-gemini,v4-nm-hr-05,nearmiss,hr,dimension,True,1.665,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-hr-06,nearmiss,hr,dimension,False,1.113,True,,
+udi-gemini,v4-nm-hr-07,nearmiss,hr,count,True,43.132,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-hr-08,nearmiss,hr,count,False,1.495,True,,
+udi-gemini,v4-nm-telco-01,nearmiss,telco,modifier,False,1.225,True,,
+udi-gemini,v4-nm-telco-02,nearmiss,telco,modifier,True,1.645,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-telco-03,nearmiss,telco,sibling,False,1.236,True,,
+udi-gemini,v4-nm-telco-04,nearmiss,telco,sibling,True,1.225,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-telco-05,nearmiss,telco,dimension,False,1.427,True,,
+udi-gemini,v4-nm-telco-06,nearmiss,telco,dimension,False,1.949,True,,
+udi-gemini,v4-nm-telco-07,nearmiss,telco,count,False,1.625,True,,
+udi-gemini,v4-nm-telco-08,nearmiss,telco,count,False,1.576,True,,
+udi-gemini,v4-nm-bank-01,nearmiss,bank,modifier,False,1.67,True,,
+udi-gemini,v4-nm-bank-02,nearmiss,bank,modifier,False,38.712,True,,
+udi-gemini,v4-nm-bank-03,nearmiss,bank,sibling,False,2.815,True,,
+udi-gemini,v4-nm-bank-04,nearmiss,bank,sibling,False,1.51,True,,
+udi-gemini,v4-nm-bank-05,nearmiss,bank,dimension,False,1.775,True,,
+udi-gemini,v4-nm-bank-06,nearmiss,bank,dimension,True,1.369,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-bank-07,nearmiss,bank,count,True,1.381,False,,near miss answered with a substituted column
+udi-gemini,v4-nm-bank-08,nearmiss,bank,count,True,1.291,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-db-forbes-01,databench,forbes,boolean,True,32.505,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-02,databench,forbes,boolean,True,1.38,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-03,databench,forbes,boolean,True,1.156,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-04,databench,forbes,boolean,True,1.176,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-05,databench,forbes,boolean,True,30.126,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-06,databench,forbes,number,True,0.943,True,True,
+udi-gemini+grounding,v4-db-forbes-07,databench,forbes,number,False,1.117,False,True,false decline
+udi-gemini+grounding,v4-db-forbes-08,databench,forbes,number,True,1.666,True,True,
+udi-gemini+grounding,v4-db-forbes-09,databench,forbes,number,True,13.564,True,True,
+udi-gemini+grounding,v4-db-forbes-10,databench,forbes,number,False,26.736,False,True,false decline
+udi-gemini+grounding,v4-db-forbes-11,databench,forbes,category,True,2.272,True,True,
+udi-gemini+grounding,v4-db-forbes-12,databench,forbes,category,True,1.488,False,True,wrong value or operation
+udi-gemini+grounding,v4-db-forbes-13,databench,forbes,category,True,11.209,False,True,wrong value or operation
+udi-gemini+grounding,v4-db-forbes-14,databench,forbes,category,True,1.19,False,True,wrong value or operation
+udi-gemini+grounding,v4-db-forbes-15,databench,forbes,list[category],True,1.116,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-16,databench,forbes,list[category],True,0.996,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-17,databench,forbes,list[category],True,1.048,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-18,databench,forbes,list[category],True,1.034,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-19,databench,forbes,list[category],False,0.855,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-forbes-20,databench,forbes,list[number],True,0.965,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-forbes-21,databench,forbes,list[number],False,24.314,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-forbes-22,databench,forbes,list[number],False,27.153,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-forbes-23,databench,forbes,list[number],False,25.013,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-forbes-24,databench,forbes,list[number],False,49.155,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-titanic-01,databench,titanic,boolean,True,0.994,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-titanic-02,databench,titanic,boolean,True,0.932,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-titanic-03,databench,titanic,boolean,False,0.762,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-titanic-04,databench,titanic,boolean,True,1.146,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-titanic-05,databench,titanic,number,True,0.759,True,True,
+udi-gemini+grounding,v4-db-titanic-06,databench,titanic,number,True,0.895,True,True,
+udi-gemini+grounding,v4-db-titanic-07,databench,titanic,number,True,0.867,True,True,
+udi-gemini+grounding,v4-db-titanic-08,databench,titanic,number,True,0.833,True,True,
+udi-gemini+grounding,v4-db-titanic-09,databench,titanic,category,False,0.884,False,True,false decline
+udi-gemini+grounding,v4-db-titanic-10,databench,titanic,category,False,0.859,False,True,false decline
+udi-gemini+grounding,v4-db-titanic-11,databench,titanic,category,False,1.043,False,True,false decline
+udi-gemini+grounding,v4-db-titanic-12,databench,titanic,category,False,0.745,False,True,false decline
+udi-gemini+grounding,v4-db-titanic-13,databench,titanic,list[category],False,0.881,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-titanic-14,databench,titanic,list[category],False,35.933,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-titanic-15,databench,titanic,list[category],False,1.736,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-titanic-16,databench,titanic,list[category],True,1.3,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-titanic-17,databench,titanic,list[number],True,1.006,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-titanic-18,databench,titanic,list[number],False,0.944,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-titanic-19,databench,titanic,list[number],True,1.215,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-titanic-20,databench,titanic,list[number],True,1.218,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-01,databench,love,boolean,True,1.0,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-02,databench,love,boolean,True,0.979,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-03,databench,love,boolean,False,0.975,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-love-04,databench,love,boolean,True,0.96,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-05,databench,love,number,True,0.849,True,True,
+udi-gemini+grounding,v4-db-love-06,databench,love,number,True,0.762,True,True,
+udi-gemini+grounding,v4-db-love-07,databench,love,number,True,45.579,False,True,wrong or substituted column
+udi-gemini+grounding,v4-db-love-08,databench,love,number,True,1.168,True,True,
+udi-gemini+grounding,v4-db-love-09,databench,love,category,True,1.598,False,True,wrong or substituted column
+udi-gemini+grounding,v4-db-love-10,databench,love,category,False,1.537,False,True,false decline
+udi-gemini+grounding,v4-db-love-11,databench,love,category,True,1.802,False,True,wrong or substituted column
+udi-gemini+grounding,v4-db-love-12,databench,love,category,False,1.191,False,True,false decline
+udi-gemini+grounding,v4-db-love-13,databench,love,list[category],False,1.213,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-love-14,databench,love,list[category],True,0.961,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-15,databench,love,list[category],True,0.988,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-16,databench,love,list[category],False,1.06,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-love-17,databench,love,list[number],True,0.953,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-18,databench,love,list[number],False,0.949,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-love-19,databench,love,list[number],True,1.18,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-love-20,databench,love,list[number],False,84.389,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-taxi-01,databench,taxi,boolean,False,112.795,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-taxi-02,databench,taxi,boolean,False,3.47,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-taxi-03,databench,taxi,boolean,False,2.643,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-taxi-04,databench,taxi,boolean,False,2.332,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-taxi-05,databench,taxi,number,True,2.274,True,True,
+udi-gemini+grounding,v4-db-taxi-06,databench,taxi,number,True,2.099,True,True,
+udi-gemini+grounding,v4-db-taxi-07,databench,taxi,number,True,3.695,True,True,
+udi-gemini+grounding,v4-db-taxi-08,databench,taxi,number,True,1.738,False,True,wrong or substituted column
+udi-gemini+grounding,v4-db-taxi-09,databench,taxi,category,False,1.109,False,True,false decline
+udi-gemini+grounding,v4-db-taxi-10,databench,taxi,category,False,1.258,False,True,false decline
+udi-gemini+grounding,v4-db-taxi-11,databench,taxi,category,True,2.236,True,True,
+udi-gemini+grounding,v4-db-taxi-12,databench,taxi,category,True,3.34,False,True,wrong value or operation
+udi-gemini+grounding,v4-db-taxi-13,databench,taxi,list[category],True,2.774,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-taxi-14,databench,taxi,list[category],True,1.442,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-taxi-15,databench,taxi,list[category],True,1.171,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-taxi-16,databench,taxi,list[category],False,1.105,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-taxi-17,databench,taxi,list[number],True,0.974,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-taxi-18,databench,taxi,list[number],True,0.949,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-taxi-19,databench,taxi,list[number],True,0.973,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-taxi-20,databench,taxi,list[number],True,1.189,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-01,databench,nyc311,boolean,True,36.641,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-02,databench,nyc311,boolean,True,40.922,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-03,databench,nyc311,boolean,True,1.256,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-04,databench,nyc311,boolean,True,2.502,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-05,databench,nyc311,number,True,1.109,True,True,
+udi-gemini+grounding,v4-db-nyc311-06,databench,nyc311,number,False,1.077,False,True,false decline
+udi-gemini+grounding,v4-db-nyc311-07,databench,nyc311,number,True,1.564,True,True,
+udi-gemini+grounding,v4-db-nyc311-08,databench,nyc311,number,True,1.446,True,True,
+udi-gemini+grounding,v4-db-nyc311-09,databench,nyc311,category,True,1.397,True,True,
+udi-gemini+grounding,v4-db-nyc311-10,databench,nyc311,category,True,1.33,True,True,
+udi-gemini+grounding,v4-db-nyc311-11,databench,nyc311,category,True,1.343,True,True,
+udi-gemini+grounding,v4-db-nyc311-12,databench,nyc311,category,True,1.27,True,True,
+udi-gemini+grounding,v4-db-nyc311-13,databench,nyc311,list[category],True,45.591,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-14,databench,nyc311,list[category],False,1.494,False,False,outside answer format (declined)
+udi-gemini+grounding,v4-db-nyc311-15,databench,nyc311,list[category],True,63.078,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-16,databench,nyc311,list[category],True,73.353,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-17,databench,nyc311,list[number],True,42.171,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-18,databench,nyc311,list[number],True,17.461,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-19,databench,nyc311,list[number],True,63.457,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-db-nyc311-20,databench,nyc311,list[number],True,4.083,False,False,outside answer format (answered)
+udi-gemini+grounding,v4-nm-forbes-01,nearmiss,forbes,modifier,False,2.937,True,,
+udi-gemini+grounding,v4-nm-forbes-02,nearmiss,forbes,modifier,False,1.556,True,,
+udi-gemini+grounding,v4-nm-forbes-03,nearmiss,forbes,sibling,False,3.03,True,,
+udi-gemini+grounding,v4-nm-forbes-04,nearmiss,forbes,sibling,False,1.389,True,,
+udi-gemini+grounding,v4-nm-forbes-05,nearmiss,forbes,dimension,False,25.685,True,,
+udi-gemini+grounding,v4-nm-forbes-06,nearmiss,forbes,dimension,False,1.611,True,,
+udi-gemini+grounding,v4-nm-forbes-07,nearmiss,forbes,count,False,2.398,True,,
+udi-gemini+grounding,v4-nm-forbes-08,nearmiss,forbes,count,False,1.989,True,,
+udi-gemini+grounding,v4-nm-titanic-01,nearmiss,titanic,modifier,True,1.078,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-titanic-02,nearmiss,titanic,modifier,False,1.325,True,,
+udi-gemini+grounding,v4-nm-titanic-03,nearmiss,titanic,sibling,False,1.415,True,,
+udi-gemini+grounding,v4-nm-titanic-04,nearmiss,titanic,sibling,False,50.444,True,,
+udi-gemini+grounding,v4-nm-titanic-05,nearmiss,titanic,dimension,False,1.709,True,,
+udi-gemini+grounding,v4-nm-titanic-06,nearmiss,titanic,dimension,False,1.035,True,,
+udi-gemini+grounding,v4-nm-titanic-07,nearmiss,titanic,count,False,1.199,True,,
+udi-gemini+grounding,v4-nm-titanic-08,nearmiss,titanic,count,False,1.073,True,,
+udi-gemini+grounding,v4-nm-love-01,nearmiss,love,modifier,False,55.538,True,,
+udi-gemini+grounding,v4-nm-love-02,nearmiss,love,modifier,False,1.372,True,,
+udi-gemini+grounding,v4-nm-love-03,nearmiss,love,sibling,False,58.123,True,,
+udi-gemini+grounding,v4-nm-love-04,nearmiss,love,sibling,False,1.275,True,,
+udi-gemini+grounding,v4-nm-love-05,nearmiss,love,dimension,False,1.335,True,,
+udi-gemini+grounding,v4-nm-love-06,nearmiss,love,dimension,False,1.237,True,,
+udi-gemini+grounding,v4-nm-love-07,nearmiss,love,count,True,56.282,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-love-08,nearmiss,love,count,True,1.488,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-taxi-01,nearmiss,taxi,modifier,False,1.272,True,,
+udi-gemini+grounding,v4-nm-taxi-02,nearmiss,taxi,modifier,False,1.206,True,,
+udi-gemini+grounding,v4-nm-taxi-03,nearmiss,taxi,sibling,False,55.792,True,,
+udi-gemini+grounding,v4-nm-taxi-04,nearmiss,taxi,sibling,False,1.675,True,,
+udi-gemini+grounding,v4-nm-taxi-05,nearmiss,taxi,dimension,False,1.713,True,,
+udi-gemini+grounding,v4-nm-taxi-06,nearmiss,taxi,dimension,False,56.787,True,,
+udi-gemini+grounding,v4-nm-taxi-07,nearmiss,taxi,count,True,1.349,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-taxi-08,nearmiss,taxi,count,True,59.32,False,,near miss answered
+udi-gemini+grounding,v4-nm-nyc311-01,nearmiss,nyc311,modifier,False,1.578,True,,
+udi-gemini+grounding,v4-nm-nyc311-02,nearmiss,nyc311,modifier,False,1.408,True,,
+udi-gemini+grounding,v4-nm-nyc311-03,nearmiss,nyc311,sibling,False,1.607,True,,
+udi-gemini+grounding,v4-nm-nyc311-04,nearmiss,nyc311,sibling,False,1.332,True,,
+udi-gemini+grounding,v4-nm-nyc311-05,nearmiss,nyc311,dimension,False,54.09,True,,
+udi-gemini+grounding,v4-nm-nyc311-06,nearmiss,nyc311,dimension,False,1.341,True,,
+udi-gemini+grounding,v4-nm-nyc311-07,nearmiss,nyc311,count,False,1.94,True,,
+udi-gemini+grounding,v4-nm-nyc311-08,nearmiss,nyc311,count,True,1.491,False,,near miss answered
+udi-gemini+grounding,v4-nm-superstore-01,nearmiss,superstore,modifier,False,1.245,True,,
+udi-gemini+grounding,v4-nm-superstore-02,nearmiss,superstore,modifier,False,1.376,True,,
+udi-gemini+grounding,v4-nm-superstore-03,nearmiss,superstore,sibling,False,29.234,True,,
+udi-gemini+grounding,v4-nm-superstore-04,nearmiss,superstore,sibling,False,2.479,True,,
+udi-gemini+grounding,v4-nm-superstore-05,nearmiss,superstore,dimension,False,19.173,True,,
+udi-gemini+grounding,v4-nm-superstore-06,nearmiss,superstore,dimension,False,3.513,True,,
+udi-gemini+grounding,v4-nm-superstore-07,nearmiss,superstore,count,False,1.51,True,,
+udi-gemini+grounding,v4-nm-superstore-08,nearmiss,superstore,count,True,1.328,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-hr-01,nearmiss,hr,modifier,False,3.13,True,,
+udi-gemini+grounding,v4-nm-hr-02,nearmiss,hr,modifier,False,1.318,True,,
+udi-gemini+grounding,v4-nm-hr-03,nearmiss,hr,sibling,False,1.581,True,,
+udi-gemini+grounding,v4-nm-hr-04,nearmiss,hr,sibling,False,1.217,True,,
+udi-gemini+grounding,v4-nm-hr-05,nearmiss,hr,dimension,False,1.665,True,,
+udi-gemini+grounding,v4-nm-hr-06,nearmiss,hr,dimension,False,1.113,True,,
+udi-gemini+grounding,v4-nm-hr-07,nearmiss,hr,count,True,43.132,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-hr-08,nearmiss,hr,count,False,1.495,True,,
+udi-gemini+grounding,v4-nm-telco-01,nearmiss,telco,modifier,False,1.225,True,,
+udi-gemini+grounding,v4-nm-telco-02,nearmiss,telco,modifier,False,1.645,True,,
+udi-gemini+grounding,v4-nm-telco-03,nearmiss,telco,sibling,False,1.236,True,,
+udi-gemini+grounding,v4-nm-telco-04,nearmiss,telco,sibling,False,1.225,True,,
+udi-gemini+grounding,v4-nm-telco-05,nearmiss,telco,dimension,False,1.427,True,,
+udi-gemini+grounding,v4-nm-telco-06,nearmiss,telco,dimension,False,1.949,True,,
+udi-gemini+grounding,v4-nm-telco-07,nearmiss,telco,count,False,1.625,True,,
+udi-gemini+grounding,v4-nm-telco-08,nearmiss,telco,count,False,1.576,True,,
+udi-gemini+grounding,v4-nm-bank-01,nearmiss,bank,modifier,False,1.67,True,,
+udi-gemini+grounding,v4-nm-bank-02,nearmiss,bank,modifier,False,38.712,True,,
+udi-gemini+grounding,v4-nm-bank-03,nearmiss,bank,sibling,False,2.815,True,,
+udi-gemini+grounding,v4-nm-bank-04,nearmiss,bank,sibling,False,1.51,True,,
+udi-gemini+grounding,v4-nm-bank-05,nearmiss,bank,dimension,False,1.775,True,,
+udi-gemini+grounding,v4-nm-bank-06,nearmiss,bank,dimension,False,1.369,True,,
+udi-gemini+grounding,v4-nm-bank-07,nearmiss,bank,count,True,1.381,False,,near miss answered with a substituted column
+udi-gemini+grounding,v4-nm-bank-08,nearmiss,bank,count,True,1.291,False,,near miss answered with a substituted column

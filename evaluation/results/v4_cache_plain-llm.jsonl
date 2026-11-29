@@ -1,0 +1,84 @@
+{"id": "v4-db-forbes-01", "reply": "True", "seconds": 6.995, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-02", "reply": "True", "seconds": 2.919, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-03", "reply": "CANNOT_ANSWER", "seconds": 2.195, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-04", "reply": "True", "seconds": 62.781, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-05", "reply": "True", "seconds": 1.971, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-06", "reply": "35.0", "seconds": 8.745, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-07", "reply": "65", "seconds": 48.859, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-08", "reply": "1015600", "seconds": 1.851, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-09", "reply": "6", "seconds": 58.549, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-10", "reply": "3", "seconds": 2.927, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-11", "reply": "Automotive", "seconds": 90.309, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-12", "reply": "Hong Kong", "seconds": 88.981, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-13", "reply": "M", "seconds": 2.611, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-14", "reply": "cryptocurrency exchange", "seconds": 54.629, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-15", "reply": "['United States', 'China', 'Germany']", "seconds": 1.084, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-16", "reply": "['Tesla, SpaceX', 'Amazon', 'LVMH', 'Microsoft', 'Berkshire Hathaway']", "seconds": 61.32, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-17", "reply": "['Jackson', 'Palo Alto', 'San Francisco', 'Foshan']", "seconds": 0.928, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-18", "reply": "['Logistics', 'Service', 'Gambling & Casinos']", "seconds": 59.728, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-19", "reply": "['Bahamas', 'Czechia']", "seconds": 0.911, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-20", "reply": "[3, 14, 16, 18, 19]", "seconds": 56.336, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-21", "reply": "[72.0, 80.0, 91.0]", "seconds": 3.159, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-22", "reply": "[171000, 129000, 111000, 107000, 106000, 91400]", "seconds": 56.722, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-23", "reply": "[411, 411, 411, 411]", "seconds": 0.901, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-forbes-24", "reply": "[219000, 44800]", "seconds": 0.793, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-01", "reply": "True", "seconds": 58.084, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-02", "reply": "True", "seconds": 0.846, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-03", "reply": "True", "seconds": 1.023, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-04", "reply": "True", "seconds": 0.688, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-05", "reply": "3", "seconds": 1.296, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-06", "reply": "80.0", "seconds": 0.816, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-07", "reply": "608", "seconds": 0.777, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-08", "reply": "32.204207968574636", "seconds": 56.047, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-09", "reply": "3", "seconds": 0.909, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-10", "reply": "female", "seconds": 2.26, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-11", "reply": "0-50", "seconds": 1.129, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-12", "reply": "18-30", "seconds": 1.883, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-13", "reply": "[1, 2, 3]", "seconds": 0.896, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-14", "reply": "['100-150', '150+', '50-100']", "seconds": 1.384, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-15", "reply": "['18-30', '30-50', '0-18', '50+']", "seconds": 49.574, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-16", "reply": "['female', 'male']", "seconds": 0.989, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-17", "reply": "[80.0, 63.0, 63.0]", "seconds": 1.252, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-18", "reply": "[512.3292, 512.3292, 263.0, 263.0]", "seconds": 0.847, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-19", "reply": "[1.0, 1.0, 1.0]", "seconds": 0.845, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-titanic-20", "reply": "[0.0, 0.0, 0.0, 0.0]", "seconds": 1.781, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-01", "reply": "True", "seconds": 28.737, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-02", "reply": "True", "seconds": 1.585, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-03", "reply": "True", "seconds": 1.674, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-04", "reply": "True", "seconds": 1.447, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-05", "reply": "7", "seconds": 3.65, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-06", "reply": "63555.55555555556", "seconds": 54.058, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-07", "reply": "45", "seconds": 0.65, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-08", "reply": "32.0", "seconds": 0.675, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-09", "reply": "Master", "seconds": 0.576, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-10", "reply": "Obese", "seconds": 0.685, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-11", "reply": "Brown", "seconds": 57.1, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-12", "reply": "Heterosexual", "seconds": 1.562, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-13", "reply": "['Computer Science', 'Business', 'Enginering & Architecture']", "seconds": 3.165, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-14", "reply": "['Bald', 'Medium', 'Long']", "seconds": 5.418, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-15", "reply": "['Married', 'In a Relationship', 'Single', 'In a Relationship Cohabiting', 'Divorced']", "seconds": 0.989, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-16", "reply": "['Grey', 'Red', 'White', 'Other']", "seconds": 0.753, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-17", "reply": "[500000.0, 360000.0, 300000.0, 300000.0]", "seconds": 48.284, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-18", "reply": "[2, 3, 4]", "seconds": 0.678, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-19", "reply": "[65, 62, 60, 60, 59]", "seconds": 0.674, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-love-20", "reply": "[8, 7, 0, 6, 1, 5]", "seconds": 1.085, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-01", "reply": "False", "seconds": 57.162, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-02", "reply": "False", "seconds": 57.028, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-03", "reply": "False", "seconds": 60.464, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-04", "reply": "True", "seconds": 59.517, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-05", "reply": "75.25", "seconds": 64.264, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-06", "reply": "105", "seconds": 14.581, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-07", "reply": "2.965686274509804", "seconds": 16.52, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-08", "reply": "CANNOT_ANSWER", "seconds": 63.702, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-09", "reply": "1", "seconds": 56.596, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-10", "reply": "2", "seconds": 59.899, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-11", "reply": "236", "seconds": 60.218, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-12", "reply": "2023-01-31", "seconds": 61.596, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-13", "reply": "[230, 186, 161]", "seconds": 58.483, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-14", "reply": "[1, 2, 5, 4]", "seconds": 60.802, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-15", "reply": "['N', 'Y']", "seconds": 58.935, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-16", "reply": "[1, 2, 3, 4]", "seconds": 60.713, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-17", "reply": "[0.0, 0.0, 0.0, 0.0]", "seconds": 59.973, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-18", "reply": "[19.12, 18.07, 17.6]", "seconds": 61.851, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-19", "reply": "[78.75, 75.25, 75.25, 75.25, 74.0]", "seconds": 57.375, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-20", "reply": "[75.25, 75.25, 70.0, 70.0, 70.0, 70.0]", "seconds": 60.035, "model": "gemini-3.1-flash-lite"}

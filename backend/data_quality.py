@@ -11,6 +11,7 @@ Nothing is changed silently: clean_dataset() applies only the actions the user s
 counts, and the session keeps the original so the cleaning can be reverted.
 """
 from __future__ import annotations
+import difflib
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -54,6 +55,48 @@ def category_variants(s: pd.Series) -> List[Dict[str, Any]]:
             members.sort(key=lambda m: -m[1])
             out.append({"canonical": members[0][0], "variants": [m[0] for m in members[1:]], "rows_affected": sum(m[1] for m in members[1:])})
     return out
+
+
+def _one_edit(a: str, b: str) -> bool:
+    """True when b is reached from a by one substitution, insertion, deletion or adjacent swap."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1 and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[i:] == b[i + 1:]
+
+
+def label_typos(s: pd.Series) -> Dict[str, Any]:
+    """Likely misspellings: a rare label (under 1% of rows) one edit away from a label at least
+    ten times as frequent ('Sakes' next to 'Sales'). Returns {'groups': [...], 'mask': rows affected}."""
+    nn = s.dropna()
+    empty = {"groups": [], "mask": pd.Series(False, index=s.index)}
+    if nn.empty or pd.api.types.is_numeric_dtype(s):
+        return empty
+    vc = nn.astype(str).value_counts()
+    if len(vc) > 300 or len(vc) < 2:
+        return empty
+    n = len(nn)
+    frequent = [(v, c) for v, c in vc.items() if c >= max(10, 0.01 * n)]
+    groups, rare_labels = [], []
+    for val, cnt in vc.items():
+        if cnt >= 0.01 * n or len(val) < 4:
+            continue
+        for fv, fc in frequent:
+            if fc < 10 * cnt or _canon(fv) == _canon(val) or abs(len(fv) - len(val)) > 1:
+                continue
+            if _one_edit(_canon(val), _canon(fv)):
+                groups.append({"canonical": fv, "variant": val, "rows_affected": int(cnt)})
+                rare_labels.append(val)
+                break
+    mask = s.astype(str).isin(rare_labels) & s.notna()
+    return {"groups": groups, "mask": mask}
 
 
 def _non_negative(name: str, sem: str) -> bool:
@@ -156,7 +199,17 @@ def assess_quality(df: pd.DataFrame, profile: Dict[str, Any], semantics: Dict[st
         issues.append({"dimension": "uniqueness", "severity": "high" if dup_rows / n > 0.02 else "medium", "columns": [], "affected": dup_rows,
                        "affected_%": dup_rows / n * 100, "issue": f"{dup_rows:,} exact duplicate rows ({dup_rows / n:.1%}).",
                        "recommendation": "Remove exact duplicates; they double-count records and leak between train and test splits.", "treatment": "drop_duplicates"})
-    key_dups = 0
+    # near duplicates: rows that repeat once identifier columns are ignored (the same record re-entered under a new id)
+    id_cols = [c["name"] for c in profile["columns"] if c["role"] == "identifier"]
+    near_mask = pd.Series(False, index=df.index)
+    if id_cols and len(id_cols) < len(df.columns):
+        near_mask = df.drop(columns=id_cols).duplicated() & ~df.duplicated()
+        k = int(near_mask.sum())
+        if k:
+            issues.append({"dimension": "uniqueness", "severity": "medium" if k / n > 0.01 else "low", "columns": id_cols, "affected": k, "affected_%": k / n * 100,
+                           "issue": f"{k:,} row(s) repeat another row in every column except the identifier ({', '.join(id_cols)}).",
+                           "recommendation": "Check whether these are the same record entered twice under different ids.", "treatment": None})
+    key_dups = int(near_mask.sum())
     for c in profile["columns"]:
         if c["role"] == "identifier" and c["unique_values"] < n - c["missing"] and c["unique_values"] > 0.9 * n:
             k = int(df[c["name"]].dropna().duplicated().sum())
@@ -187,6 +240,18 @@ def assess_quality(df: pd.DataFrame, profile: Dict[str, Any], semantics: Dict[st
     # ---- consistency
     inconsistent = 0
     variants_by_col: Dict[str, List[Dict[str, Any]]] = {}
+    typo_masks: Dict[str, pd.Series] = {}
+    for c in df.columns:
+        if roles.get(c) in ("categorical", "binary"):
+            t = label_typos(df[c])
+            if t["groups"]:
+                typo_masks[c] = t["mask"]
+                k = int(t["mask"].sum())
+                inconsistent += k
+                ex = "; ".join(f"{g['variant']!r} → {g['canonical']!r}" for g in t["groups"][:3])
+                issues.append({"dimension": "consistency", "severity": "low", "columns": [c], "affected": k, "affected_%": k / n * 100,
+                               "issue": f"'{c}' has {len(t['groups'])} rare label(s) that look like misspellings ({ex}).",
+                               "recommendation": f"Review these '{c}' labels; merge them only if they are typing errors.", "treatment": None})
     for c in df.columns:
         if roles.get(c) in ("categorical", "binary", "identifier", "text"):
             v = category_variants(df[c])
@@ -253,7 +318,7 @@ def assess_quality(df: pd.DataFrame, profile: Dict[str, Any], semantics: Dict[st
                f"{sum(1 for i in issues if i['severity'] == 'low')} low severity. Weakest dimension: {min(dims, key=dims.get)} ({min(dims.values()):.1f}).")
     return {"score": score, "grade": _grade(score), "dimensions": dims, "defect_rates": rates, "weights": WEIGHTS, "sensitivity": SENSITIVITY,
             "issues": issues, "columns": column_rows, "rows": n, "columns_count": p, "missing_cells": missing_cells, "duplicate_rows": dup_rows,
-            "summary": summary, "_variants": variants_by_col, "_invalid": invalid_masks}
+            "summary": summary, "_variants": variants_by_col, "_invalid": invalid_masks, "_typos": typo_masks, "_near_duplicates": near_mask}
 
 
 def clean_dataset(df: pd.DataFrame, profile: Dict[str, Any], semantics: Dict[str, Dict[str, Any]],

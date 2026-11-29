@@ -1,0 +1,501 @@
+{
+  "false_alarms_on_unmodified_tables": {
+    "Superstore": {
+      "rows": 1000,
+      "seen_while_designing": true,
+      "outlier_cells_per_1k_rows": 33.0,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 0.0,
+      "typo_examples": []
+    },
+    "IBM HR": {
+      "rows": 1470,
+      "seen_while_designing": true,
+      "outlier_cells_per_1k_rows": 34.69,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 0.0,
+      "typo_examples": []
+    },
+    "Telco": {
+      "rows": 7043,
+      "seen_while_designing": true,
+      "outlier_cells_per_1k_rows": 0.0,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 3.12,
+      "typo_examples": []
+    },
+    "Bank": {
+      "rows": 41188,
+      "seen_while_designing": true,
+      "outlier_cells_per_1k_rows": 51.98,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.29,
+      "near_duplicate_rows_per_1k": 0.0,
+      "typo_examples": []
+    },
+    "Forbes": {
+      "rows": 2668,
+      "seen_while_designing": false,
+      "outlier_cells_per_1k_rows": 54.35,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 13.49,
+      "typo_rows_per_1k": 0.75,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 0.0,
+      "typo_examples": [
+        "Inventor",
+        "Co-Founder"
+      ]
+    },
+    "Titanic": {
+      "rows": 887,
+      "seen_while_designing": false,
+      "outlier_cells_per_1k_rows": 59.75,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 83.43,
+      "typo_examples": []
+    },
+    "Love": {
+      "rows": 373,
+      "seen_while_designing": false,
+      "outlier_cells_per_1k_rows": 166.22,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 0.0,
+      "typo_examples": []
+    },
+    "Taxi": {
+      "rows": 100000,
+      "seen_while_designing": false,
+      "outlier_cells_per_1k_rows": 38.38,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 0.0,
+      "typo_rows_per_1k": 0.0,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 0.0,
+      "typo_examples": []
+    },
+    "NYC 311": {
+      "rows": 100000,
+      "seen_while_designing": false,
+      "outlier_cells_per_1k_rows": 2.63,
+      "invalid_cells_per_1k_rows": 0.0,
+      "case_variant_rows_per_1k": 101.33,
+      "typo_rows_per_1k": 2.87,
+      "exact_duplicate_rows_per_1k": 0.0,
+      "near_duplicate_rows_per_1k": 0.24,
+      "typo_examples": [
+        "Dirty Condition",
+        "27 BRONX",
+        "82 QUEENS",
+        "26 BRONX"
+      ]
+    }
+  },
+  "subtle_defects": {
+    "Superstore": {
+      "injected_per_type": 10,
+      "columns": {
+        "far_outlier": "Sales",
+        "mild_outlier": "Discount",
+        "negative": "Shipping Cost",
+        "case_variant": "Ship Mode",
+        "typo": "Segment",
+        "missing": "Profit",
+        "exact_duplicate": null,
+        "near_duplicate": null
+      },
+      "far_outlier": {
+        "recall": 1.0,
+        "precision": 0.833,
+        "false_positive_rate": 0.00198,
+        "flagged": 12
+      },
+      "mild_outlier": {
+        "recall": 0.0,
+        "precision": null,
+        "false_positive_rate": 0.0,
+        "flagged": 0
+      },
+      "negative": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 10
+      },
+      "case_variant": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 10
+      },
+      "typo": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 10
+      },
+      "missing": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 10
+      },
+      "exact_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 10
+      },
+      "near_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 10
+      }
+    },
+    "IBM HR": {
+      "injected_per_type": 14,
+      "columns": {
+        "far_outlier": "Age",
+        "mild_outlier": "DailyRate",
+        "negative": "DistanceFromHome",
+        "case_variant": "BusinessTravel",
+        "typo": "Department",
+        "missing": "HourlyRate",
+        "exact_duplicate": null,
+        "near_duplicate": null
+      },
+      "far_outlier": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 14
+      },
+      "mild_outlier": {
+        "recall": 0.0,
+        "precision": null,
+        "false_positive_rate": 0.0,
+        "flagged": 0
+      },
+      "negative": {
+        "recall": 0.0,
+        "precision": null,
+        "false_positive_rate": 0.0,
+        "flagged": 0
+      },
+      "case_variant": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 14
+      },
+      "typo": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 14
+      },
+      "missing": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 14
+      },
+      "exact_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 14
+      },
+      "near_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 14
+      }
+    },
+    "Telco": {
+      "injected_per_type": 70,
+      "columns": {
+        "far_outlier": "tenure",
+        "mild_outlier": "MonthlyCharges",
+        "negative": "TotalCharges",
+        "case_variant": "Contract",
+        "typo": "PaymentMethod",
+        "missing": "tenure",
+        "exact_duplicate": null,
+        "near_duplicate": null
+      },
+      "far_outlier": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 70
+      },
+      "mild_outlier": {
+        "recall": 0.0,
+        "precision": null,
+        "false_positive_rate": 0.0,
+        "flagged": 0
+      },
+      "negative": {
+        "recall": 1.0,
+        "precision": 0.986,
+        "false_positive_rate": 0.00014,
+        "flagged": 71
+      },
+      "case_variant": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 70
+      },
+      "typo": {
+        "recall": 1.0,
+        "precision": 0.986,
+        "false_positive_rate": 0.00014,
+        "flagged": 71
+      },
+      "missing": {
+        "recall": 1.0,
+        "precision": 0.986,
+        "false_positive_rate": 0.00014,
+        "flagged": 71
+      },
+      "exact_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 70
+      },
+      "near_duplicate": {
+        "recall": 1.0,
+        "precision": 0.769,
+        "false_positive_rate": 0.00295,
+        "flagged": 91
+      }
+    },
+    "Bank": {
+      "injected_per_type": 200,
+      "columns": {
+        "far_outlier": "age",
+        "mild_outlier": "duration",
+        "negative": "campaign",
+        "case_variant": "job",
+        "typo": "marital",
+        "missing": "pdays",
+        "exact_duplicate": null
+      },
+      "far_outlier": {
+        "recall": 1.0,
+        "precision": 0.98,
+        "false_positive_rate": 0.0001,
+        "flagged": 204
+      },
+      "mild_outlier": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "false_positive_rate": 0.02479,
+        "flagged": 1021
+      },
+      "negative": {
+        "recall": 1.0,
+        "precision": 0.995,
+        "false_positive_rate": 2e-05,
+        "flagged": 201
+      },
+      "case_variant": {
+        "recall": 1.0,
+        "precision": 0.99,
+        "false_positive_rate": 5e-05,
+        "flagged": 202
+      },
+      "typo": {
+        "recall": 0.995,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 199
+      },
+      "missing": {
+        "recall": 1.0,
+        "precision": 0.995,
+        "false_positive_rate": 2e-05,
+        "flagged": 201
+      },
+      "exact_duplicate": {
+        "recall": 1.0,
+        "precision": 0.948,
+        "false_positive_rate": 0.00027,
+        "flagged": 211
+      }
+    },
+    "Forbes": {
+      "injected_per_type": 26,
+      "columns": {
+        "far_outlier": "rank",
+        "mild_outlier": "age",
+        "negative": "finalWorth",
+        "case_variant": "category",
+        "typo": "state",
+        "missing": "rank",
+        "exact_duplicate": null,
+        "near_duplicate": null
+      },
+      "far_outlier": {
+        "recall": 1.0,
+        "precision": 0.963,
+        "false_positive_rate": 0.00037,
+        "flagged": 27
+      },
+      "mild_outlier": {
+        "recall": 0.0,
+        "precision": null,
+        "false_positive_rate": 0.0,
+        "flagged": 0
+      },
+      "negative": {
+        "recall": 0.0,
+        "precision": null,
+        "false_positive_rate": 0.0,
+        "flagged": 0
+      },
+      "case_variant": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 26
+      },
+      "typo": {
+        "recall": 0.769,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 20
+      },
+      "missing": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 26
+      },
+      "exact_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 26
+      },
+      "near_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 26
+      }
+    },
+    "Titanic": {
+      "injected_per_type": 8,
+      "columns": {
+        "far_outlier": "Age",
+        "mild_outlier": "Fare",
+        "missing": "Age",
+        "exact_duplicate": null,
+        "near_duplicate": null
+      },
+      "far_outlier": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 8
+      },
+      "mild_outlier": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "false_positive_rate": 0.05922,
+        "flagged": 53
+      },
+      "missing": {
+        "recall": 1.0,
+        "precision": 0.235,
+        "false_positive_rate": 0.02905,
+        "flagged": 34
+      },
+      "exact_duplicate": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "flagged": 8
+      },
+      "near_duplicate": {
+        "recall": 1.0,
+        "precision": 0.1,
+        "false_positive_rate": 0.08045,
+        "flagged": 80
+      }
+    },
+    "_aggregate": {
+      "far_outlier": {
+        "tables": 6,
+        "recall_mean": 1.0,
+        "precision_mean": 0.963,
+        "fpr_max": 0.00198
+      },
+      "mild_outlier": {
+        "tables": 6,
+        "recall_mean": 0.0,
+        "precision_mean": 0.0,
+        "fpr_max": 0.05922
+      },
+      "negative": {
+        "tables": 5,
+        "recall_mean": 0.6,
+        "precision_mean": 0.994,
+        "fpr_max": 0.00014
+      },
+      "case_variant": {
+        "tables": 5,
+        "recall_mean": 1.0,
+        "precision_mean": 0.998,
+        "fpr_max": 5e-05
+      },
+      "typo": {
+        "tables": 5,
+        "recall_mean": 0.953,
+        "precision_mean": 0.997,
+        "fpr_max": 0.00014
+      },
+      "missing": {
+        "tables": 6,
+        "recall_mean": 1.0,
+        "precision_mean": 0.869,
+        "fpr_max": 0.02905
+      },
+      "exact_duplicate": {
+        "tables": 6,
+        "recall_mean": 1.0,
+        "precision_mean": 0.991,
+        "fpr_max": 0.00027
+      },
+      "near_duplicate": {
+        "tables": 5,
+        "recall_mean": 1.0,
+        "precision_mean": 0.774,
+        "fpr_max": 0.08045
+      }
+    }
+  }
+}

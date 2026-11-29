@@ -24,6 +24,7 @@ from flask_cors import CORS
 from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 
 import config
+import grounding
 from config import DOMAINS, REAL_DATASETS
 from artifacts import get_quality, get_relationships, get_semantics
 from business_analyst import business_insights
@@ -506,6 +507,15 @@ def create_app(llm: Any = None, store: Optional[SessionStore] = None, planner_mo
             route.update(operation=plan.operation, planned_target=plan.target_column, planner=src)
             try:
                 vp = validate_plan(plan, s.df, s.profile, s.roles)
+                if config.GROUNDING:          # the plan's columns exist; now check they mean what the question asked for
+                    cached = getattr(s, "_vocab", None)
+                    if not cached or cached[0] is not s.df:
+                        cached = (s.df, grounding.Vocabulary(s.df, s.profile))
+                        s._vocab = cached
+                    gq = grounding.check(question, plan, s.df, s.profile, cached[1])
+                    if gq:
+                        route.update(grounding=gq["phrase"])
+                        raise ClarificationNeeded(gq["question"], gq["options"])
             except ClarificationNeeded as c:
                 opts = c.options or pinfo.get("options") or []
                 s.pending_clarification = {"asked": c.question, "original_question": question, "options": opts[:15]}
@@ -529,7 +539,7 @@ def create_app(llm: Any = None, store: Optional[SessionStore] = None, planner_mo
                 result["preferred_chart"] = vp.plan.chart_type
             trace.append({"agent": "Business Analyst agent", "tool": "business_insights", "status": "ok", "seconds": 0.0,
                           "headline": f"{len(result['business_insights'])} finding(s)"})
-            use_llm = src == "gemini"
+            use_llm = src == "gemini" and config.GEMINI_NARRATION
             answer, source, note = explain_result(llm, question, vp.plan, result, use_llm=use_llm)
             t_end = time.perf_counter()
             trace.append({"agent": "Narrator", "tool": "gemini (grounded)" if source == "gemini" else "python summary", "status": "ok", "seconds": round(t_end - t_exec, 2),

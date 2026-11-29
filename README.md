@@ -5,7 +5,7 @@ Upload a CSV / Excel file (or load one of the bundled public datasets) and ask q
 
 > *Which country has the highest sales?* · *Why did profit drop last quarter?* · *What predicts attrition?* · *Are there outliers in shipping cost?* · *Total sales by market and category* · *Forecast demand for the next 6 months* · *Generate an HR report*
 
-UDI plans each question, **validates the plan against the real columns**, runs one **controlled Python operation**, explains models with **SHAP**, turns verified numbers into **business findings and suggested actions**, and shows every answer with charts you can switch (bar / pie / line / table) and export.
+UDI plans each question, **validates the plan against the real columns**, asks for clarification when the question names something no column represents, runs one **controlled Python operation**, explains models with **SHAP**, turns verified numbers into **business findings and suggested actions**, and shows every answer with charts you can switch (bar / pie / line / table) and export.
 
 **Stack:** React 18 + Vite + Recharts · Flask / Python · pandas, scikit-learn, XGBoost, statsmodels, SciPy · ReportLab + Matplotlib (PDF) + openpyxl (Excel) · SQLite persistence · Google Gemini *(optional)* or the built-in **local intent model** for planning.
 
@@ -15,7 +15,7 @@ UDI plans each question, **validates the plan against the real columns**, runs o
 
 | Capability | Where | How |
 |---|---|---|
-| **Answer any question on the data** | *Ask* tab | 18 controlled operations (table below), chosen by a planner, verified by a validation gate. |
+| **Answer questions on the data** | *Ask* tab | Questions that map to one of 18 controlled operations (table below) on one flat table, chosen by a planner and checked by a validation gate and a concept-grounding check. Questions outside these operations (e.g. yes/no or list answers, ratios of two columns, multi-table joins) are declined or answered only partly. |
 | **Column-wise relationships** | *Relationships* tab, "how are the columns related?" | Mixed-type association matrix (Pearson/Spearman, correlation ratio η, bias-corrected Cramér's V), hierarchies (City → State → Country), derived formulas (Profit = Sales − Cost), date rules, keys, data dictionary with semantic types. |
 | **Outlier detection** | "any outliers in X?" | IQR fences + z-score + Isolation Forest (≥ 2 of 3 agree), or multivariate Isolation Forest with per-record drivers. |
 | **EDA** | *EDA* tab, "perform EDA" | Distributions, skew, box plots, category mixes, missingness, association heatmap, KPI over time, auto-written insights; or a focused deep dive on one column. |
@@ -39,7 +39,7 @@ question ─► Planner agent ─► Validation gate ─► Analyst / ML agent �
             model (offline)    real? enough data?   (pandas/sklearn…)                              verified result
 ```
 * **Planner.** `UDI_PLANNER=auto` (default) uses Gemini when a key is configured and the **local intent model** otherwise (or when a Gemini call fails); `gemini` = Gemini only (Phase 1 behaviour); `local` = fully offline. The local planner links words to columns and category values, masks them (`which catcol has the highest numcol`), classifies the intent with TF-IDF + logistic regression (19 classes, trained on a templated corpus in `planner_corpus.py`) and fills slots deterministically. Low confidence → clarification.
-* **Validation gate.** An unknown column is **rejected with the list of available columns, never substituted**; filters must match real values; each operation has data-sufficiency checks.
+* **Validation gate.** An unknown column is **rejected with the list of available columns, never substituted**; the local planner passes the user's own words on when a question names a variable the table lacks ("volunteer age" when only `Volunteers` exists, "how many garbage trucks"), so the gate can refuse it; filters must match real values; each operation has data-sufficiency checks.
 * **Agents** (`agents.py`). Data Analyst (quality, relationships) · Business Analyst (KPIs, segments, margins, trends, root cause) · ML agent (drivers + SHAP, segments, anomalies, forecast) · Report agent. Agents only call validated tools; every call is logged in an **agent trace** shown in the UI and the PDF.
 
 Details: `docs/ARCHITECTURE.md`.
@@ -70,6 +70,9 @@ cd ../backend && .venv/bin/python serve.py        # http://localhost:5000
 |---|---|
 | `UDI_PLANNER` | `auto` (default) · `gemini` · `local` |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Optional Gemini planning / wording. No default model is hard-coded. |
+| `GEMINI_TRANSPORT` | `sdk` (default, google-genai) or `openai` (Gemini's OpenAI-compatible endpoint, plain HTTPS with `Authorization: Bearer`). |
+| `UDI_GROUNDING` | `on` (default): concept-grounding check — if a question asks for something no single column represents ("average commute time" when only DistanceFromHome exists), UDI asks instead of substituting. |
+| `GEMINI_NARRATION` | `on` (default) or `off`: plan with Gemini but word answers with the verified Python summary (one API call per question). |
 | `UDI_AUTH` | `on` = users register / sign in (PBKDF2 passwords, hashed bearer tokens, first user is admin); sessions are private to their owner. Default `off` (single local user). |
 | `UDI_PERSIST_SESSIONS`, `UDI_DATA_DIR` | Datasets and conversations are stored (SQLite + snapshots) and restored after a restart. |
 | `UDI_SESSION_TTL_SECONDS` | Inactive sessions — including stored files — are deleted after this time (default 6 h). |
@@ -83,10 +86,18 @@ cd ../backend && .venv/bin/python serve.py        # http://localhost:5000
 ## 6. Tests and evaluation
 ```bash
 cd backend
-python -m pytest -q                                    # 168 tests (offline; Gemini replaced by a test double)
+python -m pytest -q                                    # 178 tests (offline; Gemini replaced by a test double)
 cd ..
-python evaluation/run_benchmark.py --planner local     # held-out NL benchmark, 104 questions, 6 datasets
-python evaluation/run_benchmark.py --planner gemini    # same benchmark with Gemini (needs a key)
+python evaluation/run_benchmark.py --planner local --questions benchmark_questions_v3.jsonl   # frozen held-out set v3 (100 q, public data)
+python evaluation/run_benchmark.py --planner keyword   # rule-based comparison (also: local-exact ablation)
+python evaluation/run_benchmark.py --planner gemini --questions benchmark_questions_v3.jsonl  # Gemini planner (needs a key)
+python evaluation/paired_tests.py                      # McNemar tests and public/generated splits
+python evaluation/run_llm_direct.py --questions benchmark_questions_v3.jsonl   # plain-LLM baseline (needs a key)
+python evaluation/external/fetch_databench.py          # independent DataBench questions + tables (SHA-256 checked, ~70 MB)
+python evaluation/run_v4.py --system udi-local         # v4: independent + adversarial near-miss questions (also: udi-gemini, code-agent, plain-llm)
+python evaluation/run_v4.py --summary                  # v4 tables, McNemar tests, failure categories
+python evaluation/quality_precision.py                 # data-quality checks: false alarms, precision/recall on subtle defects
+python evaluation/make_paper_figures.py                # paper figures
 python evaluation/run_real_datasets.py                 # real datasets, robustness, forecasting, reference domains
 ```
 Executed results, pass/fail logs and figures are in `evaluation/results/`; the executed test log is `TEST_REPORT.md`.
@@ -104,7 +115,8 @@ Errors are structured `{code, error, retryable}`: `INVALID_COLUMN`, `INSUFFICIEN
 * One flat table per session; no joins. Planning quality depends on column naming; ambiguous questions trigger clarification.
 * All analyses are descriptive or predictive, **not causal**: root-cause decompositions show *where* a change happened, SHAP shows what a model relies on, and impact estimates are illustrative arithmetic.
 * Trained models are cached in memory (retrained after a restart). Run one server process with several threads.
-* The local planner was evaluated on 104 held-out questions written by the authors; it is not a general-purpose language model.
+* Planners were evaluated on three frozen question sets (104 + 99 + 100; v3 on public data only) drafted with AI assistance, not by independent users. On v3 the Gemini planner was correct end to end on 87%, the offline planner on 73%. Both sometimes map a variable the table lacks onto a related existing column; the gate rejects unknown names but cannot detect that substitution.
+* Predictions can use columns that are only known after the outcome (e.g. call duration). UDI warns when one column dominates the model; exclude it with "... without <column>".
 
 ## 10. Repository map
 `backend/` API and engines (`app.py`, `planner.py`, `local_planner.py`, `validator.py`, `*_engine.py`, `agents.py`, `report_engine.py`, `data_quality.py`, `relationships.py`, `semantics.py`, `explainability_engine.py`, `storage.py`, `ops.py`) · `frontend/` React app · `evaluation/` benchmark and experiments · `report/` final IEEE paper (LaTeX + PDF) · `docs/` architecture · `MODEL_REPORT.md` reference models · `TEST_REPORT.md` executed tests.

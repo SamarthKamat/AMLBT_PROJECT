@@ -30,3 +30,40 @@
 | Business decision intelligence (KPIs, root cause, recommendations with quantified impact) | `business_engine.py`, `business_analyst.py`, `agents.py` |
 | Multi-agent architecture with controlled tools | `agents.py` (Data Analyst, Business Analyst, ML, Report agents + trace) |
 | Production engineering | SQLite persistence, auth + ownership, rate limits, background jobs, metrics, deletion controls, Docker, waitress |
+
+## Response to the second review (24.0 / 30)
+| Comment | Action | Evidence |
+|---|---|---|
+| Bank result includes call duration (post-outcome leakage) | `exclude_columns` ("predict y without duration"); dominant-feature warning (≥30% of SHAP attribution) now flags duration; the reported Bank result is the pre-call model (ROC-AUC 0.798 [0.772, 0.824]) | `real_datasets.json`, paper Table V |
+| Benchmark written by the same tool as the planner | Wording now matches the AI declaration; new set v2 written after all fixes, frozen (SHA-256 + git commit) and run once; 56 of its 99 questions use five schemas never used in development | `evaluation/benchmark_questions_v2.*`, paper §IV |
+| Small sample, no confidence intervals; run 2 not held out | Wilson 95% CIs for every rate, bootstrap CIs for every model metric; fresh held-out run v2: 87.9% [80.0, 92.9] | `benchmark_v2_local_heldout.json` |
+| No comparison | Keyword-rule router and exact-linking ablation on both sets with exact McNemar tests (UDI vs router p < 1e-8); plain-LLM and Gemini scripts provided (need an API key) | `paired_tests.json`, paper Table IV, Fig. 3 |
+| Dark screenshots unreadable in print | Replaced by vector figures drawn from the verified outputs | `report/figures/fig_example.pdf` |
+| URL typeset wrongly; stray ", ;" in Eq. 3; Superstore sampling unclear; V1 score quoted | All fixed; extract provenance documented | paper §IV, `sample_data/real/SOURCES.md` |
+
+## Final revision (after the similarity / AI reports)
+* Found and fixed a real forecasting defect while preparing figures: AIC-selected ARIMA won the Superstore backtest but diverged when refit on the full history. A sanity guard now rejects implausible refits and falls back to the next-best model (trend + seasonal; RMSE 14,238, MAPE 25.1%, 10.5% better than baseline), with a regression test.
+* New figures generated from the engine: a six-panel results gallery (ROC incl. the leakage pair, SHAP drivers, guarded forecast with 80/95% bands, root-cause waterfall, defect-injection robustness, per-dataset held-out accuracy) and per-operation accuracy / latency.
+* A recorded, unedited HR case-study session (Table VI). The paper is exactly six full pages.
+
+## Third review (25.0/30) — changes
+
+| Issue raised | What changed | Evidence |
+|---|---|---|
+| No LLM comparison was run | Gemini reached through its OpenAI-compatible endpoint (`GEMINI_TRANSPORT=openai`, plan schema enforced); Gemini planner and a plain-LLM baseline (table pasted into the prompt) run on the held-out v3 set | `benchmark_v3_gemini.json`, `llm_direct_v3.json`, paper Table III |
+| Keyword router is an easy baseline | Kept, but now labelled a weak baseline; the main comparison is against Gemini (planner and plain LLM) | paper §V |
+| "Average volunteer age" answered with `Volunteers` contradicts "never substituted" | Fixed in the planner (compound-modifier and "how many <noun>" rules, head-noun linking, "over time" is never the OverTime column); claim narrowed to what the gate guarantees (unknown names rejected, the gate never swaps columns) and the remaining planner-side substitutions (local and Gemini) are reported | `local_planner.py`, `tests/test_phase2.py`, paper §V |
+| Held-out set leans on generated data | New frozen set v3: 100 questions on the four public datasets only, 36 must be refused; v2 split into generated vs public in the paper's Table II | `benchmark_questions_v3.jsonl` (+ hash, committed before any run) |
+| Ablation not significant on v2 | Also not significant on v3 (p = 1.0); reported as a coverage/caution trade-off, no benefit claimed | `paired_tests.json` |
+| Fig. 4 crowded, rotated labels in (d) and (f) | Panels (d) and (f) redrawn horizontally (no rotated labels), (f) now shows v3 for local, Gemini and keyword | `evaluation/results/fig_gallery.pdf` |
+
+## Fourth review (25.4/30) — changes for the final submission
+
+| Priority action | What changed | Evidence |
+|---|---|---|
+| Independently authored questions and adversarial near misses; clarify instead of substituting; per-question failure categories | New set **v4**, frozen before any run: all 104 DataBench questions on its tables 001–005 (written by the DataBench authors) + 72 adversarial near misses over nine tables. New planner-agnostic **concept-grounding check** (`backend/grounding.py`) asks for clarification when no single column represents the requested concept; developed on v1–v3 only. Per-question logs carry a failure category. | `evaluation/benchmark_questions_v4.jsonl` (+ hash, protocol `evaluation/external/V4_PROTOCOL.md`), `evaluation/results/v4_*`, paper Table IV and Fig. 3 |
+| Run Gemini and direct-LLM baselines under matched access and latency | Same model (Gemini 3.1 Flash-Lite) for UDI's planner, a code agent (sees the same schema + 3 rows, writes pandas) and a plain LLM (reads the pasted table); median latency reported. Result: UDI beats the plain LLM but **not** the code agent on independent questions; reported as such. | `evaluation/run_v4.py`, `v4_summary.json` |
+| Qualify the guarantees; decision-time meaning of AutoML features; precision/false alarms of quality checks | "Any table" and arithmetic claims narrowed (README, paper §VI); every model answer now lists its features with a decision-time check; Table V adds a decision-time column; new one-edit typo and near-duplicate checks; precision, recall and false-alarm study on nine tables | `backend/ml_engine.py`, `backend/data_quality.py`, `evaluation/quality_precision.py`, paper Tables V–VI |
+| Public link must open without sign-in, with code, run instructions and data-access steps | Repository is public; README lists every command; DataBench data are fetched and hash-checked by `evaluation/external/fetch_databench.py` | README §6 |
+
+Defects found by v4 and fixed after its run (not re-scored): counting a text column crashed; a plan naming the same column as measure and grouping was rejected instead of counting records per group.

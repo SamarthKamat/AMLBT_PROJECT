@@ -156,6 +156,7 @@ def validate_plan(plan: AnalysisPlan, df: pd.DataFrame, profile: Dict[str, Any],
     p.group_by = _resolve_list(p.group_by, df, roles, op, "categorical" if op in ("compare_groups", "pivot_table", "explain_change") else "any")
     p.pivot_column = resolve_column(p.pivot_column, df, roles, op, "categorical")
     p.feature_columns = _resolve_list(p.feature_columns, df, roles, op)
+    p.exclude_columns = _resolve_list(p.exclude_columns, df, roles, op)
     for f in p.filters or []:
         f.column = resolve_column(f.column, df, roles, op)
     for ch in p.scenario_changes or []:
@@ -198,7 +199,10 @@ def validate_plan(plan: AnalysisPlan, df: pd.DataFrame, profile: Dict[str, Any],
             p.group_by = p.group_by[:2]
             warnings.append("Only the first two grouping columns were used.")
         if tgt and tgt in p.group_by:
-            raise UDIError("INVALID_PLAN", f"'{tgt}' is both the measure and the grouping column.")
+            # "which X is most common" planned as measure X grouped by X: the meaning is a count of records per X
+            p.target_column, tgt = None, None
+            p.aggregation = "count"
+            assumptions.append(f"'{p.group_by[0]}' was named as both the measure and the grouping, so records are counted per '{p.group_by[0]}'.")
         if tgt and _is_numeric(df, roles, tgt) and p.aggregation in (None,):
             p.aggregation = "mean"
             assumptions.append(f"No aggregation was specified, so the average of '{tgt}' per group is used.")

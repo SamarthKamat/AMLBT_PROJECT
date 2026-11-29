@@ -207,6 +207,43 @@ def test_local_planner_passes_unknown_variable_to_validator(sales):
     assert e.value.code == "INVALID_COLUMN"
 
 
+def _plan_and_validate(df, q):
+    prof = profile_dataframe(df, "t")
+    plan, info = LocalPlanner().plan_question(q, df, prof, infer_semantics(df, prof))
+    try:
+        validate_plan(plan, df, prof)
+        return plan, None
+    except UDIError as e:
+        return plan, e.code
+
+
+def _ngo_like(n=200, seed=3):
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame({"Date": pd.date_range("2024-01-01", periods=n, freq="D"), "Program": rng.choice(["Health", "Food", "School"], n),
+                         "Volunteers": rng.integers(5, 60, n), "Donations": rng.normal(5000, 900, n).round(2), "Beneficiaries": rng.integers(50, 400, n),
+                         "Faculty_Count": rng.integers(3, 30, n), "OverTime": rng.choice(["Yes", "No"], n),
+                         "PercentSalaryHike": rng.integers(10, 25, n)})
+
+
+@pytest.mark.parametrize("q", ["What is the average volunteer age?", "Average donation size per beneficiary", "How many garbage trucks are deployed?",
+                               "What is the average employee salary?"])
+def test_near_miss_variables_are_refused_not_substituted(q):
+    plan, code = _plan_and_validate(_ngo_like(), q)
+    assert code == "INVALID_COLUMN", (q, plan)
+
+
+def test_over_time_is_a_time_phrase_not_the_overtime_column():
+    df = _ngo_like().drop(columns=["Date"])
+    plan, code = _plan_and_validate(df, "Are donations rising over time?")
+    assert plan.operation == "analyze_trend" and code == "INSUFFICIENT_DATA"
+    assert "OverTime" not in (plan.group_by or [])
+
+
+def test_head_noun_before_generic_tail_still_links():
+    plan, code = _plan_and_validate(_ngo_like(), "Which program has the fewest faculty in total?")
+    assert code is None and plan.target_column == "Faculty_Count"
+
+
 # ----------------------------------------------------------------------------- API, persistence, security
 def _client(tmp, **kw):
     app = create_app(llm=DownLLM(), planner_mode="local", data_dir=Path(tmp), **kw)
@@ -285,3 +322,152 @@ def test_auth_ownership_and_rate_limit():
     with pytest.raises(UDIError) as e:
         rl.check("u", "chat")
     assert e.value.code == "RATE_LIMITED"
+
+
+# ----------------------------------------------------------------------------- second-review additions
+def test_exclude_columns_removes_feature_and_planner_parses_without(delivery):
+    df, prof, roles, ctx = delivery
+    res = execute(validate_plan(AnalysisPlan(operation="predict_value", target_column="Delivery_Time", exclude_columns=["Distance"]), df, prof, roles), ctx)
+    assert "Distance" not in res["evaluation"]["features_used"]
+    assert any(e["column"] == "Distance" and "request" in e["reason"] for e in res["evaluation"]["features_excluded"])
+    plan, _ = LocalPlanner().plan_question("Predict delivery time without distance", df, prof, infer_semantics(df, prof))
+    assert plan.operation == "predict_value" and plan.exclude_columns == ["Distance"]
+
+
+def test_dominant_feature_warning(delivery):
+    df, prof, roles, ctx = delivery
+    res = execute(validate_plan(AnalysisPlan(operation="predict_value", target_column="Delivery_Time"), df, prof, roles), ctx)
+    top = res["explainability"]["shap"]["items"][0]
+    warned = any("carries" in l and top["feature"] in l for l in res["limitations"])
+    assert warned == (top["share_%"] >= 30)
+
+
+def test_unknown_exclusion_is_rejected(delivery):
+    df, prof, roles, ctx = delivery
+    with pytest.raises(UDIError) as e:
+        validate_plan(AnalysisPlan(operation="predict_value", target_column="Delivery_Time", exclude_columns=["Mileage"]), df, prof, roles)
+    assert e.value.code == "INVALID_COLUMN"
+
+
+def test_forecast_guard_rejects_a_diverging_refit(retail, monkeypatch):
+    """A model that wins the backtest but explodes when refit on all history must not be shown."""
+    import forecasting_engine as fe
+    real = fe._candidates
+
+    def rigged(m, n):
+        c = real(m, n)
+        calls = {"n": 0}
+
+        def boom(y, h, mm):
+            calls["n"] += 1
+            # perfect in the backtest folds (returns the future values it cannot know: emulate a backtest winner) ...
+            if len(y) < n:
+                return np.repeat(float(y[-1]), h) * 0 + float(np.mean(y[-3:]))
+            return np.full(h, 1e12)                          # ... but diverges on the final fit
+        return {"Exploding model": boom, **c}
+    monkeypatch.setattr(fe, "_candidates", rigged)
+    df, prof, roles, ctx = retail
+    res = execute(validate_plan(AnalysisPlan(operation="forecast", target_column="Units_Sold", frequency="W", forecast_horizon=4, aggregation="sum"), df, prof, roles), ctx)
+    assert max(r["forecast"] for r in res["forecast"]["periods"]) < 1e9
+    assert res["evaluation"]["selected_model"] != "Exploding model" or not any("diverged" in l for l in res["limitations"])
+
+
+# ----------------------------------------------------------------------------- concept grounding (clarify, do not substitute)
+def _grounding_case(df, q, plan=None):
+    import grounding
+    prof = profile_dataframe(df, "t")
+    plan = plan or LocalPlanner().plan_question(q, df, prof, infer_semantics(df, prof))[0]
+    return grounding.check(q, plan, df, prof)
+
+
+def _hr_like(n=120, seed=4):
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame({"EmployeeNumber": np.arange(n), "Department": rng.choice(["Sales", "R&D", "HR"], n), "JobRole": rng.choice(["Manager", "Analyst"], n),
+                         "MonthlyIncome": rng.integers(2000, 9000, n), "DistanceFromHome": rng.integers(1, 30, n), "Age": rng.integers(20, 60, n),
+                         "MaritalStatus": rng.choice(["Single", "Married"], n), "Attrition": rng.choice(["Yes", "No"], n)})
+
+
+@pytest.mark.parametrize("q", ["What is the average commute time in minutes?", "What is the average department age?", "Which team lead has the highest attrition?",
+                               "Average number of sick days by department", "How many company cars are there?"])
+def test_grounding_asks_instead_of_substituting(q):
+    g = _grounding_case(_hr_like(), q)
+    assert g and "not" in g["question"], q
+
+
+@pytest.mark.parametrize("q", ["What is the average employee salary?", "Which job role has the highest attrition rate?", "Average monthly income by department",
+                               "Which marital status has the lowest average age?", "How many employees are in Sales?", "What is the average distance from home?"])
+def test_grounding_leaves_answerable_questions_alone(q):
+    assert _grounding_case(_hr_like(), q) is None, q
+
+
+def test_grounding_applies_to_any_planner_plan():
+    # an LLM-style plan that maps "commute time" onto a real column is still caught
+    df = _hr_like()
+    plan = AnalysisPlan(operation="get_summary", target_column="DistanceFromHome", aggregation="mean")
+    g = _grounding_case(df, "What is the average commute time in minutes?", plan)
+    assert g and "DistanceFromHome" in g["options"]
+
+
+def test_grounding_clarification_reaches_the_api():
+    # an LLM planner (scripted test double) maps "commute time" onto a real column; the API asks instead of answering
+    from tests.fake_llm import ScriptedLLM
+    llm = ScriptedLLM()
+    llm.add("What is the average commute time in minutes?", operation="get_summary", target_column="DistanceFromHome", aggregation="mean")
+    app = create_app(llm=llm, planner_mode="gemini")
+    c = app.test_client()
+    buf = io.BytesIO()
+    _hr_like().to_csv(buf, index=False)
+    sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "hr.csv")}, content_type="multipart/form-data").get_json()["session_id"]
+    body = c.post("/api/chat", json={"session_id": sid, "message": "What is the average commute time in minutes?"}).get_json()
+    assert body["type"] == "clarification" and "commute" in body["answer"] and "DistanceFromHome" in body["options"]
+
+
+def test_one_edit_typos_and_near_duplicates_are_flagged_without_false_alarms():
+    from data_quality import _one_edit, label_typos
+    assert _one_edit("sales", "sakes") and _one_edit("sales", "salse") and not _one_edit("austria", "australia") and not _one_edit("north", "south")
+    rng = np.random.default_rng(2)
+    labels = rng.choice(["Sales", "Marketing", "Finance"], 1000).astype(object)
+    labels[:5] = "Sakes"
+    t = label_typos(pd.Series(labels))
+    assert t["mask"].sum() == 5 and t["groups"][0]["canonical"] == "Sales"
+    assert label_typos(pd.Series(rng.choice(["Austria", "Australia", "Spain", "Italy"], 1000))) ["mask"].sum() == 0
+    df = pd.DataFrame({"CustomerID": [f"C{i}" for i in range(300)], "Plan": rng.choice(["Basic", "Gold"], 300), "Spend": rng.normal(100, 20, 300).round(3)})
+    dup = df.iloc[:6].copy()
+    dup["CustomerID"] = [f"N{i}" for i in range(6)]
+    d2 = pd.concat([df, dup], ignore_index=True)
+    p = profile_dataframe(d2, "t")
+    q = assess_quality(d2, p, infer_semantics(d2, p))
+    assert int(q["_near_duplicates"].sum()) == 6 and q["duplicate_rows"] == 0
+
+
+def test_count_and_distinct_count_on_a_text_column_do_not_crash():
+    from tests.fake_llm import ScriptedLLM
+    llm = ScriptedLLM()
+    llm.add("How many people are in Tech?", operation="get_summary", target_column="Name", aggregation="count",
+            filters=[{"column": "Group", "operator": "eq", "value": "Tech"}])
+    llm.add("Is every name unique?", operation="get_summary", target_column="Name", aggregation="nunique")
+    app = create_app(llm=llm, planner_mode="gemini")
+    c = app.test_client()
+    df = pd.DataFrame({"Name": [f"Person {i}" for i in range(60)] + ["Person 1"], "Group": ["Tech", "Retail", "Food"] * 20 + ["Tech"],
+                       "Worth": np.arange(61, dtype=float)})
+    buf = io.BytesIO()
+    df.to_csv(buf, index=False)
+    sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "p.csv")}, content_type="multipart/form-data").get_json()["session_id"]
+    a = c.post("/api/chat", json={"session_id": sid, "message": "How many people are in Tech?"}).get_json()
+    assert a["type"] == "answer" and a["result"]["metrics"]["Records"] == 21
+    b = c.post("/api/chat", json={"session_id": sid, "message": "Is every name unique?"}).get_json()
+    assert b["type"] == "answer" and b["result"]["metrics"]["Distinct Name"] == 60
+
+
+def test_same_column_as_measure_and_grouping_counts_records_per_group():
+    from tests.fake_llm import ScriptedLLM
+    llm = ScriptedLLM()
+    llm.add("Which colour is most common?", operation="compare_groups", target_column="Colour", group_by=["Colour"], sort_order="desc")
+    app = create_app(llm=llm, planner_mode="gemini")
+    c = app.test_client()
+    df = pd.DataFrame({"Colour": ["Brown"] * 30 + ["Blue"] * 12 + ["Green"] * 8, "Score": np.arange(50, dtype=float)})
+    buf = io.BytesIO()
+    df.to_csv(buf, index=False)
+    sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "c.csv")}, content_type="multipart/form-data").get_json()["session_id"]
+    a = c.post("/api/chat", json={"session_id": sid, "message": "Which colour is most common?"}).get_json()
+    assert a["type"] == "answer" and a["result"]["metrics"]["Top group"] == "Brown"

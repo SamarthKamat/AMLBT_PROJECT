@@ -45,6 +45,7 @@ OPERATIONS (choose exactly one; `operation` must be one of: {', '.join(OPERATION
 - calculate_correlation: relationships, associations, drivers or factors related to a column. target_column = the column of interest (null for an overall look at numeric variables). Never claim causation.
 - predict_value: estimate/predict a NUMERIC column from the other columns (for a new or typical record). target_column required. feature_columns only if the user restricts the inputs. input_values only if the user gives explicit values for some columns.
 - predict_class: predict a CATEGORY / label / risk class / yes-no outcome. target_column = the categorical (or few-valued coded) column.
+  For predict_value / predict_class / run_scenario, put columns the user wants left out ("without duration") in exclude_columns.
 - forecast: values in the FUTURE (next week/month/quarter/year...). Needs time_column and a numeric target_column. frequency (H D W M Q Y) = the resolution of the forecast that matches the question; forecast_horizon = number of periods of that frequency. aggregation = how rows within a period combine (sum for additive quantities, mean for levels/rates).
 - run_scenario: what-if / sensitivity: effect on a numeric outcome (target_column) when drivers change. scenario_changes = list of {{column, change_type percent|absolute|set, value}} ("+10%" is percent 10; "-5%" is percent -5). If the user does not say which outcome to estimate and earlier turns do not make it clear, ask for clarification.
 - query_records: list the individual records that match conditions, optionally sorted by a measure ("show the top 10 orders by profit in India", "employees in Sales with income above 15000"). filters hold the conditions; target_column is the sort measure; sort_order; top_n (default 20); feature_columns = extra columns to show.
@@ -183,7 +184,46 @@ class GeminiService:
             self._client = genai.Client(api_key=self.api_key, http_options=genai_types.HttpOptions(timeout=self.timeout_ms))
         return self._client
 
+    def _generate_openai(self, system: str, contents: str, *, json_output: bool, temperature: float, max_tokens: int) -> str:
+        """Gemini through its OpenAI-compatible endpoint (GEMINI_TRANSPORT=openai). Same models, same key, plain HTTPS."""
+        import requests
+        if not self.api_key or not self.model:
+            self._ensure_ready()
+        body: Dict[str, Any] = {"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
+                                "messages": [{"role": "system", "content": system}, {"role": "user", "content": contents}]}
+        if json_output:                      # same structured-output schema as the SDK path
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "analysis_plan", "schema": PLAN_JSON_SCHEMA}}
+        last = ""
+        for attempt in range(4):
+            try:
+                r = requests.post(config.GEMINI_OPENAI_BASE.rstrip("/") + "/chat/completions", json=body, timeout=self.timeout_ms / 1000,
+                                  headers={"Authorization": f"Bearer {self.api_key}"})
+            except requests.RequestException as exc:
+                last = str(exc)
+                time.sleep(2 * (attempt + 1))
+                continue
+            if r.status_code in (429, 500, 502, 503, 504):
+                last = r.text[:300]
+                wait = re.search(r"retry in (?:(\d+)h)?(?:(\d+)m)?([\d.]+)s", r.text)
+                secs = (int(wait.group(1) or 0) * 3600 + int(wait.group(2) or 0) * 60 + float(wait.group(3))) if wait else 8 * (attempt + 1)
+                if secs > 180:                       # a daily quota: waiting will not help
+                    raise UDIError("GEMINI_UNAVAILABLE", "Gemini quota exceeded for today. " + r.text[:200], retryable=False)
+                time.sleep(secs + 1)
+                continue
+            if r.status_code == 404:
+                raise UDIError("GEMINI_MODEL_UNAVAILABLE", f"Gemini model '{self.model}' is not available: {r.text[:200]}", retryable=False)
+            if r.status_code >= 400:
+                raise UDIError("GEMINI_UNAVAILABLE", f"Gemini returned an error ({r.status_code}): {r.text[:200]}", retryable=False)
+            msg = (r.json().get("choices") or [{}])[0].get("message") or {}
+            text = re.sub(r"<thought>.*?</thought>", "", msg.get("content") or "", flags=re.S).strip()
+            if not text:
+                raise UDIError("INVALID_PLAN" if json_output else "GEMINI_UNAVAILABLE", "Gemini returned an empty response.", retryable=True)
+            return text
+        raise UDIError("GEMINI_UNAVAILABLE", f"Gemini is temporarily unavailable: {last}", retryable=True)
+
     def _generate(self, system: str, contents: str, *, json_output: bool, temperature: float, max_tokens: int = 8192) -> str:
+        if config.GEMINI_TRANSPORT == "openai" and self._client is None:
+            return self._generate_openai(system, contents, json_output=json_output, temperature=temperature, max_tokens=max_tokens)
         client = self._get_client()
         if not self.model:
             raise UDIError("GEMINI_MODEL_UNAVAILABLE", "GEMINI_MODEL is not set.", retryable=False)
@@ -217,12 +257,14 @@ class GeminiService:
     # -- public API -------------------------------------------------------------------------
     def status(self, live: bool = False) -> Dict[str, Any]:
         base = {"configured": bool(self.api_key), "model": self.model or None, "sdk_installed": _SDK_OK or self._client is not None}
-        if not base["sdk_installed"]:
+        if not base["sdk_installed"] and config.GEMINI_TRANSPORT != "openai":
             return {**base, "status": "sdk_missing", "ready": False, "detail": f"google-genai is not installed ({_SDK_ERR})"}
         if not self.api_key and self._client is None:
             return {**base, "status": "no_api_key", "ready": False, "detail": "GEMINI_API_KEY is not set."}
         if not self.model:
             return {**base, "status": "no_model", "ready": False, "detail": "GEMINI_MODEL is not set."}
+        if config.GEMINI_TRANSPORT == "openai" and self._client is None:
+            base["sdk_installed"] = True
         if not live:
             return {**base, "status": "configured", "ready": True, "detail": "Key and model are configured (not yet verified)."}
         cached = self._status_cache.get("live")
