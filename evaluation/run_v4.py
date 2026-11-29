@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "evaluation"))
 os.environ.setdefault("UDI_MAX_UPLOAD_MB", "100")
+for _k in ("UDI_RATE_CHAT", "UDI_RATE_UPLOAD", "UDI_RATE_REPORT"):   # the evaluation harness must not be throttled by the app
+    os.environ[_k] = "100000"
 OUT = ROOT / "evaluation" / "results"
 EXT = ROOT / "evaluation" / "external" / "databench"
 DATASETS = {"superstore": "backend/sample_data/real/global_superstore_sample.csv", "hr": "backend/sample_data/real/ibm_hr_attrition.csv",
