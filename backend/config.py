@@ -19,6 +19,7 @@ def _bool(name: str, default: bool) -> bool:
 # (b) wording an explanation of an already-verified Python result.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip()
+PIPELINE = os.getenv("UDI_PIPELINE", "on").strip().lower() not in ("off", "0", "false")   # verified query pipeline operation offered to the LLM planner
 GROUNDING = os.getenv("UDI_GROUNDING", "on").strip().lower() not in ("off", "0", "false")   # concept-grounding check: clarify instead of substituting
 GEMINI_NARRATION = os.getenv("GEMINI_NARRATION", "on").strip().lower() not in ("off", "0", "false")   # off = plan with Gemini, word answers in Python
 GEMINI_TRANSPORT = os.getenv("GEMINI_TRANSPORT", "sdk").strip().lower()      # sdk | openai (OpenAI-compatible endpoint)

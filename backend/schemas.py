@@ -12,13 +12,13 @@ OPERATIONS = [
     "get_summary", "get_current_state", "compare_groups", "analyze_trend", "detect_anomalies",
     "calculate_correlation", "predict_class", "predict_value", "forecast", "run_scenario",
     "query_records", "pivot_table", "run_eda", "assess_data_quality", "describe_relationships",
-    "explain_change", "segment_records", "generate_report",
+    "explain_change", "segment_records", "generate_report", "query_pipeline",
 ]
 Operation = Literal[
     "get_summary", "get_current_state", "compare_groups", "analyze_trend", "detect_anomalies",
     "calculate_correlation", "predict_class", "predict_value", "forecast", "run_scenario",
     "query_records", "pivot_table", "run_eda", "assess_data_quality", "describe_relationships",
-    "explain_change", "segment_records", "generate_report", "unsupported",
+    "explain_change", "segment_records", "generate_report", "query_pipeline", "unsupported",
 ]
 BusinessFunction = Literal["general", "sales", "marketing", "hr", "operations", "finance", "customer"]
 ChartType = Literal["auto", "bar", "line", "pie", "scatter", "heatmap", "box", "histogram", "area", "table"]
@@ -47,6 +47,23 @@ class InputValue(BaseModel):
     model_config = ConfigDict(extra="ignore")
     column: str
     value: str
+
+
+class PipelineStep(BaseModel):
+    """One step of a verified query pipeline (operation query_pipeline); see pipeline_engine.py."""
+    model_config = ConfigDict(extra="ignore")
+    step: Literal["filter", "sort", "head", "tail", "groupby", "value_counts", "derive", "select", "reduce", "test"]
+    column: Optional[str] = None
+    operator: Optional[Literal["eq", "ne", "gt", "gte", "lt", "lte", "in", "contains", "isnull", "notnull"]] = None
+    value: Optional[str] = None
+    values: Optional[List[str]] = None
+    order: Optional[Literal["asc", "desc"]] = None
+    n: Optional[int] = Field(default=None, ge=1, le=1000)
+    by: Optional[List[str]] = None
+    agg: Optional[Literal["first", "last", "list", "unique", "count", "nunique", "sum", "mean", "median", "min", "max", "std"]] = None
+    other_column: Optional[str] = None
+    arith: Optional[Literal["add", "sub", "mul", "div"]] = None
+    name: Optional[str] = None
 
 
 class AnalysisPlan(BaseModel):
@@ -90,5 +107,6 @@ class AnalysisPlan(BaseModel):
     baseline_start: Optional[str] = Field(default=None, description="explain_change: start of the earlier/baseline period.")
     baseline_end: Optional[str] = Field(default=None, description="explain_change: end of the baseline period.")
 
+    pipeline: Optional[List[PipelineStep]] = Field(default=None, description="query_pipeline: the ordered steps.")
     uses_previous_context: bool = False
     reasoning: str = ""

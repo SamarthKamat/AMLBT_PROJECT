@@ -31,7 +31,7 @@ from semantics import column_tokens
 
 # operations whose plan names a measure or dimension taken from the question
 CHECKED_OPS = {"get_summary", "compare_groups", "analyze_trend", "forecast", "predict_value", "predict_class", "detect_anomalies",
-               "pivot_table", "explain_change", "get_current_state", "calculate_correlation", "run_scenario", "query_records"}
+               "pivot_table", "explain_change", "get_current_state", "calculate_correlation", "run_scenario", "query_records", "query_pipeline"}
 
 # words that never carry the concept by themselves
 GENERIC = {"rate", "rates", "share", "shares", "percentage", "percent", "proportion", "number", "numbers", "count", "counts", "amount",

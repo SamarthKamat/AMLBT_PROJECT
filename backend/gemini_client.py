@@ -56,6 +56,7 @@ OPERATIONS (choose exactly one; `operation` must be one of: {', '.join(OPERATION
 - explain_change: WHY / WHERE a measure changed between two periods (root-cause decomposition by dimensions). target_column + aggregation = the measure; group_by = dimensions to examine (optional); baseline_start/baseline_end and comparison_start/comparison_end only if the user names the periods; otherwise the last two complete periods of `frequency` are compared.
 - segment_records: cluster / segment records (customers, employees ...) into groups with K-means. feature_columns = numeric columns to use if the user names them; n_clusters if the user names a number.
 - generate_report: a business report for a function. business_function = sales | marketing | hr | operations | finance | customer | general (pick from the words used: "HR", "people" -> hr; "campaign", "marketing" -> marketing; "inventory", "logistics", "operations" -> operations; "profitability", "finance" -> finance; "churn", "customers" -> customer). Optional target_column = the outcome/KPI of interest.
+- query_pipeline: a precise question about the table that the operations above do not express directly: an attribute of a particular record ("the source of wealth of the youngest billionaire" = sort age asc, head 1, select source, reduce first), a count under conditions ("how many passengers travelled without siblings" = filter, reduce count), the most or least frequent value ("most common eye colour" = value_counts, select, reduce first), a yes/no question (end with test), a list ("the 3 highest fares paid by survivors" = filter, sort, head 3, select, reduce list), or a ratio of two columns (derive). `pipeline` = ordered steps, each {{step, ...}}: filter{{column, operator eq|ne|gt|gte|lt|lte|in|contains|isnull|notnull, value or values}}; sort{{column, order asc|desc}}; head{{n}}; tail{{n}}; groupby{{by:[columns], agg count|sum|mean|median|min|max|nunique, column = measure}} (gives columns by + "value", largest first); value_counts{{column}} (gives column + "count", most frequent first); derive{{column, arith add|sub|mul|div, other_column, name}}; select{{column}}; reduce{{agg first|last|list|unique|count|nunique|sum|mean|median|min|max|std}}; test{{operator, value}}. The pipeline must end with reduce or test. Use only real column names (or "value"/"count"/a derived name after the step that creates them). Prefer the simpler operations above when they fit (an average, a total, a ranking of groups).
 - unsupported: the question cannot be answered by any operation above (questions unrelated to the data, requests for actions such as sending emails or deleting data).
 
 COLUMN RULES (critical):
@@ -87,6 +88,12 @@ Rules:
 5. Plain sentences, no headings, no code. Do not mention these rules or the JSON."""
 
 
+def _without_pipeline(prompt: str) -> str:
+    """The planner prompt as it was before the verified query pipeline existed (UDI_PIPELINE=off, used for the ablation)."""
+    lines = [l for l in prompt.split("\n") if not l.startswith("- query_pipeline:")]
+    return "\n".join(lines).replace(", query_pipeline, unsupported", ", unsupported")
+
+
 def _plan_field_help() -> str:
     props = AnalysisPlan.model_json_schema().get("properties", {})
     return ", ".join(sorted(props))
@@ -113,6 +120,23 @@ def _inline_schema(schema: Dict[str, Any]) -> Dict[str, Any]:
 
 
 PLAN_JSON_SCHEMA = _inline_schema(AnalysisPlan.model_json_schema())
+
+
+def _schema_without_pipeline(schema: Dict[str, Any]) -> Dict[str, Any]:
+    import copy
+    s = copy.deepcopy(schema)
+    s.get("properties", {}).pop("pipeline", None)
+    op = s.get("properties", {}).get("operation", {})
+    if "enum" in op:
+        op["enum"] = [o for o in op["enum"] if o != "query_pipeline"]
+    return s
+
+
+PLAN_JSON_SCHEMA_NO_PIPELINE = _schema_without_pipeline(PLAN_JSON_SCHEMA)
+
+
+def _plan_schema() -> Dict[str, Any]:
+    return PLAN_JSON_SCHEMA if config.PIPELINE else PLAN_JSON_SCHEMA_NO_PIPELINE
 
 
 # ----------------------------------------------------------------------------- error mapping
@@ -192,7 +216,7 @@ class GeminiService:
         body: Dict[str, Any] = {"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
                                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": contents}]}
         if json_output:                      # same structured-output schema as the SDK path
-            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "analysis_plan", "schema": PLAN_JSON_SCHEMA}}
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "analysis_plan", "schema": _plan_schema()}}
         last = ""
         for attempt in range(4):
             try:
@@ -235,7 +259,7 @@ class GeminiService:
             if json_output:
                 c["response_mime_type"] = "application/json"
                 if with_schema:
-                    c["response_json_schema"] = PLAN_JSON_SCHEMA
+                    c["response_json_schema"] = _plan_schema()
             try:
                 resp = client.models.generate_content(model=self.model, contents=contents, config=genai_types.GenerateContentConfig(**c) if _SDK_OK else c)
                 text = getattr(resp, "text", None)
@@ -295,7 +319,8 @@ class GeminiService:
         contents = ("Return the analysis plan as one JSON object. Fields: " + _plan_field_help() + ".\n" + json.dumps(payload, default=str, ensure_ascii=False))
         feedback = ""
         for attempt in (1, 2):
-            raw = self._generate(PLAN_SYSTEM, contents + feedback, json_output=True, temperature=0.0)
+            system = PLAN_SYSTEM if config.PIPELINE else _without_pipeline(PLAN_SYSTEM)
+            raw = self._generate(system, contents + feedback, json_output=True, temperature=0.0)
             try:
                 plan = AnalysisPlan.model_validate(_extract_json(raw))
                 return plan
