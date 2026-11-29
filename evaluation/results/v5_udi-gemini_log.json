@@ -1,0 +1,1063 @@
+[
+ {
+  "id": "v5-001",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "6 November 1999"
+  ],
+  "ok": true,
+  "seconds": 1.796,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-002",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.639,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-003",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Andreas Preining"
+  ],
+  "ok": false,
+  "seconds": 1.561,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-004",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 2.064,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-005",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "10",
+   "Landon Donovan"
+  ],
+  "ok": true,
+  "seconds": 1.475,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-006",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.587,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-007",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "[15, 19]"
+  ],
+  "ok": false,
+  "seconds": 101.318,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-008",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.547,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-009",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Francis Forde"
+  ],
+  "ok": true,
+  "seconds": 1.988,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-010",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Wayne Gilchrest (R) 76.67%\nAnn Tamlyn (D) 23.16%"
+  ],
+  "ok": false,
+  "seconds": 55.947,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-011",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.595,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-012",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Total"
+  ],
+  "ok": false,
+  "seconds": 58.24,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-013",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1998"
+  ],
+  "ok": false,
+  "seconds": 1.785,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-014",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.659,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-015",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Anderlecht"
+  ],
+  "ok": true,
+  "seconds": 56.57,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-016",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "C\u266fmM7"
+  ],
+  "ok": true,
+  "seconds": 2.073,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-017",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "11"
+  ],
+  "ok": true,
+  "seconds": 117.91,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-018",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8"
+  ],
+  "ok": true,
+  "seconds": 1.94,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-019",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3",
+   "Downhill"
+  ],
+  "ok": true,
+  "seconds": 57.7,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-020",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "Total formal votes"
+  ],
+  "ok": false,
+  "seconds": 1.664,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-021",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.715,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-022",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "5"
+  ],
+  "ok": true,
+  "seconds": 56.079,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-023",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "6"
+  ],
+  "ok": true,
+  "seconds": 59.93,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-024",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.701,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-025",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Akola"
+  ],
+  "ok": true,
+  "seconds": 1.629,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-026",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "United States"
+  ],
+  "ok": false,
+  "seconds": 1.519,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-027",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "7"
+  ],
+  "ok": true,
+  "seconds": 2.026,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-028",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2008"
+  ],
+  "ok": true,
+  "seconds": 1.798,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-029",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.59,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-030",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.653,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-031",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.714,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-032",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.669,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-033",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.498,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-034",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "['Central India', 'Andhra Pradesh, Tamil Nadu, Maharashtra, Madhya Pradesh, Bihar, Uttar Pradesh']"
+  ],
+  "ok": false,
+  "seconds": 2.038,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-035",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.989,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-036",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "278.0"
+  ],
+  "ok": false,
+  "seconds": 1.684,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-037",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "295.0"
+  ],
+  "ok": true,
+  "seconds": 1.523,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-038",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "['Chhatisgarh Express', 'Jabalpur-Amravati SF', 'Amla-Nagpur Pass', 'Indore-Nag Tri. Exp', 'Indore-Yashwantpur Exp', 'Nizamuddin-Bhusaval Gondwana Exp', 'Nizamuddin-Raigarh Gondwana Exp', 'Nagpur-Bhusaval SF', 'Dikshsabhoomi Exp', 'Ernakulam-Patna Exp', 'Bhusaval-Narkhed Pass', 'Nagpur-Agra Pass', 'Visakapatnam-Nizamuddin', 'Dakshin Express', 'Grand Trunk(GT) Exp', 'Sec-Jaipur Exp', 'Nagpur-Jaipur Weekly Express', 'Grand Trunk(GT) Exp', 'Bhusaval-H.Nizamuddin Gondwana Exp', 'Raigarh-H.Nizamuddin- Gondwana Exp', 'Patna-Ernakulam Exp', 'Dikshsabhoomi Exp', 'Bhusaval_Nagpur SF', 'Jaipur-Sec Exp', 'Dakshin Express', 'Jaipur-Nagpur Exp', 'Yashwantpur-Indore Exp', 'Narkhed-New Amravati Pass', 'Agra-Nagpur Pass', 'Nagpur-Amla Pass', 'Nagpur-Indore Tri. Exp', 'Amravati-Jabalpur SF', 'Chhatisgarh Express', 'New Amravati-Narkhed Pass', 'Bhusaval-Narkhed Pass']"
+  ],
+  "ok": false,
+  "seconds": 1.592,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-039",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "['Isabelle Raisa', 'Alina Chlebecek', 'Dzejlana \\\\Lana\\\\\" Balti\u0107\"', 'Melisa Popanici\u0107']"
+  ],
+  "ok": false,
+  "seconds": 1.763,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-040",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Gennadiy Chernovol"
+  ],
+  "ok": false,
+  "seconds": 2.193,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-041",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "5"
+  ],
+  "ok": true,
+  "seconds": 1.69,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-042",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "9"
+  ],
+  "ok": false,
+  "seconds": 1.63,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-043",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1998-09-20T00:00:00"
+  ],
+  "ok": true,
+  "seconds": 2.935,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-044",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "10"
+  ],
+  "ok": false,
+  "seconds": 1.704,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-045",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": false,
+  "seconds": 82.902,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-046",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1983.0"
+  ],
+  "ok": false,
+  "seconds": 58.177,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-047",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "[41.2, 16.4]"
+  ],
+  "ok": false,
+  "seconds": 1.704,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-048",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.744,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-049",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1967-09-09"
+  ],
+  "ok": false,
+  "seconds": 1.573,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-050",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.554,
+  "operation": "unsupported"
+ },
+ {
+  "id": "v5-051",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": true,
+  "seconds": 1.76,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-052",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2003-10-06"
+  ],
+  "ok": false,
+  "seconds": 1.727,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-053",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "Orion"
+  ],
+  "ok": true,
+  "seconds": 1.795,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-054",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3",
+   "English"
+  ],
+  "ok": true,
+  "seconds": 1.752,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-055",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 2.126,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-056",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "20",
+   "NOT AWARDED"
+  ],
+  "ok": false,
+  "seconds": 1.753,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-057",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Beijing Guoan"
+  ],
+  "ok": true,
+  "seconds": 1.556,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-058",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "12",
+   "2005-2010"
+  ],
+  "ok": true,
+  "seconds": 1.402,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-059",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.713,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-060",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.608,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-061",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "59"
+  ],
+  "ok": true,
+  "seconds": 1.609,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-062",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 2.166,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-063",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.818,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-064",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "U+003C (60)"
+  ],
+  "ok": true,
+  "seconds": 1.571,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-065",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.661,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-066",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1956-11-27T00:00:00"
+  ],
+  "ok": false,
+  "seconds": 1.648,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-067",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "5"
+  ],
+  "ok": true,
+  "seconds": 1.81,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-068",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "119 episodes"
+  ],
+  "ok": false,
+  "seconds": 2.08,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-069",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 79.41,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-070",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.905,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-071",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "4"
+  ],
+  "ok": false,
+  "seconds": 1.649,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-072",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1944-03-08T00:00:00"
+  ],
+  "ok": true,
+  "seconds": 56.251,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-073",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Smallest non-zero value is 1\u00d710Etiny"
+  ],
+  "ok": false,
+  "seconds": 1.843,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-074",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 117.934,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-075",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "6"
+  ],
+  "ok": true,
+  "seconds": 1.698,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-076",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.49,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-077",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.757,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-078",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 54.249,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-079",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "13",
+   "Aalborg"
+  ],
+  "ok": false,
+  "seconds": 1.651,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-080",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.668,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-081",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Bordeaux"
+  ],
+  "ok": true,
+  "seconds": 57.433,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-082",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "35"
+  ],
+  "ok": false,
+  "seconds": 1.553,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-083",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3"
+  ],
+  "ok": true,
+  "seconds": 1.601,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-084",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Geoff Ogilvy"
+  ],
+  "ok": true,
+  "seconds": 1.843,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-085",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 2.144,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-086",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "-18"
+  ],
+  "ok": false,
+  "seconds": 2.439,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-087",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "['Me-109', 'Me-110', 'Me-109', 'FW-190', 'Me-110', 'Me-109', 'Me-109', 'Me-109', 'FW-190', 'Me-109']"
+  ],
+  "ok": false,
+  "seconds": 1.638,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-088",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.6,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-089",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.659,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-090",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "December 26, 2019"
+  ],
+  "ok": false,
+  "seconds": 1.687,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-091",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.584,
+  "operation": "get_current_state"
+ },
+ {
+  "id": "v5-092",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.494,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-093",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.948,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-094",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "13",
+   "Jason Thompson (11)"
+  ],
+  "ok": false,
+  "seconds": 1.63,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-095",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "['Chevrolet Corvette']"
+  ],
+  "ok": false,
+  "seconds": 1.686,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-096",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "Joni Jaako"
+  ],
+  "ok": false,
+  "seconds": 1.761,
+  "operation": "query_pipeline"
+ },
+ {
+  "id": "v5-097",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3"
+  ],
+  "ok": false,
+  "seconds": 1.787,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-098",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.496,
+  "operation": "unsupported"
+ },
+ {
+  "id": "v5-099",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.752,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-100",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8"
+  ],
+  "ok": false,
+  "seconds": 1.557,
+  "operation": "query_records"
+ }
+]

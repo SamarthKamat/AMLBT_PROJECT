@@ -15,7 +15,7 @@ UDI plans each question, **validates the plan against the real columns**, asks f
 
 | Capability | Where | How |
 |---|---|---|
-| **Answer questions on the data** | *Ask* tab | Questions that map to one of 18 controlled operations (table below) on one flat table, chosen by a planner and checked by a validation gate and a concept-grounding check. Questions outside these operations (e.g. yes/no or list answers, ratios of two columns, multi-table joins) are declined or answered only partly. |
+| **Answer questions on the data** | *Ask* tab | Questions that map to one of 19 controlled operations (table below) on one flat table, chosen by a planner and checked by a validation gate and a concept-grounding check. Questions outside these operations (e.g. yes/no or list answers, ratios of two columns, multi-table joins) are declined or answered only partly. |
 | **Column-wise relationships** | *Relationships* tab, "how are the columns related?" | Mixed-type association matrix (Pearson/Spearman, correlation ratio η, bias-corrected Cramér's V), hierarchies (City → State → Country), derived formulas (Profit = Sales − Cost), date rules, keys, data dictionary with semantic types. |
 | **Outlier detection** | "any outliers in X?" | IQR fences + z-score + Isolation Forest (≥ 2 of 3 agree), or multivariate Isolation Forest with per-record drivers. |
 | **EDA** | *EDA* tab, "perform EDA" | Distributions, skew, box plots, category mixes, missingness, association heatmap, KPI over time, auto-written insights; or a focused deep dive on one column. |
@@ -27,8 +27,8 @@ UDI plans each question, **validates the plan against the real columns**, asks f
 | **Root cause** | "why did profit fall?" | Exact decomposition of the change across groups (mix vs rate effects for averages), waterfall chart, most concentrated dimension. |
 | **Segmentation** | "segment the customers" | K-means, k chosen by silhouette, readable segment profiles, PCA map. |
 
-### The 18 operations
-`get_summary` · `get_current_state` · `compare_groups` · `analyze_trend` · `detect_anomalies` · `calculate_correlation` · `predict_value` · `predict_class` · `forecast` · `run_scenario` (Phase 1) and `query_records` · `pivot_table` · `run_eda` · `assess_data_quality` · `describe_relationships` · `explain_change` · `segment_records` · `generate_report` (Phase 2). Nothing outside this list can run: the planner chooses a name, Python executes it. There is no `exec`/`eval` (a test scans the source).
+### The 19 operations
+`query_pipeline` (verified multi-step query: typed steps checked against the data and run by UDI's interpreter, no generated code) · `get_summary` · `get_current_state` · `compare_groups` · `analyze_trend` · `detect_anomalies` · `calculate_correlation` · `predict_value` · `predict_class` · `forecast` · `run_scenario` (Phase 1) and `query_records` · `pivot_table` · `run_eda` · `assess_data_quality` · `describe_relationships` · `explain_change` · `segment_records` · `generate_report` (Phase 2). Nothing outside this list can run: the planner chooses a name, Python executes it. There is no `exec`/`eval` (a test scans the source).
 
 ## 2. Architecture (who does what)
 
@@ -86,7 +86,7 @@ cd ../backend && .venv/bin/python serve.py        # http://localhost:5000
 ## 6. Tests and evaluation
 ```bash
 cd backend
-python -m pytest -q                                    # 178 tests (offline; Gemini replaced by a test double)
+python -m pytest -q                                    # 202 tests (offline; Gemini replaced by a test double)
 cd ..
 python evaluation/run_benchmark.py --planner local --questions benchmark_questions_v3.jsonl   # frozen held-out set v3 (100 q, public data)
 python evaluation/run_benchmark.py --planner keyword   # rule-based comparison (also: local-exact ablation)
@@ -96,6 +96,8 @@ python evaluation/run_llm_direct.py --questions benchmark_questions_v3.jsonl   #
 python evaluation/external/fetch_databench.py          # independent DataBench questions + tables (SHA-256 checked, ~70 MB)
 python evaluation/run_v4.py --system udi-local         # v4: independent + adversarial near-miss questions (also: udi-gemini, code-agent, plain-llm)
 python evaluation/run_v4.py --summary                  # v4 tables, McNemar tests, failure categories
+python evaluation/external/build_v5.py               # v5: 100 random WikiTableQuestions (tables downloaded + hash-pinned)
+python evaluation/run_v5.py --system udi-gemini        # v5 (also: udi-local, code-agent, plain-llm; UDI_PIPELINE=off for the ablation)
 python evaluation/quality_precision.py                 # data-quality checks: false alarms, precision/recall on subtle defects
 python evaluation/make_paper_figures.py                # paper figures
 python evaluation/run_real_datasets.py                 # real datasets, robustness, forecasting, reference domains

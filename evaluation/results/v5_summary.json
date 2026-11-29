@@ -1,0 +1,136 @@
+{
+  "systems": {
+    "code-agent": {
+      "n": 100,
+      "correct": 61,
+      "rate": 0.61,
+      "ci95": [
+        0.512,
+        0.6998
+      ],
+      "answered": 82,
+      "wrong": 21,
+      "declined": 18,
+      "median_seconds": 0.746,
+      "pipeline_used": 0
+    },
+    "plain-llm": {
+      "n": 100,
+      "correct": 49,
+      "rate": 0.49,
+      "ci95": [
+        0.3942,
+        0.5865
+      ],
+      "answered": 76,
+      "wrong": 27,
+      "declined": 24,
+      "median_seconds": 0.662,
+      "pipeline_used": 0
+    },
+    "udi-gemini-nopipe": {
+      "n": 100,
+      "correct": 22,
+      "rate": 0.22,
+      "ci95": [
+        0.15,
+        0.3107
+      ],
+      "answered": 75,
+      "wrong": 53,
+      "declined": 25,
+      "median_seconds": 1.634,
+      "pipeline_used": 0
+    },
+    "udi-gemini": {
+      "n": 100,
+      "correct": 29,
+      "rate": 0.29,
+      "ci95": [
+        0.2101,
+        0.3854
+      ],
+      "answered": 74,
+      "wrong": 45,
+      "declined": 26,
+      "median_seconds": 1.715,
+      "pipeline_used": 49
+    },
+    "udi-local": {
+      "n": 100,
+      "correct": 8,
+      "rate": 0.08,
+      "ci95": [
+        0.0411,
+        0.15
+      ],
+      "answered": 62,
+      "wrong": 54,
+      "declined": 38,
+      "median_seconds": 0.012,
+      "pipeline_used": 0
+    }
+  },
+  "pairs": {
+    "code-agent vs plain-llm": {
+      "first_only": 25,
+      "second_only": 13,
+      "n": 100,
+      "p": 0.07295138851623051
+    },
+    "code-agent vs udi-gemini": {
+      "first_only": 37,
+      "second_only": 5,
+      "n": 100,
+      "p": 4.4337048166198656e-07
+    },
+    "code-agent vs udi-gemini-nopipe": {
+      "first_only": 44,
+      "second_only": 5,
+      "n": 100,
+      "p": 7.59715845788378e-09
+    },
+    "code-agent vs udi-local": {
+      "first_only": 55,
+      "second_only": 2,
+      "n": 100,
+      "p": 2.295386103412511e-14
+    },
+    "plain-llm vs udi-gemini": {
+      "first_only": 28,
+      "second_only": 8,
+      "n": 100,
+      "p": 0.0011932429624721408
+    },
+    "plain-llm vs udi-gemini-nopipe": {
+      "first_only": 35,
+      "second_only": 8,
+      "n": 100,
+      "p": 4.1934157934520044e-05
+    },
+    "plain-llm vs udi-local": {
+      "first_only": 45,
+      "second_only": 4,
+      "n": 100,
+      "p": 8.225455871979648e-10
+    },
+    "udi-gemini vs udi-gemini-nopipe": {
+      "first_only": 11,
+      "second_only": 4,
+      "n": 100,
+      "p": 0.11846923828125
+    },
+    "udi-gemini vs udi-local": {
+      "first_only": 22,
+      "second_only": 1,
+      "n": 100,
+      "p": 5.7220458984375e-06
+    },
+    "udi-gemini-nopipe vs udi-local": {
+      "first_only": 16,
+      "second_only": 2,
+      "n": 100,
+      "p": 0.001312255859375
+    }
+  }
+}

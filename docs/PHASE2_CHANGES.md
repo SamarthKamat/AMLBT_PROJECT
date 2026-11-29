@@ -67,3 +67,9 @@
 | Public link must open without sign-in, with code, run instructions and data-access steps | Repository is public; README lists every command; DataBench data are fetched and hash-checked by `evaluation/external/fetch_databench.py` | README §6 |
 
 Defects found by v4 and fixed after its run (not re-scored): counting a text column crashed; a plan naming the same column as measure and grouping was rejected instead of counting records per group.
+
+### Final round — verified query pipeline and a second held-out set
+
+* **Verified query pipeline** (`backend/pipeline_engine.py`, operation `query_pipeline`): the LLM planner may express a question that no fixed operation covers as up to ten typed steps (filter, sort, head/tail, groupby, value_counts, derive, select, reduce, test). The gate checks each column where it is used and each filter value against the data; UDI's interpreter runs the steps and shows every intermediate table. No generated code is executed (a test scans the module). `UDI_PIPELINE=off` restores the earlier planner prompt for the ablation.
+* **Held-out set v5**: 100 questions drawn at random (seed 2026) from the WikiTableQuestions unseen-table split, frozen with its protocol (`evaluation/external/V5_PROTOCOL.md`) before any run. Result (Gemini 3.5 Flash-Lite for every LLM system): UDI + Gemini 22% → 29% with the pipeline (p = 0.12); code agent 61%; plain LLM 49%; offline planner 8%. Reported as measured: on small web tables whose questions depend on row order and cross-row arithmetic, LLM baselines remain clearly better.
+* A CSV-loader fix for backslash-escaped quotes was made after the offline v5 run failed to load three tables and before any LLM run; all systems then ran once.
