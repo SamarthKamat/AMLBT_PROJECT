@@ -370,3 +370,53 @@ def test_forecast_guard_rejects_a_diverging_refit(retail, monkeypatch):
     res = execute(validate_plan(AnalysisPlan(operation="forecast", target_column="Units_Sold", frequency="W", forecast_horizon=4, aggregation="sum"), df, prof, roles), ctx)
     assert max(r["forecast"] for r in res["forecast"]["periods"]) < 1e9
     assert res["evaluation"]["selected_model"] != "Exploding model" or not any("diverged" in l for l in res["limitations"])
+
+
+# ----------------------------------------------------------------------------- concept grounding (clarify, do not substitute)
+def _grounding_case(df, q, plan=None):
+    import grounding
+    prof = profile_dataframe(df, "t")
+    plan = plan or LocalPlanner().plan_question(q, df, prof, infer_semantics(df, prof))[0]
+    return grounding.check(q, plan, df, prof)
+
+
+def _hr_like(n=120, seed=4):
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame({"EmployeeNumber": np.arange(n), "Department": rng.choice(["Sales", "R&D", "HR"], n), "JobRole": rng.choice(["Manager", "Analyst"], n),
+                         "MonthlyIncome": rng.integers(2000, 9000, n), "DistanceFromHome": rng.integers(1, 30, n), "Age": rng.integers(20, 60, n),
+                         "MaritalStatus": rng.choice(["Single", "Married"], n), "Attrition": rng.choice(["Yes", "No"], n)})
+
+
+@pytest.mark.parametrize("q", ["What is the average commute time in minutes?", "What is the average department age?", "Which team lead has the highest attrition?",
+                               "Average number of sick days by department", "How many company cars are there?"])
+def test_grounding_asks_instead_of_substituting(q):
+    g = _grounding_case(_hr_like(), q)
+    assert g and "not" in g["question"], q
+
+
+@pytest.mark.parametrize("q", ["What is the average employee salary?", "Which job role has the highest attrition rate?", "Average monthly income by department",
+                               "Which marital status has the lowest average age?", "How many employees are in Sales?", "What is the average distance from home?"])
+def test_grounding_leaves_answerable_questions_alone(q):
+    assert _grounding_case(_hr_like(), q) is None, q
+
+
+def test_grounding_applies_to_any_planner_plan():
+    # an LLM-style plan that maps "commute time" onto a real column is still caught
+    df = _hr_like()
+    plan = AnalysisPlan(operation="get_summary", target_column="DistanceFromHome", aggregation="mean")
+    g = _grounding_case(df, "What is the average commute time in minutes?", plan)
+    assert g and "DistanceFromHome" in g["options"]
+
+
+def test_grounding_clarification_reaches_the_api():
+    # an LLM planner (scripted test double) maps "commute time" onto a real column; the API asks instead of answering
+    from tests.fake_llm import ScriptedLLM
+    llm = ScriptedLLM()
+    llm.add("What is the average commute time in minutes?", operation="get_summary", target_column="DistanceFromHome", aggregation="mean")
+    app = create_app(llm=llm, planner_mode="gemini")
+    c = app.test_client()
+    buf = io.BytesIO()
+    _hr_like().to_csv(buf, index=False)
+    sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "hr.csv")}, content_type="multipart/form-data").get_json()["session_id"]
+    body = c.post("/api/chat", json={"session_id": sid, "message": "What is the average commute time in minutes?"}).get_json()
+    assert body["type"] == "clarification" and "commute" in body["answer"] and "DistanceFromHome" in body["options"]
