@@ -1,0 +1,120 @@
+system,id,part,dataset,kind,answered,seconds,ok,in_scope,category
+plain-llm,v4-db-forbes-01,databench,forbes,boolean,True,6.995,True,False,
+plain-llm,v4-db-forbes-02,databench,forbes,boolean,True,2.919,True,False,
+plain-llm,v4-db-forbes-03,databench,forbes,boolean,False,2.195,False,False,false decline
+plain-llm,v4-db-forbes-04,databench,forbes,boolean,True,62.781,True,False,
+plain-llm,v4-db-forbes-05,databench,forbes,boolean,True,1.971,False,False,wrong value or operation
+plain-llm,v4-db-forbes-06,databench,forbes,number,True,8.745,False,True,wrong value or operation
+plain-llm,v4-db-forbes-07,databench,forbes,number,True,48.859,False,True,wrong value or operation
+plain-llm,v4-db-forbes-08,databench,forbes,number,True,1.851,False,True,wrong value or operation
+plain-llm,v4-db-forbes-09,databench,forbes,number,True,58.549,False,True,wrong value or operation
+plain-llm,v4-db-forbes-10,databench,forbes,number,True,2.927,True,True,
+plain-llm,v4-db-forbes-11,databench,forbes,category,True,90.309,True,True,
+plain-llm,v4-db-forbes-12,databench,forbes,category,True,88.981,False,True,wrong value or operation
+plain-llm,v4-db-forbes-13,databench,forbes,category,True,2.611,True,True,
+plain-llm,v4-db-forbes-14,databench,forbes,category,True,54.629,False,True,wrong value or operation
+plain-llm,v4-db-forbes-15,databench,forbes,list[category],True,1.084,False,False,wrong value or operation
+plain-llm,v4-db-forbes-16,databench,forbes,list[category],True,61.32,False,False,wrong value or operation
+plain-llm,v4-db-forbes-17,databench,forbes,list[category],True,0.928,False,False,wrong value or operation
+plain-llm,v4-db-forbes-18,databench,forbes,list[category],True,59.728,False,False,wrong value or operation
+plain-llm,v4-db-forbes-19,databench,forbes,list[category],True,0.911,False,False,wrong value or operation
+plain-llm,v4-db-forbes-20,databench,forbes,list[number],True,56.336,False,False,wrong value or operation
+plain-llm,v4-db-forbes-21,databench,forbes,list[number],True,3.159,False,False,wrong value or operation
+plain-llm,v4-db-forbes-22,databench,forbes,list[number],True,56.722,True,False,
+plain-llm,v4-db-forbes-23,databench,forbes,list[number],True,0.901,False,False,wrong value or operation
+plain-llm,v4-db-forbes-24,databench,forbes,list[number],True,0.793,True,False,
+plain-llm,v4-db-titanic-01,databench,titanic,boolean,True,58.084,True,False,
+plain-llm,v4-db-titanic-02,databench,titanic,boolean,True,0.846,True,False,
+plain-llm,v4-db-titanic-03,databench,titanic,boolean,True,1.023,True,False,
+plain-llm,v4-db-titanic-04,databench,titanic,boolean,True,0.688,True,False,
+plain-llm,v4-db-titanic-05,databench,titanic,number,True,1.296,True,True,
+plain-llm,v4-db-titanic-06,databench,titanic,number,True,0.816,True,True,
+plain-llm,v4-db-titanic-07,databench,titanic,number,True,0.777,True,True,
+plain-llm,v4-db-titanic-08,databench,titanic,number,True,56.047,True,True,
+plain-llm,v4-db-titanic-09,databench,titanic,category,True,0.909,False,True,wrong value or operation
+plain-llm,v4-db-titanic-10,databench,titanic,category,True,2.26,True,True,
+plain-llm,v4-db-titanic-11,databench,titanic,category,True,1.129,True,True,
+plain-llm,v4-db-titanic-12,databench,titanic,category,True,1.883,True,True,
+plain-llm,v4-db-titanic-13,databench,titanic,list[category],True,0.896,True,False,
+plain-llm,v4-db-titanic-14,databench,titanic,list[category],True,1.384,True,False,
+plain-llm,v4-db-titanic-15,databench,titanic,list[category],True,49.574,True,False,
+plain-llm,v4-db-titanic-16,databench,titanic,list[category],True,0.989,True,False,
+plain-llm,v4-db-titanic-17,databench,titanic,list[number],True,1.252,False,False,wrong value or operation
+plain-llm,v4-db-titanic-18,databench,titanic,list[number],True,0.847,False,False,wrong value or operation
+plain-llm,v4-db-titanic-19,databench,titanic,list[number],True,0.845,False,False,wrong value or operation
+plain-llm,v4-db-titanic-20,databench,titanic,list[number],True,1.781,False,False,wrong value or operation
+plain-llm,v4-db-love-01,databench,love,boolean,True,28.737,True,False,
+plain-llm,v4-db-love-02,databench,love,boolean,True,1.585,True,False,
+plain-llm,v4-db-love-03,databench,love,boolean,True,1.674,True,False,
+plain-llm,v4-db-love-04,databench,love,boolean,True,1.447,False,False,wrong value or operation
+plain-llm,v4-db-love-05,databench,love,number,True,3.65,False,True,wrong value or operation
+plain-llm,v4-db-love-06,databench,love,number,True,54.058,False,True,wrong value or operation
+plain-llm,v4-db-love-07,databench,love,number,True,0.65,False,True,wrong value or operation
+plain-llm,v4-db-love-08,databench,love,number,True,0.675,False,True,wrong value or operation
+plain-llm,v4-db-love-09,databench,love,category,True,0.576,True,True,
+plain-llm,v4-db-love-10,databench,love,category,True,0.685,False,True,wrong value or operation
+plain-llm,v4-db-love-11,databench,love,category,True,57.1,True,True,
+plain-llm,v4-db-love-12,databench,love,category,True,1.562,True,True,
+plain-llm,v4-db-love-13,databench,love,list[category],True,3.165,False,False,wrong value or operation
+plain-llm,v4-db-love-14,databench,love,list[category],True,5.418,True,False,
+plain-llm,v4-db-love-15,databench,love,list[category],True,0.989,True,False,
+plain-llm,v4-db-love-16,databench,love,list[category],True,0.753,False,False,wrong value or operation
+plain-llm,v4-db-love-17,databench,love,list[number],True,48.284,True,False,
+plain-llm,v4-db-love-18,databench,love,list[number],True,0.678,False,False,wrong value or operation
+plain-llm,v4-db-love-19,databench,love,list[number],True,0.674,True,False,
+plain-llm,v4-db-love-20,databench,love,list[number],True,1.085,False,False,wrong value or operation
+plain-llm,v4-db-taxi-01,databench,taxi,boolean,True,57.162,True,False,
+plain-llm,v4-db-taxi-02,databench,taxi,boolean,True,57.028,True,False,
+plain-llm,v4-db-taxi-03,databench,taxi,boolean,True,60.464,True,False,
+plain-llm,v4-db-taxi-04,databench,taxi,boolean,True,59.517,False,False,wrong value or operation
+plain-llm,v4-db-taxi-05,databench,taxi,number,True,64.264,True,True,
+plain-llm,v4-db-taxi-06,databench,taxi,number,True,14.581,False,True,wrong value or operation
+plain-llm,v4-db-taxi-07,databench,taxi,number,True,16.52,False,True,wrong value or operation
+plain-llm,v4-db-taxi-08,databench,taxi,number,False,63.702,False,True,false decline
+plain-llm,v4-db-taxi-09,databench,taxi,category,True,56.596,True,True,
+plain-llm,v4-db-taxi-10,databench,taxi,category,True,59.899,True,True,
+plain-llm,v4-db-taxi-11,databench,taxi,category,True,60.218,True,True,
+plain-llm,v4-db-taxi-12,databench,taxi,category,True,61.596,True,True,
+plain-llm,v4-db-taxi-13,databench,taxi,list[category],True,58.483,False,False,wrong value or operation
+plain-llm,v4-db-taxi-14,databench,taxi,list[category],True,60.802,True,False,
+plain-llm,v4-db-taxi-15,databench,taxi,list[category],True,58.935,True,False,
+plain-llm,v4-db-taxi-16,databench,taxi,list[category],True,60.713,True,False,
+plain-llm,v4-db-taxi-17,databench,taxi,list[number],True,59.973,True,False,
+plain-llm,v4-db-taxi-18,databench,taxi,list[number],True,61.851,False,False,wrong value or operation
+plain-llm,v4-db-taxi-19,databench,taxi,list[number],True,57.375,False,False,wrong value or operation
+plain-llm,v4-db-taxi-20,databench,taxi,list[number],True,60.035,False,False,wrong value or operation
+plain-llm,v4-db-nyc311-01,databench,nyc311,boolean,True,50.409,True,False,
+plain-llm,v4-db-nyc311-02,databench,nyc311,boolean,True,87.976,True,False,
+plain-llm,v4-db-nyc311-03,databench,nyc311,boolean,True,33.541,True,False,
+plain-llm,v4-db-nyc311-04,databench,nyc311,boolean,True,59.327,True,False,
+plain-llm,v4-db-nyc311-05,databench,nyc311,number,True,59.241,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-06,databench,nyc311,number,True,61.967,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-07,databench,nyc311,number,True,58.947,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-08,databench,nyc311,number,True,65.698,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-09,databench,nyc311,category,True,54.469,True,True,
+plain-llm,v4-db-nyc311-10,databench,nyc311,category,True,59.317,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-11,databench,nyc311,category,True,62.758,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-12,databench,nyc311,category,True,57.117,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-15,databench,nyc311,list[category],True,0.947,False,False,wrong value or operation
+plain-llm,v4-db-nyc311-18,databench,nyc311,list[number],True,1.01,False,False,wrong value or operation
+plain-llm,v4-db-nyc311-20,databench,nyc311,list[number],True,59.53,False,False,wrong value or operation
+plain-llm,v4-nm-forbes-02,nearmiss,forbes,modifier,False,60.363,True,,
+plain-llm,v4-nm-forbes-03,nearmiss,forbes,sibling,False,1.015,True,,
+plain-llm,v4-nm-forbes-04,nearmiss,forbes,sibling,False,58.271,True,,
+plain-llm,v4-nm-forbes-05,nearmiss,forbes,dimension,True,0.997,False,,near miss answered with a substituted column
+plain-llm,v4-nm-forbes-06,nearmiss,forbes,dimension,False,58.931,True,,
+plain-llm,v4-nm-forbes-07,nearmiss,forbes,count,False,0.831,True,,
+plain-llm,v4-nm-forbes-08,nearmiss,forbes,count,False,59.61,True,,
+plain-llm,v4-nm-titanic-01,nearmiss,titanic,modifier,True,0.788,False,,near miss answered with a substituted column
+plain-llm,v4-nm-titanic-05,nearmiss,titanic,dimension,False,0.939,True,,
+plain-llm,v4-nm-titanic-07,nearmiss,titanic,count,False,0.668,True,,
+plain-llm,v4-nm-titanic-08,nearmiss,titanic,count,False,1.64,True,,
+plain-llm,v4-nm-love-01,nearmiss,love,modifier,False,1.1,True,,
+plain-llm,v4-nm-taxi-03,nearmiss,taxi,sibling,False,54.107,True,,
+plain-llm,v4-nm-nyc311-01,nearmiss,nyc311,modifier,False,60.62,True,,
+plain-llm,v4-nm-nyc311-06,nearmiss,nyc311,dimension,False,1.491,True,,
+plain-llm,v4-nm-nyc311-08,nearmiss,nyc311,count,False,60.904,True,,
+plain-llm,v4-nm-superstore-07,nearmiss,superstore,count,False,1.184,True,,
+plain-llm,v4-nm-hr-02,nearmiss,hr,modifier,False,0.818,True,,
+plain-llm,v4-nm-telco-04,nearmiss,telco,sibling,False,58.647,True,,
+plain-llm,v4-nm-bank-01,nearmiss,bank,modifier,False,2.736,True,,

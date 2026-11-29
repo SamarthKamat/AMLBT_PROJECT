@@ -309,7 +309,7 @@ def v4_figure():
         rows += list(_csv.DictReader(open(f, encoding="utf-8")))
     items = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "evaluation" / "benchmark_questions_v4.jsonl", encoding="utf-8")}
     systems = [(lab, key) for lab, key in V4_SYSTEMS if any(r["system"] == key for r in rows)]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL, 1.95), gridspec_kw={"width_ratios": [2.3, 1]}, sharey=True)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(COL, 1.95), gridspec_kw={"width_ratios": [2.1, 1]}, sharey=True)
     ys = np.arange(len(systems))[::-1]
     for y, (lab, key) in zip(ys, systems):
         rs = [r for r in rows if r["system"] == key]
@@ -326,17 +326,17 @@ def v4_figure():
         nm = [r for r in rs if r["part"] == "nearmiss"]
         rate = 100 * sum(r["ok"] == "True" for r in nm) / max(1, len(nm))
         b.barh(y, rate, color=NAVY, height=0.62)
-        b.text(min(rate, 100) + 2, y, f"{rate:.0f}%", va="center", fontsize=5.6)
+        b.text(min(rate, 100) + 2, y, f"{rate:.0f}%" + ("*" if len(nm) < 72 else ""), va="center", fontsize=5.6)
     a.set_yticks(ys)
     a.set_yticklabels([lab for lab, _ in systems], fontsize=6)
     a.set_xlim(0, 41)
-    a.set_xlabel("DataBench answers (n = 41)", fontsize=6)
+    a.set_xlabel("DataBench answers (n = 41)\n", fontsize=6, linespacing=0.9)
     a.grid(axis="y", visible=False)
     a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.32), ncol=3, fontsize=5.6, frameon=False, handlelength=1, columnspacing=0.8)
     b.set_xlim(0, 125)
     b.set_xticks([0, 50, 100])
     b.xaxis.set_major_formatter(mtick.PercentFormatter())
-    b.set_xlabel("near misses declined", fontsize=6)
+    b.set_xlabel("near misses\nrefused", fontsize=6, linespacing=0.9)
     b.grid(axis="y", visible=False)
     for ax_ in (a, b):
         ax_.tick_params(axis="x", labelsize=5.8)
