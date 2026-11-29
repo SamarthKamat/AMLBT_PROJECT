@@ -50,8 +50,13 @@ def _read_csv_raw(path: Path) -> pd.DataFrame:
             with open(path, "r", encoding=enc, newline="") as fh:
                 head = fh.read(20000)
             sep = _detect_delimiter(head)
-            return pd.read_csv(path, header=None, dtype=str, sep=sep, encoding=enc,
-                               keep_default_na=False, skip_blank_lines=True, engine="c")
+            try:
+                return pd.read_csv(path, header=None, dtype=str, sep=sep, encoding=enc,
+                                   keep_default_na=False, skip_blank_lines=True, engine="c")
+            except pd.errors.ParserError:
+                # quotes escaped with a backslash (\") instead of doubled ("") — common in exported web tables
+                return pd.read_csv(path, header=None, dtype=str, sep=sep, encoding=enc, escapechar="\\",
+                                   keep_default_na=False, skip_blank_lines=True, engine="python")
         except UnicodeDecodeError as exc:
             last_err = exc
             continue

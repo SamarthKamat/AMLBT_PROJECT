@@ -514,3 +514,11 @@ def test_pipeline_is_validated_before_anything_runs(steps, code):
 def test_pipeline_runs_no_generated_code():
     src = (Path(__file__).resolve().parents[1] / "pipeline_engine.py").read_text()
     assert "exec(" not in src and "eval(" not in src and "__import__" not in src and "compile(" not in src
+
+
+def test_csv_with_backslash_escaped_quotes_loads(tmp_path):
+    from data_profiler import load_dataset
+    p = tmp_path / "t.csv"
+    p.write_text('"Title","Summary","Year"\n"A","He said \\"hi\\", then left","1999"\n"B","plain, text","2001"\n"C","x","2003"\n', encoding="utf-8")
+    df = load_dataset(p)
+    assert df.shape == (3, 3) and df["Year"].tolist() == [1999, 2001, 2003]

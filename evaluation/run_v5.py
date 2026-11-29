@@ -125,7 +125,7 @@ def run_udi(system, items):
             body = r.get_json() or {}
             sids[t] = body.get("session_id")
         if not sids[t]:
-            rows.append({"id": it["id"], "status": "UPLOAD_FAILED", "answered": False, "answer": None, "seconds": None, "plan": {}})
+            rows.append({"id": it["id"], "status": "UPLOAD_FAILED", "answered": False, "candidates": [], "ok": False, "seconds": None, "operation": None})
             continue
         store.get(sids[t]).reset_conversation()
         t0 = time.time()
@@ -161,13 +161,19 @@ def run_llm(system, items):
     rows = []
     for it in items:
         p = WTQ / it["table"]
-        df = load_dataset(p)
+        try:
+            df = load_dataset(p)
+        except Exception:                             # the code agent gets the same loader as UDI
+            df = None
         if it["id"] in cache and not cache[it["id"]].get("error"):
             r = cache[it["id"]]
         else:
             if system == "plain-llm":
                 prompt = PLAIN.format(csv=p.read_text(encoding="utf-8", errors="ignore")[:run_v4.MAX_CHARS], q=it["q"])
             else:
+                if df is None:
+                    rows.append({"id": it["id"], "answered": False, "answer": None, "ok": False, "seconds": None, "error": None, "exec_error": "table could not be loaded"})
+                    continue
                 schema = "\n".join(f"- {c}: {t}" for c, t in df.dtypes.astype(str).items())
                 prompt = run_v4.CODE_PROMPT.format(rows=len(df), schema=schema, head=df.head(3).to_csv(index=False)[:4000], q=it["q"])
             try:
