@@ -1,0 +1,63 @@
+{
+  "systems": {
+    "code-agent": {
+      "answerable_n": 29,
+      "correct": 25,
+      "ci95": [
+        0.6944,
+        0.945
+      ],
+      "wrong": 2,
+      "false_refusals": 2,
+      "near_miss_n": 10,
+      "valid_refusals": 9,
+      "refusal_precision": 0.8182,
+      "hr04": "29"
+    },
+    "plain-llm": {
+      "answerable_n": 2,
+      "correct": 1,
+      "ci95": [
+        0.0945,
+        0.9055
+      ],
+      "wrong": 0,
+      "false_refusals": 1,
+      "near_miss_n": 1,
+      "valid_refusals": 1,
+      "refusal_precision": 0.5,
+      "hr04": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\":"
+    },
+    "udi-local": {
+      "answerable_n": 29,
+      "correct": 9,
+      "ci95": [
+        0.1728,
+        0.4923
+      ],
+      "wrong": 11,
+      "false_refusals": 9,
+      "near_miss_n": 10,
+      "valid_refusals": 9,
+      "refusal_precision": 0.5,
+      "hr04": "answer"
+    }
+  },
+  "pairs_all_items": {
+    "code-agent vs plain-llm": {
+      "first_only": 32,
+      "second_only": 0,
+      "p": 4.656612873077393e-10
+    },
+    "code-agent vs udi-local": {
+      "first_only": 17,
+      "second_only": 1,
+      "p": 0.00014495849609375
+    },
+    "plain-llm vs udi-local": {
+      "first_only": 1,
+      "second_only": 17,
+      "p": 0.00014495849609375
+    }
+  }
+}

@@ -1,0 +1,282 @@
+[
+ {
+  "id": "v6-GS01",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-GS02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-GS03",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-GS04",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-GS05",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-GS06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-HR01",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-HR02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-HR03",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-HR04",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-HR05",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.936
+ },
+ {
+  "id": "v6-HR06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-TC01",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-TC02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-TC03",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-TC04",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-TC05",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Electronic check",
+  "seconds": 2.124
+ },
+ {
+  "id": "v6-TC06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-BM01",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-BM02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-BM03",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-BM04",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-BM05",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-BM06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-DB01",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-DB02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-DB03",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-DB04",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-DB05",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-DB06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM01",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM03",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM04",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM05",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.944
+ },
+ {
+  "id": "v6-NM08",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM09",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v6-NM10",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ }
+]
