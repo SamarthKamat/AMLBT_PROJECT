@@ -22,6 +22,7 @@ grouping or target); otherwise UDI asks what a row represents.
 from __future__ import annotations
 
 import difflib
+import os
 import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -107,7 +108,9 @@ class Vocabulary:
         out = []
         for c, toks in self.col_tokens.items():
             if t in toks or any(len(k) >= 4 and len(t) >= 4 and (t.startswith(k) or k.startswith(t)) and abs(len(t) - len(k)) <= 3 for k in toks) \
-                    or any(len(t) >= 4 and t in k and len(k) <= len(t) + 2 for k in toks):          # "class" in "pclass"
+                    or any(len(t) >= 4 and t in k and len(k) <= len(t) + 2 for k in toks) \
+                    or any(len(t) >= 6 and len(k) >= 6 and os.path.commonprefix([t, k]).__len__() >= max(6, int(0.75 * min(len(t), len(k)))) for k in toks):
+                # "class" in "pclass"; shared stem: "survivor" ~ "survived"
                 out.append(c)
         return out
 
