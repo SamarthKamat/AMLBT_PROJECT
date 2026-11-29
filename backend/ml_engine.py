@@ -577,6 +577,10 @@ def _shared_limits(model: TrainedModel, cached: bool) -> List[str]:
     if top and top.get("share_%", 0) >= 30:
         lim.append(f"One column, '{top['feature']}', carries {top['share_%']:.0f}% of the model's attribution. Confirm it is known at the time of "
                    f"prediction (e.g. a call duration is only known after the call); if not, ask again 'without {top['feature']}'.")
+    feats = list(model.features or [])
+    if feats:
+        lim.append(f"Decision-time check: the model uses {len(feats)} column(s) ({', '.join(feats[:10])}{', ...' if len(feats) > 10 else ''}). "
+                   f"Use it only for decisions taken when all of them are known; exclude any recorded after the outcome by asking again 'without <column>'.")
     p = ev.get("p_value_vs_runner_up")
     if p is not None and p > 0.05 and ev.get("runner_up"):
         lim.append(f"The selected model is not significantly better than the runner-up ({ev['runner_up']}, paired fold test p = {p:.2f}); either is a reasonable choice.")

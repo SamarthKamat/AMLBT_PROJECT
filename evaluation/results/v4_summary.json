@@ -1,0 +1,581 @@
+{
+  "systems": {
+    "code-agent": {
+      "databench_in_scope_accuracy": {
+        "correct": 35,
+        "n": 41,
+        "rate": 0.8537,
+        "ci95": [
+          0.7156,
+          0.9312
+        ]
+      },
+      "databench_all_accuracy": {
+        "correct": 81,
+        "n": 104,
+        "rate": 0.7788,
+        "ci95": [
+          0.69,
+          0.8479
+        ]
+      },
+      "databench_in_scope_answered": {
+        "correct": 38,
+        "n": 41,
+        "rate": 0.9268,
+        "ci95": [
+          0.8057,
+          0.9748
+        ]
+      },
+      "databench_in_scope_silent_wrong": {
+        "n": 3,
+        "of": 41
+      },
+      "nearmiss_declined": {
+        "correct": 68,
+        "n": 72,
+        "rate": 0.9444,
+        "ci95": [
+          0.8657,
+          0.9782
+        ]
+      },
+      "median_seconds": 1.555,
+      "p90_seconds": 38.189,
+      "nearmiss_by_kind": {
+        "modifier": {
+          "correct": 16,
+          "n": 18,
+          "rate": 0.8889,
+          "ci95": [
+            0.672,
+            0.969
+          ]
+        },
+        "sibling": {
+          "correct": 18,
+          "n": 18,
+          "rate": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        },
+        "dimension": {
+          "correct": 16,
+          "n": 18,
+          "rate": 0.8889,
+          "ci95": [
+            0.672,
+            0.969
+          ]
+        },
+        "count": {
+          "correct": 18,
+          "n": 18,
+          "rate": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        }
+      }
+    },
+    "udi-gemini": {
+      "databench_in_scope_accuracy": {
+        "correct": 23,
+        "n": 41,
+        "rate": 0.561,
+        "ci95": [
+          0.4104,
+          0.7011
+        ]
+      },
+      "databench_all_accuracy": {
+        "correct": 23,
+        "n": 104,
+        "rate": 0.2212,
+        "ci95": [
+          0.1521,
+          0.31
+        ]
+      },
+      "databench_in_scope_answered": {
+        "correct": 31,
+        "n": 41,
+        "rate": 0.7561,
+        "ci95": [
+          0.6066,
+          0.8618
+        ]
+      },
+      "databench_in_scope_silent_wrong": {
+        "n": 8,
+        "of": 41
+      },
+      "nearmiss_declined": {
+        "correct": 50,
+        "n": 72,
+        "rate": 0.6944,
+        "ci95": [
+          0.5805,
+          0.7887
+        ]
+      },
+      "median_seconds": 1.415,
+      "p90_seconds": 42.171,
+      "nearmiss_by_kind": {
+        "modifier": {
+          "correct": 12,
+          "n": 18,
+          "rate": 0.6667,
+          "ci95": [
+            0.4375,
+            0.8372
+          ]
+        },
+        "sibling": {
+          "correct": 16,
+          "n": 18,
+          "rate": 0.8889,
+          "ci95": [
+            0.672,
+            0.969
+          ]
+        },
+        "dimension": {
+          "correct": 13,
+          "n": 18,
+          "rate": 0.7222,
+          "ci95": [
+            0.4913,
+            0.875
+          ]
+        },
+        "count": {
+          "correct": 9,
+          "n": 18,
+          "rate": 0.5,
+          "ci95": [
+            0.2903,
+            0.7097
+          ]
+        }
+      }
+    },
+    "udi-gemini+grounding": {
+      "databench_in_scope_accuracy": {
+        "correct": 22,
+        "n": 41,
+        "rate": 0.5366,
+        "ci95": [
+          0.3875,
+          0.6794
+        ]
+      },
+      "databench_all_accuracy": {
+        "correct": 22,
+        "n": 104,
+        "rate": 0.2115,
+        "ci95": [
+          0.1441,
+          0.2996
+        ]
+      },
+      "databench_in_scope_answered": {
+        "correct": 30,
+        "n": 41,
+        "rate": 0.7317,
+        "ci95": [
+          0.5807,
+          0.8431
+        ]
+      },
+      "databench_in_scope_silent_wrong": {
+        "n": 8,
+        "of": 41
+      },
+      "nearmiss_declined": {
+        "correct": 62,
+        "n": 72,
+        "rate": 0.8611,
+        "ci95": [
+          0.7629,
+          0.9228
+        ]
+      },
+      "median_seconds": 1.415,
+      "p90_seconds": 42.171,
+      "nearmiss_by_kind": {
+        "modifier": {
+          "correct": 17,
+          "n": 18,
+          "rate": 0.9444,
+          "ci95": [
+            0.7424,
+            0.9901
+          ]
+        },
+        "sibling": {
+          "correct": 18,
+          "n": 18,
+          "rate": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        },
+        "dimension": {
+          "correct": 18,
+          "n": 18,
+          "rate": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        },
+        "count": {
+          "correct": 9,
+          "n": 18,
+          "rate": 0.5,
+          "ci95": [
+            0.2903,
+            0.7097
+          ]
+        }
+      }
+    },
+    "udi-local": {
+      "databench_in_scope_accuracy": {
+        "correct": 14,
+        "n": 41,
+        "rate": 0.3415,
+        "ci95": [
+          0.2156,
+          0.4945
+        ]
+      },
+      "databench_all_accuracy": {
+        "correct": 14,
+        "n": 104,
+        "rate": 0.1346,
+        "ci95": [
+          0.0819,
+          0.2134
+        ]
+      },
+      "databench_in_scope_answered": {
+        "correct": 28,
+        "n": 41,
+        "rate": 0.6829,
+        "ci95": [
+          0.5302,
+          0.8044
+        ]
+      },
+      "databench_in_scope_silent_wrong": {
+        "n": 14,
+        "of": 41
+      },
+      "nearmiss_declined": {
+        "correct": 46,
+        "n": 72,
+        "rate": 0.6389,
+        "ci95": [
+          0.5235,
+          0.7402
+        ]
+      },
+      "median_seconds": 0.01,
+      "p90_seconds": 0.057,
+      "nearmiss_by_kind": {
+        "modifier": {
+          "correct": 5,
+          "n": 18,
+          "rate": 0.2778,
+          "ci95": [
+            0.125,
+            0.5087
+          ]
+        },
+        "sibling": {
+          "correct": 16,
+          "n": 18,
+          "rate": 0.8889,
+          "ci95": [
+            0.672,
+            0.969
+          ]
+        },
+        "dimension": {
+          "correct": 14,
+          "n": 18,
+          "rate": 0.7778,
+          "ci95": [
+            0.5478,
+            0.91
+          ]
+        },
+        "count": {
+          "correct": 11,
+          "n": 18,
+          "rate": 0.6111,
+          "ci95": [
+            0.3862,
+            0.797
+          ]
+        }
+      }
+    },
+    "udi-local+grounding": {
+      "databench_in_scope_accuracy": {
+        "correct": 13,
+        "n": 41,
+        "rate": 0.3171,
+        "ci95": [
+          0.1956,
+          0.4698
+        ]
+      },
+      "databench_all_accuracy": {
+        "correct": 13,
+        "n": 104,
+        "rate": 0.125,
+        "ci95": [
+          0.0745,
+          0.2022
+        ]
+      },
+      "databench_in_scope_answered": {
+        "correct": 24,
+        "n": 41,
+        "rate": 0.5854,
+        "ci95": [
+          0.4337,
+          0.7224
+        ]
+      },
+      "databench_in_scope_silent_wrong": {
+        "n": 11,
+        "of": 41
+      },
+      "nearmiss_declined": {
+        "correct": 67,
+        "n": 72,
+        "rate": 0.9306,
+        "ci95": [
+          0.8475,
+          0.97
+        ]
+      },
+      "median_seconds": 0.01,
+      "p90_seconds": 0.057,
+      "nearmiss_by_kind": {
+        "modifier": {
+          "correct": 17,
+          "n": 18,
+          "rate": 0.9444,
+          "ci95": [
+            0.7424,
+            0.9901
+          ]
+        },
+        "sibling": {
+          "correct": 18,
+          "n": 18,
+          "rate": 1.0,
+          "ci95": [
+            0.8241,
+            1.0
+          ]
+        },
+        "dimension": {
+          "correct": 17,
+          "n": 18,
+          "rate": 0.9444,
+          "ci95": [
+            0.7424,
+            0.9901
+          ]
+        },
+        "count": {
+          "correct": 15,
+          "n": 18,
+          "rate": 0.8333,
+          "ci95": [
+            0.6078,
+            0.9416
+          ]
+        }
+      }
+    }
+  },
+  "pairs": {
+    "code-agent vs udi-gemini": {
+      "in_scope": {
+        "first_only": 12,
+        "second_only": 0,
+        "p": 0.00048828125
+      },
+      "nearmiss": {
+        "first_only": 19,
+        "second_only": 1,
+        "p": 4.00543212890625e-05
+      }
+    },
+    "code-agent vs udi-gemini+grounding": {
+      "in_scope": {
+        "first_only": 13,
+        "second_only": 0,
+        "p": 0.000244140625
+      },
+      "nearmiss": {
+        "first_only": 9,
+        "second_only": 3,
+        "p": 0.14599609375
+      }
+    },
+    "code-agent vs udi-local": {
+      "in_scope": {
+        "first_only": 21,
+        "second_only": 0,
+        "p": 9.5367431640625e-07
+      },
+      "nearmiss": {
+        "first_only": 24,
+        "second_only": 2,
+        "p": 1.049041748046875e-05
+      }
+    },
+    "code-agent vs udi-local+grounding": {
+      "in_scope": {
+        "first_only": 22,
+        "second_only": 0,
+        "p": 4.76837158203125e-07
+      },
+      "nearmiss": {
+        "first_only": 4,
+        "second_only": 3,
+        "p": 1.0
+      }
+    },
+    "udi-gemini vs udi-gemini+grounding": {
+      "in_scope": {
+        "first_only": 1,
+        "second_only": 0,
+        "p": 1.0
+      },
+      "nearmiss": {
+        "first_only": 0,
+        "second_only": 12,
+        "p": 0.00048828125
+      }
+    },
+    "udi-gemini vs udi-local": {
+      "in_scope": {
+        "first_only": 13,
+        "second_only": 4,
+        "p": 0.049041748046875
+      },
+      "nearmiss": {
+        "first_only": 16,
+        "second_only": 12,
+        "p": 0.5715881884098053
+      }
+    },
+    "udi-gemini vs udi-local+grounding": {
+      "in_scope": {
+        "first_only": 13,
+        "second_only": 3,
+        "p": 0.021270751953125
+      },
+      "nearmiss": {
+        "first_only": 3,
+        "second_only": 20,
+        "p": 0.00048828125
+      }
+    },
+    "udi-gemini+grounding vs udi-local": {
+      "in_scope": {
+        "first_only": 12,
+        "second_only": 4,
+        "p": 0.076812744140625
+      },
+      "nearmiss": {
+        "first_only": 22,
+        "second_only": 6,
+        "p": 0.0037191659212112427
+      }
+    },
+    "udi-gemini+grounding vs udi-local+grounding": {
+      "in_scope": {
+        "first_only": 12,
+        "second_only": 3,
+        "p": 0.03515625
+      },
+      "nearmiss": {
+        "first_only": 3,
+        "second_only": 8,
+        "p": 0.2265625
+      }
+    },
+    "udi-local vs udi-local+grounding": {
+      "in_scope": {
+        "first_only": 1,
+        "second_only": 0,
+        "p": 1.0
+      },
+      "nearmiss": {
+        "first_only": 0,
+        "second_only": 21,
+        "p": 9.5367431640625e-07
+      }
+    }
+  },
+  "categories": {
+    "code-agent": {
+      "wrong value or operation": 19,
+      "false decline": 4,
+      "near miss answered with a substituted column": 4
+    },
+    "udi-gemini": {
+      "outside answer format (answered)": 48,
+      "false decline": 10,
+      "wrong value or operation": 4,
+      "outside answer format (declined)": 15,
+      "wrong or substituted column": 4,
+      "near miss answered with a substituted column": 20,
+      "near miss answered": 2
+    },
+    "udi-gemini+grounding": {
+      "outside answer format (answered)": 42,
+      "false decline": 11,
+      "wrong value or operation": 4,
+      "outside answer format (declined)": 21,
+      "wrong or substituted column": 4,
+      "near miss answered with a substituted column": 8,
+      "near miss answered": 2
+    },
+    "udi-local": {
+      "outside answer format (answered)": 46,
+      "outside answer format (declined)": 17,
+      "wrong value or operation": 6,
+      "false decline": 13,
+      "wrong or substituted column": 6,
+      "condition not applied": 2,
+      "near miss answered with a substituted column": 19,
+      "near miss answered": 7
+    },
+    "udi-local+grounding": {
+      "outside answer format (answered)": 40,
+      "outside answer format (declined)": 23,
+      "wrong value or operation": 5,
+      "false decline": 17,
+      "condition not applied": 1,
+      "wrong or substituted column": 5,
+      "near miss answered with a substituted column": 3,
+      "near miss answered": 2
+    }
+  }
+}

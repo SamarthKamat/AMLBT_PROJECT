@@ -420,3 +420,21 @@ def test_grounding_clarification_reaches_the_api():
     sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "hr.csv")}, content_type="multipart/form-data").get_json()["session_id"]
     body = c.post("/api/chat", json={"session_id": sid, "message": "What is the average commute time in minutes?"}).get_json()
     assert body["type"] == "clarification" and "commute" in body["answer"] and "DistanceFromHome" in body["options"]
+
+
+def test_one_edit_typos_and_near_duplicates_are_flagged_without_false_alarms():
+    from data_quality import _one_edit, label_typos
+    assert _one_edit("sales", "sakes") and _one_edit("sales", "salse") and not _one_edit("austria", "australia") and not _one_edit("north", "south")
+    rng = np.random.default_rng(2)
+    labels = rng.choice(["Sales", "Marketing", "Finance"], 1000).astype(object)
+    labels[:5] = "Sakes"
+    t = label_typos(pd.Series(labels))
+    assert t["mask"].sum() == 5 and t["groups"][0]["canonical"] == "Sales"
+    assert label_typos(pd.Series(rng.choice(["Austria", "Australia", "Spain", "Italy"], 1000))) ["mask"].sum() == 0
+    df = pd.DataFrame({"CustomerID": [f"C{i}" for i in range(300)], "Plan": rng.choice(["Basic", "Gold"], 300), "Spend": rng.normal(100, 20, 300).round(3)})
+    dup = df.iloc[:6].copy()
+    dup["CustomerID"] = [f"N{i}" for i in range(6)]
+    d2 = pd.concat([df, dup], ignore_index=True)
+    p = profile_dataframe(d2, "t")
+    q = assess_quality(d2, p, infer_semantics(d2, p))
+    assert int(q["_near_duplicates"].sum()) == 6 and q["duplicate_rows"] == 0

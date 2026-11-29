@@ -273,27 +273,75 @@ def gallery_figure():
     e.grid(axis="x", visible=False)
     e.legend(loc="upper center", ncol=2, handlelength=1, columnspacing=0.8)
     _panel_label(e, "(e) Injected defects: quality vs model")
-    # (f) held-out v3 (public data only) by dataset, horizontal so the names stay level
+    # (f) data-quality checks on subtle injected defects (six tables): recall and precision per check
     g = ax[1, 2]
-    systems = [("UDI local", "benchmark_v3_local.json", NAVY), ("Gemini planner", "benchmark_v3_gemini.json", TEAL), ("keyword", "benchmark_v3_keyword.json", GREY)]
-    systems = [s_ for s_ in systems if (OUT / s_[1]).exists()]
-    names = ["superstore", "hr", "telco", "bank"]
-    hh = 0.8 / len(systems)
-    for k, (lab, fn, colr) in enumerate(systems):
-        pdx = json.loads((OUT / fn).read_text())["per_dataset"]
-        ys = np.arange(len(names))[::-1] + (len(systems) / 2 - k - 0.5) * hh
-        g.barh(ys, [pdx[n]["rate"] * 100 for n in names], hh * 0.92, color=colr, label=lab)
-    g.set_yticks(np.arange(len(names))[::-1])
-    g.set_yticklabels(["Superstore", "IBM HR", "Telco", "Bank"], fontsize=6)
+    agg = json.loads((OUT / "quality_precision.json").read_text())["subtle_defects"]["_aggregate"]
+    kinds = [("far_outlier", "outlier > Q3+4 IQR"), ("mild_outlier", "mild outlier*"), ("negative", "impossible negative"),
+             ("case_variant", "case/space variant"), ("typo", "one-letter typo"), ("exact_duplicate", "exact duplicate"),
+             ("near_duplicate", "near duplicate")]
+    kinds = [k for k in kinds if k[0] in agg]
+    yy = np.arange(len(kinds))[::-1]
+    g.barh(yy + 0.19, [agg[k]["recall_mean"] * 100 for k, _ in kinds], 0.36, color=TEAL, label="recall")
+    g.barh(yy - 0.19, [(agg[k]["precision_mean"] or 0) * 100 for k, _ in kinds], 0.36, color=NAVY, label="precision")
+    g.set_yticks(yy)
+    g.set_yticklabels([lab for _, lab in kinds], fontsize=6)
     g.set_xlim(0, 100)
     g.set_xticks([0, 25, 50, 75, 100])
     g.xaxis.set_major_formatter(mtick.PercentFormatter())
     g.tick_params(axis="x", labelsize=5.8)
     g.grid(axis="y", visible=False)
-    g.legend(loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=3, handlelength=1.0, fontsize=5.8, frameon=False, columnspacing=0.8)
-    _panel_label(g, "(f) Held-out v3 (public data), per dataset")
+    g.legend(loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=2, handlelength=1.0, fontsize=5.8, frameon=False)
+    _panel_label(g, "(f) Subtle defects: recall / precision")
     fig.tight_layout(pad=0.3, h_pad=1.0, w_pad=1.0)
     fig.savefig(OUT / "fig_gallery.pdf")
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------------------- v4: independent and adversarial questions
+V4_SYSTEMS = [("Plain LLM (table in prompt)", "plain-llm"), ("LLM code agent", "code-agent"), ("UDI, Gemini planner", "udi-gemini"),
+              ("UDI, Gemini + grounding", "udi-gemini+grounding"), ("UDI, local planner", "udi-local"), ("UDI, local + grounding", "udi-local+grounding")]
+
+
+def v4_figure():
+    import csv as _csv
+    rows = []
+    for f in OUT.glob("v4_*_log.csv"):
+        rows += list(_csv.DictReader(open(f, encoding="utf-8")))
+    items = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "evaluation" / "benchmark_questions_v4.jsonl", encoding="utf-8")}
+    systems = [(lab, key) for lab, key in V4_SYSTEMS if any(r["system"] == key for r in rows)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(COL, 1.95), gridspec_kw={"width_ratios": [2.3, 1]}, sharey=True)
+    ys = np.arange(len(systems))[::-1]
+    for y, (lab, key) in zip(ys, systems):
+        rs = [r for r in rows if r["system"] == key]
+        ins = [r for r in rs if r["part"] == "databench" and items[r["id"]]["answer_type"] in ("number", "category")]
+        ok = sum(r["ok"] == "True" for r in ins)
+        wrong = sum(r["answered"] == "True" and r["ok"] != "True" for r in ins)
+        dec = len(ins) - ok - wrong
+        left = 0
+        for val, colr, name in ((ok, TEAL, "correct"), (wrong, RED, "answered wrongly"), (dec, GREY, "declined / asked")):
+            a.barh(y, val, left=left, color=colr, height=0.62, label=name if y == ys[0] else None)
+            if val >= 3:
+                a.text(left + val / 2, y, str(val), ha="center", va="center", fontsize=5.6, color="white")
+            left += val
+        nm = [r for r in rs if r["part"] == "nearmiss"]
+        rate = 100 * sum(r["ok"] == "True" for r in nm) / max(1, len(nm))
+        b.barh(y, rate, color=NAVY, height=0.62)
+        b.text(min(rate, 100) + 2, y, f"{rate:.0f}%", va="center", fontsize=5.6)
+    a.set_yticks(ys)
+    a.set_yticklabels([lab for lab, _ in systems], fontsize=6)
+    a.set_xlim(0, 41)
+    a.set_xlabel("DataBench answers (n = 41)", fontsize=6)
+    a.grid(axis="y", visible=False)
+    a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.32), ncol=3, fontsize=5.6, frameon=False, handlelength=1, columnspacing=0.8)
+    b.set_xlim(0, 125)
+    b.set_xticks([0, 50, 100])
+    b.xaxis.set_major_formatter(mtick.PercentFormatter())
+    b.set_xlabel("near misses declined", fontsize=6)
+    b.grid(axis="y", visible=False)
+    for ax_ in (a, b):
+        ax_.tick_params(axis="x", labelsize=5.8)
+    fig.tight_layout(pad=0.25, w_pad=0.6)
+    fig.savefig(OUT / "fig_v4.pdf")
     plt.close(fig)
 
 
@@ -323,6 +371,7 @@ def benchmark_figure():
 
 
 if __name__ == "__main__":
+    v4_figure()
     example_figure()
     ops_figure()
     benchmark_figure()

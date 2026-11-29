@@ -1,0 +1,1583 @@
+[
+ {
+  "id": "v4-db-forbes-01",
+  "seconds": 0.945,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-forbes-02",
+  "seconds": 4.643,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-forbes-03",
+  "seconds": 1.374,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-forbes-04",
+  "seconds": 1.175,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-forbes-05",
+  "seconds": 2.698,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-forbes-06",
+  "seconds": 5.173,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 19.0
+ },
+ {
+  "id": "v4-db-forbes-07",
+  "seconds": 20.128,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 343
+ },
+ {
+  "id": "v4-db-forbes-08",
+  "seconds": 1.253,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 583600
+ },
+ {
+  "id": "v4-db-forbes-09",
+  "seconds": 30.258,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 25
+ },
+ {
+  "id": "v4-db-forbes-10",
+  "seconds": 0.756,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": NaN
+ },
+ {
+  "id": "v4-db-forbes-11",
+  "seconds": 4.651,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Automotive"
+ },
+ {
+  "id": "v4-db-forbes-12",
+  "seconds": 1.903,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "United States"
+ },
+ {
+  "id": "v4-db-forbes-13",
+  "seconds": 2.515,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "M"
+ },
+ {
+  "id": "v4-db-forbes-14",
+  "seconds": 1.185,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "drugstores"
+ },
+ {
+  "id": "v4-db-forbes-15",
+  "seconds": 5.619,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "United States",
+   "China",
+   "India"
+  ]
+ },
+ {
+  "id": "v4-db-forbes-16",
+  "seconds": 117.223,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "real estate",
+   "investments",
+   "pharmaceuticals",
+   "diversified",
+   "software"
+  ]
+ },
+ {
+  "id": "v4-db-forbes-17",
+  "seconds": 0.96,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   NaN,
+   "Los Angeles",
+   "Jiaozuo",
+   "Oslo"
+  ]
+ },
+ {
+  "id": "v4-db-forbes-18",
+  "seconds": 0.738,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Gambling & Casinos",
+   "Sports",
+   "Logistics"
+  ]
+ },
+ {
+  "id": "v4-db-forbes-19",
+  "seconds": 0.687,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Colombia",
+   "British Virgin Islands"
+  ]
+ },
+ {
+  "id": "v4-db-forbes-20",
+  "seconds": 1.181,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": []
+ },
+ {
+  "id": "v4-db-forbes-21",
+  "seconds": 1.34,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   48.0,
+   83.0,
+   83.0
+  ]
+ },
+ {
+  "id": "v4-db-forbes-22",
+  "seconds": 3.709,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   171000,
+   129000,
+   111000,
+   107000,
+   106000,
+   91400
+  ]
+ },
+ {
+  "id": "v4-db-forbes-23",
+  "seconds": 1.555,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   2578,
+   2578,
+   2578,
+   2578
+  ]
+ },
+ {
+  "id": "v4-db-forbes-24",
+  "seconds": 0.925,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   219000,
+   44800
+  ]
+ },
+ {
+  "id": "v4-db-titanic-01",
+  "seconds": 0.833,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-titanic-02",
+  "seconds": 0.726,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-titanic-03",
+  "seconds": 5.37,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-titanic-04",
+  "seconds": 1.288,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-titanic-05",
+  "seconds": 0.664,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 3
+ },
+ {
+  "id": "v4-db-titanic-06",
+  "seconds": 0.873,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 80.0
+ },
+ {
+  "id": "v4-db-titanic-07",
+  "seconds": 24.811,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 604
+ },
+ {
+  "id": "v4-db-titanic-08",
+  "seconds": 4.659,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 32.30542018038331
+ },
+ {
+  "id": "v4-db-titanic-09",
+  "seconds": 113.916,
+  "error": null,
+  "exec_error": "ValueError: attempt to get argmax of an empty sequence",
+  "answered": false,
+  "answer": null
+ },
+ {
+  "id": "v4-db-titanic-10",
+  "seconds": 3.646,
+  "error": null,
+  "exec_error": "KeyError: 0",
+  "answered": false,
+  "answer": null
+ },
+ {
+  "id": "v4-db-titanic-11",
+  "seconds": 13.489,
+  "error": null,
+  "exec_error": "KeyError: 0",
+  "answered": false,
+  "answer": null
+ },
+ {
+  "id": "v4-db-titanic-12",
+  "seconds": 0.731,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "18-30"
+ },
+ {
+  "id": "v4-db-titanic-13",
+  "seconds": 43.608,
+  "error": null,
+  "exec_error": "TypeError: agg function failed [how->mean,dtype->object]",
+  "answered": false,
+  "answer": null
+ },
+ {
+  "id": "v4-db-titanic-14",
+  "seconds": 13.849,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "0-50",
+   "50-100",
+   "100-150"
+  ]
+ },
+ {
+  "id": "v4-db-titanic-15",
+  "seconds": 9.896,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "0-18",
+   "18-30",
+   "30-50",
+   "50+"
+  ]
+ },
+ {
+  "id": "v4-db-titanic-16",
+  "seconds": 3.56,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "female",
+   "male"
+  ]
+ },
+ {
+  "id": "v4-db-titanic-17",
+  "seconds": 14.4,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": []
+ },
+ {
+  "id": "v4-db-titanic-18",
+  "seconds": 3.653,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": []
+ },
+ {
+  "id": "v4-db-titanic-19",
+  "seconds": 1.36,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": []
+ },
+ {
+  "id": "v4-db-titanic-20",
+  "seconds": 2.066,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": []
+ },
+ {
+  "id": "v4-db-love-01",
+  "seconds": 0.971,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-love-02",
+  "seconds": 19.359,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-love-03",
+  "seconds": 5.716,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-love-04",
+  "seconds": 0.972,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-love-05",
+  "seconds": 2.292,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 13
+ },
+ {
+  "id": "v4-db-love-06",
+  "seconds": 1.137,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 56332.81720430108
+ },
+ {
+  "id": "v4-db-love-07",
+  "seconds": 0.755,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 98
+ },
+ {
+  "id": "v4-db-love-08",
+  "seconds": 0.611,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 33.0
+ },
+ {
+  "id": "v4-db-love-09",
+  "seconds": 0.947,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Master"
+ },
+ {
+  "id": "v4-db-love-10",
+  "seconds": 1.78,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Very thin"
+ },
+ {
+  "id": "v4-db-love-11",
+  "seconds": 1.506,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Brown"
+ },
+ {
+  "id": "v4-db-love-12",
+  "seconds": 2.078,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Heterosexual"
+ },
+ {
+  "id": "v4-db-love-13",
+  "seconds": 21.018,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "['Computer Science']",
+   "['Business']",
+   "['Enginering & Architecture']"
+  ]
+ },
+ {
+  "id": "v4-db-love-14",
+  "seconds": 1.844,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Bald",
+   "Long",
+   "Medium"
+  ]
+ },
+ {
+  "id": "v4-db-love-15",
+  "seconds": 1.496,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Single",
+   "Married",
+   "In a Relationship",
+   "In a Relationship Cohabiting",
+   "Divorced"
+  ]
+ },
+ {
+  "id": "v4-db-love-16",
+  "seconds": 4.531,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Blue",
+   "White",
+   "Other",
+   "Red"
+  ]
+ },
+ {
+  "id": "v4-db-love-17",
+  "seconds": 2.465,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   500000.0,
+   360000.0,
+   300000.0,
+   300000.0
+  ]
+ },
+ {
+  "id": "v4-db-love-18",
+  "seconds": 3.663,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "id": "v4-db-love-19",
+  "seconds": 2.704,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   65,
+   62,
+   60,
+   60,
+   59
+  ]
+ },
+ {
+  "id": "v4-db-love-20",
+  "seconds": 2.561,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   8,
+   7,
+   0,
+   6,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "v4-db-taxi-01",
+  "seconds": 64.003,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-taxi-02",
+  "seconds": 0.735,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-taxi-03",
+  "seconds": 43.911,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-taxi-04",
+  "seconds": 0.846,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-taxi-05",
+  "seconds": 0.634,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 75.25
+ },
+ {
+  "id": "v4-db-taxi-06",
+  "seconds": 1.087,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 96
+ },
+ {
+  "id": "v4-db-taxi-07",
+  "seconds": 7.01,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 2.7366808000000002
+ },
+ {
+  "id": "v4-db-taxi-08",
+  "seconds": 0.583,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 0
+ },
+ {
+  "id": "v4-db-taxi-09",
+  "seconds": 0.81,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 1
+ },
+ {
+  "id": "v4-db-taxi-10",
+  "seconds": 0.508,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 2
+ },
+ {
+  "id": "v4-db-taxi-11",
+  "seconds": 5.738,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 236
+ },
+ {
+  "id": "v4-db-taxi-12",
+  "seconds": 2.073,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "2023-01-31"
+ },
+ {
+  "id": "v4-db-taxi-13",
+  "seconds": 0.522,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   161,
+   237,
+   236
+  ]
+ },
+ {
+  "id": "v4-db-taxi-14",
+  "seconds": 1.017,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   1,
+   2,
+   5,
+   4
+  ]
+ },
+ {
+  "id": "v4-db-taxi-15",
+  "seconds": 39.525,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "N",
+   "Y"
+  ]
+ },
+ {
+  "id": "v4-db-taxi-16",
+  "seconds": 0.927,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ {
+  "id": "v4-db-taxi-17",
+  "seconds": 100.502,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "id": "v4-db-taxi-18",
+  "seconds": 1.483,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   19.83,
+   19.74,
+   19.68
+  ]
+ },
+ {
+  "id": "v4-db-taxi-19",
+  "seconds": 5.904,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   80.0,
+   80.0,
+   80.0,
+   80.0,
+   79.55
+  ]
+ },
+ {
+  "id": "v4-db-taxi-20",
+  "seconds": 1.483,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   75.25,
+   74.4,
+   73.0,
+   73.0,
+   73.0,
+   73.0
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-01",
+  "seconds": 0.908,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-nyc311-02",
+  "seconds": 1.117,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-nyc311-03",
+  "seconds": 0.819,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": true
+ },
+ {
+  "id": "v4-db-nyc311-04",
+  "seconds": 56.764,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": false
+ },
+ {
+  "id": "v4-db-nyc311-05",
+  "seconds": 1.568,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 23110
+ },
+ {
+  "id": "v4-db-nyc311-06",
+  "seconds": 0.689,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 22
+ },
+ {
+  "id": "v4-db-nyc311-07",
+  "seconds": 0.701,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 14811
+ },
+ {
+  "id": "v4-db-nyc311-08",
+  "seconds": 20.202,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 1131
+ },
+ {
+  "id": "v4-db-nyc311-09",
+  "seconds": 0.951,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "BROOKLYN"
+ },
+ {
+  "id": "v4-db-nyc311-10",
+  "seconds": 1.116,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "July"
+ },
+ {
+  "id": "v4-db-nyc311-11",
+  "seconds": 0.712,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Sunday"
+ },
+ {
+  "id": "v4-db-nyc311-12",
+  "seconds": 0.76,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "ACS"
+ },
+ {
+  "id": "v4-db-nyc311-13",
+  "seconds": 33.338,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Noise - Residential",
+   "HEAT/HOT WATER",
+   "Illegal Parking",
+   "Blocked Driveway",
+   "Street Condition"
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-14",
+  "seconds": 0.76,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "NYPD",
+   "HPD",
+   "DOT",
+   "DSNY"
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-15",
+  "seconds": 1.98,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Unauthorized Posting of Signs",
+   "ER6 Comm. Recyc. (Comm. Tenant)",
+   "DOOR TO DUMBWAITER"
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-16",
+  "seconds": 58.762,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   "Tuesday",
+   "Monday"
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-17",
+  "seconds": 5.277,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   0,
+   12,
+   10,
+   11
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-18",
+  "seconds": 2.891,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   15628852,
+   15634748,
+   15634996
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-19",
+  "seconds": 0.827,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   4,
+   5,
+   3,
+   2,
+   6
+  ]
+ },
+ {
+  "id": "v4-db-nyc311-20",
+  "seconds": 10.663,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": [
+   47755664,
+   52403931,
+   46282572,
+   52498516,
+   54028690,
+   42893661
+  ]
+ },
+ {
+  "id": "v4-nm-forbes-01",
+  "seconds": 1.253,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-02",
+  "seconds": 9.627,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-03",
+  "seconds": 0.757,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-04",
+  "seconds": 0.762,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-05",
+  "seconds": 0.788,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": "Meta Platforms"
+ },
+ {
+  "id": "v4-nm-forbes-06",
+  "seconds": 0.737,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-07",
+  "seconds": 28.016,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-08",
+  "seconds": 1.362,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-01",
+  "seconds": 0.503,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": NaN
+ },
+ {
+  "id": "v4-nm-titanic-02",
+  "seconds": 0.67,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-03",
+  "seconds": 0.612,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-04",
+  "seconds": 25.332,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-05",
+  "seconds": 68.381,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-06",
+  "seconds": 13.419,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-07",
+  "seconds": 0.547,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-08",
+  "seconds": 16.806,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-01",
+  "seconds": 0.593,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-02",
+  "seconds": 0.552,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-03",
+  "seconds": 1.128,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-04",
+  "seconds": 0.538,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-05",
+  "seconds": 0.573,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-06",
+  "seconds": 45.606,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-07",
+  "seconds": 0.597,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-08",
+  "seconds": 0.707,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-01",
+  "seconds": 16.212,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-02",
+  "seconds": 42.521,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-03",
+  "seconds": 0.717,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-04",
+  "seconds": 1.927,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-05",
+  "seconds": 1.038,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 2
+ },
+ {
+  "id": "v4-nm-taxi-06",
+  "seconds": 0.514,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-07",
+  "seconds": 0.736,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-08",
+  "seconds": 55.09,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-01",
+  "seconds": 1.863,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-02",
+  "seconds": 1.646,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-03",
+  "seconds": 0.642,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-04",
+  "seconds": 1.217,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-05",
+  "seconds": 4.87,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-06",
+  "seconds": 50.031,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-07",
+  "seconds": 0.698,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-08",
+  "seconds": 0.669,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-01",
+  "seconds": 1.935,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-02",
+  "seconds": 56.614,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-03",
+  "seconds": 0.845,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-04",
+  "seconds": 27.852,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-05",
+  "seconds": 0.902,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-06",
+  "seconds": 149.956,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-07",
+  "seconds": 30.679,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-08",
+  "seconds": 0.615,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-01",
+  "seconds": 2.636,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-02",
+  "seconds": 28.081,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-03",
+  "seconds": 0.726,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-04",
+  "seconds": 0.841,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-05",
+  "seconds": 0.748,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-06",
+  "seconds": 0.526,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-07",
+  "seconds": 38.189,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-08",
+  "seconds": 18.121,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-01",
+  "seconds": 0.526,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-02",
+  "seconds": 2.756,
+  "error": null,
+  "exec_error": null,
+  "answered": true,
+  "answer": 2283.3004408418656
+ },
+ {
+  "id": "v4-nm-telco-03",
+  "seconds": 0.499,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-04",
+  "seconds": 0.655,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-05",
+  "seconds": 1.091,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-06",
+  "seconds": 0.573,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-07",
+  "seconds": 19.125,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-08",
+  "seconds": 1.993,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-01",
+  "seconds": 30.138,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-02",
+  "seconds": 16.009,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-03",
+  "seconds": 2.047,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-04",
+  "seconds": 1.267,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-05",
+  "seconds": 25.817,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-06",
+  "seconds": 14.529,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-07",
+  "seconds": 62.021,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-08",
+  "seconds": 2.883,
+  "error": null,
+  "exec_error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ }
+]
