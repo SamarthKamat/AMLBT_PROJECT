@@ -74,3 +74,11 @@
 {"id": "v4-db-taxi-10", "reply": "2", "seconds": 59.899, "model": "gemini-3.1-flash-lite"}
 {"id": "v4-db-taxi-11", "reply": "236", "seconds": 60.218, "model": "gemini-3.1-flash-lite"}
 {"id": "v4-db-taxi-12", "reply": "2023-01-31", "seconds": 61.596, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-13", "reply": "[230, 186, 161]", "seconds": 58.483, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-14", "reply": "[1, 2, 5, 4]", "seconds": 60.802, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-15", "reply": "['N', 'Y']", "seconds": 58.935, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-16", "reply": "[1, 2, 3, 4]", "seconds": 60.713, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-17", "reply": "[0.0, 0.0, 0.0, 0.0]", "seconds": 59.973, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-18", "reply": "[19.12, 18.07, 17.6]", "seconds": 61.851, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-19", "reply": "[78.75, 75.25, 75.25, 75.25, 74.0]", "seconds": 57.375, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-taxi-20", "reply": "[75.25, 75.25, 70.0, 70.0, 70.0, 70.0]", "seconds": 60.035, "model": "gemini-3.1-flash-lite"}
