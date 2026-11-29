@@ -56,3 +56,14 @@
 | Held-out set leans on generated data | New frozen set v3: 100 questions on the four public datasets only, 36 must be refused; v2 split into generated vs public in the paper's Table II | `benchmark_questions_v3.jsonl` (+ hash, committed before any run) |
 | Ablation not significant on v2 | Also not significant on v3 (p = 1.0); reported as a coverage/caution trade-off, no benefit claimed | `paired_tests.json` |
 | Fig. 4 crowded, rotated labels in (d) and (f) | Panels (d) and (f) redrawn horizontally (no rotated labels), (f) now shows v3 for local, Gemini and keyword | `evaluation/results/fig_gallery.pdf` |
+
+## Fourth review (25.4/30) — changes for the final submission
+
+| Priority action | What changed | Evidence |
+|---|---|---|
+| Independently authored questions and adversarial near misses; clarify instead of substituting; per-question failure categories | New set **v4**, frozen before any run: all 104 DataBench questions on its tables 001–005 (written by the DataBench authors) + 72 adversarial near misses over nine tables. New planner-agnostic **concept-grounding check** (`backend/grounding.py`) asks for clarification when no single column represents the requested concept; developed on v1–v3 only. Per-question logs carry a failure category. | `evaluation/benchmark_questions_v4.jsonl` (+ hash, protocol `evaluation/external/V4_PROTOCOL.md`), `evaluation/results/v4_*`, paper Table IV and Fig. 3 |
+| Run Gemini and direct-LLM baselines under matched access and latency | Same model (Gemini 3.1 Flash-Lite) for UDI's planner, a code agent (sees the same schema + 3 rows, writes pandas) and a plain LLM (reads the pasted table); median latency reported. Result: UDI beats the plain LLM but **not** the code agent on independent questions; reported as such. | `evaluation/run_v4.py`, `v4_summary.json` |
+| Qualify the guarantees; decision-time meaning of AutoML features; precision/false alarms of quality checks | "Any table" and arithmetic claims narrowed (README, paper §VI); every model answer now lists its features with a decision-time check; Table V adds a decision-time column; new one-edit typo and near-duplicate checks; precision, recall and false-alarm study on nine tables | `backend/ml_engine.py`, `backend/data_quality.py`, `evaluation/quality_precision.py`, paper Tables V–VI |
+| Public link must open without sign-in, with code, run instructions and data-access steps | Repository is public; README lists every command; DataBench data are fetched and hash-checked by `evaluation/external/fetch_databench.py` | README §6 |
+
+Defects found by v4 and fixed after its run (not re-scored): counting a text column crashed; a plan naming the same column as measure and grouping was rejected instead of counting records per group.
