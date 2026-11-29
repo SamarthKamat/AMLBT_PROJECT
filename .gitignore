@@ -16,3 +16,4 @@ report/*.aux
 report/*.log
 report/*.out
 evaluation/results/__pycache__/
+evaluation/external/databench/
