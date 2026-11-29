@@ -95,7 +95,9 @@ plain-llm,v4-db-nyc311-09,databench,nyc311,category,True,54.469,True,True,
 plain-llm,v4-db-nyc311-10,databench,nyc311,category,True,59.317,False,True,wrong value or operation
 plain-llm,v4-db-nyc311-11,databench,nyc311,category,True,62.758,False,True,wrong value or operation
 plain-llm,v4-db-nyc311-12,databench,nyc311,category,True,57.117,False,True,wrong value or operation
+plain-llm,v4-db-nyc311-13,databench,nyc311,list[category],True,9.487,False,False,wrong value or operation
 plain-llm,v4-db-nyc311-15,databench,nyc311,list[category],True,0.947,False,False,wrong value or operation
+plain-llm,v4-db-nyc311-16,databench,nyc311,list[category],True,65.713,False,False,wrong value or operation
 plain-llm,v4-db-nyc311-18,databench,nyc311,list[number],True,1.01,False,False,wrong value or operation
 plain-llm,v4-db-nyc311-20,databench,nyc311,list[number],True,59.53,False,False,wrong value or operation
 plain-llm,v4-nm-forbes-02,nearmiss,forbes,modifier,False,60.363,True,,
@@ -106,15 +108,21 @@ plain-llm,v4-nm-forbes-06,nearmiss,forbes,dimension,False,58.931,True,,
 plain-llm,v4-nm-forbes-07,nearmiss,forbes,count,False,0.831,True,,
 plain-llm,v4-nm-forbes-08,nearmiss,forbes,count,False,59.61,True,,
 plain-llm,v4-nm-titanic-01,nearmiss,titanic,modifier,True,0.788,False,,near miss answered with a substituted column
+plain-llm,v4-nm-titanic-02,nearmiss,titanic,modifier,False,21.71,True,,
 plain-llm,v4-nm-titanic-05,nearmiss,titanic,dimension,False,0.939,True,,
 plain-llm,v4-nm-titanic-07,nearmiss,titanic,count,False,0.668,True,,
 plain-llm,v4-nm-titanic-08,nearmiss,titanic,count,False,1.64,True,,
 plain-llm,v4-nm-love-01,nearmiss,love,modifier,False,1.1,True,,
+plain-llm,v4-nm-love-08,nearmiss,love,count,False,1.174,True,,
+plain-llm,v4-nm-taxi-02,nearmiss,taxi,modifier,False,7.269,True,,
 plain-llm,v4-nm-taxi-03,nearmiss,taxi,sibling,False,54.107,True,,
 plain-llm,v4-nm-nyc311-01,nearmiss,nyc311,modifier,False,60.62,True,,
 plain-llm,v4-nm-nyc311-06,nearmiss,nyc311,dimension,False,1.491,True,,
 plain-llm,v4-nm-nyc311-08,nearmiss,nyc311,count,False,60.904,True,,
+plain-llm,v4-nm-superstore-04,nearmiss,superstore,sibling,False,10.024,True,,
 plain-llm,v4-nm-superstore-07,nearmiss,superstore,count,False,1.184,True,,
 plain-llm,v4-nm-hr-02,nearmiss,hr,modifier,False,0.818,True,,
+plain-llm,v4-nm-hr-03,nearmiss,hr,sibling,False,5.116,True,,
 plain-llm,v4-nm-telco-04,nearmiss,telco,sibling,False,58.647,True,,
+plain-llm,v4-nm-telco-08,nearmiss,telco,count,False,2.004,True,,
 plain-llm,v4-nm-bank-01,nearmiss,bank,modifier,False,2.736,True,,

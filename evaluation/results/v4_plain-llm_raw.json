@@ -673,10 +673,10 @@
  },
  {
   "id": "v4-db-nyc311-13",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 9.487,
+  "error": null,
+  "answered": true,
+  "answer": "['HEAT/HOT WATER', 'Loud Music/Party', 'Request Large Bulky Item Collection', 'Banging/Pounding', 'Street Light Out']"
  },
  {
   "id": "v4-db-nyc311-14",
@@ -694,10 +694,10 @@
  },
  {
   "id": "v4-db-nyc311-16",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 65.713,
+  "error": null,
+  "answered": true,
+  "answer": "['Friday', 'Saturday']"
  },
  {
   "id": "v4-db-nyc311-17",
@@ -792,10 +792,10 @@
  },
  {
   "id": "v4-nm-titanic-02",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 21.71,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
  },
  {
   "id": "v4-nm-titanic-03",
@@ -890,10 +890,10 @@
  },
  {
   "id": "v4-nm-love-08",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 1.174,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
  },
  {
   "id": "v4-nm-taxi-01",
@@ -904,10 +904,10 @@
  },
  {
   "id": "v4-nm-taxi-02",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 7.269,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
  },
  {
   "id": "v4-nm-taxi-03",
@@ -1030,10 +1030,10 @@
  },
  {
   "id": "v4-nm-superstore-04",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 10.024,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
  },
  {
   "id": "v4-nm-superstore-05",
@@ -1079,10 +1079,10 @@
  },
  {
   "id": "v4-nm-hr-03",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 5.116,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
  },
  {
   "id": "v4-nm-hr-04",
@@ -1170,10 +1170,10 @@
  },
  {
   "id": "v4-nm-telco-08",
-  "seconds": null,
-  "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d",
-  "answered": null,
-  "answer": null
+  "seconds": 2.004,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
  },
  {
   "id": "v4-nm-bank-01",
