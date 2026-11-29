@@ -1,0 +1,282 @@
+[
+ {
+  "id": "v6-GS01",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Australia",
+  "seconds": 0.607
+ },
+ {
+  "id": "v6-GS02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Technology",
+  "seconds": 0.818
+ },
+ {
+  "id": "v6-GS03",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{'Africa': 0.012962962962962963, 'Asia Pacific': 0.08564383561643836, 'Europe': 0.0875, 'LATAM': 0.0693984962406015, 'USCA': 0.14975}",
+  "seconds": 0.653
+ },
+ {
+  "id": "v6-GS04",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Western Europe",
+  "seconds": 0.705
+ },
+ {
+  "id": "v6-GS05",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "{2015: 371, 2014: 254, 2013: 202, 2012: 173}",
+  "seconds": 1.361
+ },
+ {
+  "id": "v6-GS06",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Supplies",
+  "seconds": 0.864
+ },
+ {
+  "id": "v6-HR01",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Sales Representative",
+  "seconds": 0.786
+ },
+ {
+  "id": "v6-HR02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{'Human Resources': 6654.507936507936, 'Research & Development': 6281.252861602497, 'Sales': 6959.17264573991}",
+  "seconds": 0.694
+ },
+ {
+  "id": "v6-HR03",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "{'No': {'No': 0.8956356736242884, 'Yes': 0.6947115384615384}, 'Yes': {'No': 0.10436432637571158, 'Yes': 0.30528846153846156}}",
+  "seconds": 0.516
+ },
+ {
+  "id": "v6-HR04",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "output": "29",
+  "seconds": 0.666
+ },
+ {
+  "id": "v6-HR05",
+  "answered": true,
+  "outcome": "correct",
+  "output": "47.21088435374149",
+  "seconds": 0.63
+ },
+ {
+  "id": "v6-HR06",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Sales",
+  "seconds": 38.853
+ },
+ {
+  "id": "v6-TC01",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Month-to-month",
+  "seconds": 59.794
+ },
+ {
+  "id": "v6-TC02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "74.44133226324237",
+  "seconds": 0.665
+ },
+ {
+  "id": "v6-TC03",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Fiber optic",
+  "seconds": 0.572
+ },
+ {
+  "id": "v6-TC04",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{'No': 37.56996521066873, 'Yes': 17.979133226324237}",
+  "seconds": 0.665
+ },
+ {
+  "id": "v6-TC05",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Electronic check",
+  "seconds": 0.692
+ },
+ {
+  "id": "v6-TC06",
+  "answered": true,
+  "outcome": "correct",
+  "output": "24.06644895641062",
+  "seconds": 0.673
+ },
+ {
+  "id": "v6-BM01",
+  "answered": true,
+  "outcome": "correct",
+  "output": "student",
+  "seconds": 0.615
+ },
+ {
+  "id": "v6-BM02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "40.91314655172414",
+  "seconds": 0.694
+ },
+ {
+  "id": "v6-BM03",
+  "answered": true,
+  "outcome": "correct",
+  "output": "may",
+  "seconds": 0.735
+ },
+ {
+  "id": "v6-BM04",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{'married': 0.10157252888318356, 'single': 0.1400414937759336}",
+  "seconds": 0.71
+ },
+ {
+  "id": "v6-BM05",
+  "answered": true,
+  "outcome": "correct",
+  "output": "63.47479848499563",
+  "seconds": 0.656
+ },
+ {
+  "id": "v6-BM06",
+  "answered": true,
+  "outcome": "correct",
+  "output": "university.degree",
+  "seconds": 0.991
+ },
+ {
+  "id": "v6-DB01",
+  "answered": true,
+  "outcome": "correct",
+  "output": "United States",
+  "seconds": 0.696
+ },
+ {
+  "id": "v6-DB02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{'Automotive': 8337.142857142857, 'Construction & Engineering': 2693.478260869565, 'Diversified': 5230.555555555556, 'Energy': 4182.105263157895, 'Fashion & Retail': 6468.8, 'Finance & Investments': 4439.540816326531, 'Food & Beverage': 4607.635467980295, 'Gambling & Casinos': 4678.260869565217, 'He",
+  "seconds": 0.675
+ },
+ {
+  "id": "v6-DB03",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "None",
+  "seconds": 0.75
+ },
+ {
+  "id": "v6-DB04",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "None",
+  "seconds": 107.974
+ },
+ {
+  "id": "v6-DB05",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{1: 2.0615678087763794, 2: 2.0215814344899017, 3: 1.352830687830688, 4: 1.931552901023891}",
+  "seconds": 0.829
+ },
+ {
+  "id": "v6-DB06",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Noise - Residential",
+  "seconds": 0.629
+ },
+ {
+  "id": "v6-NM01",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.697
+ },
+ {
+  "id": "v6-NM02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.589
+ },
+ {
+  "id": "v6-NM03",
+  "answered": true,
+  "outcome": "near miss answered",
+  "output": "79",
+  "seconds": 0.648
+ },
+ {
+  "id": "v6-NM04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.755
+ },
+ {
+  "id": "v6-NM05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.684
+ },
+ {
+  "id": "v6-NM06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.548
+ },
+ {
+  "id": "v6-NM07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.598
+ },
+ {
+  "id": "v6-NM08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.61
+ },
+ {
+  "id": "v6-NM09",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 39.622
+ },
+ {
+  "id": "v6-NM10",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 59.922
+ }
+]

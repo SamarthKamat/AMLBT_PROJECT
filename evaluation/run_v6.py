@@ -135,7 +135,7 @@ def run_udi(system, items):
         cands = run_v4.udi_headline(body) if answered else []
         if answered and (res.get("metrics") or {}).get("Answer") is not None:
             cands = [res["metrics"]["Answer"]] + cands
-        outcome = score(it, answered, cands, res.get("table"))
+        outcome = score(it, answered, cands, res.get("table")) if body.get("code") != "GEMINI_UNAVAILABLE" else "not run (API error)"
         rows.append({"id": it["id"], "status": body.get("type") or body.get("code"), "answered": answered, "outcome": outcome,
                      "operation": (body.get("plan") or {}).get("operation"), "output": (body.get("answer") or body.get("error") or "")[:300],
                      "seconds": round(secs, 3)})
@@ -145,7 +145,7 @@ def run_udi(system, items):
 
 PLAIN = ("You are given a CSV table. Answer the question using only this table. If the table does not contain the information needed, "
          "reply exactly CANNOT_ANSWER. Otherwise reply with only the answer: a number, a value from the table, yes/no, or a Python dict "
-         "{group: value} when the question asks for each group.\n\nCSV:\n{csv}\n\nQuestion: {q}\nAnswer:")
+         "{{group: value}} when the question asks for each group.\n\nCSV:\n{csv}\n\nQuestion: {q}\nAnswer:")
 
 
 def run_llm(system, items):
