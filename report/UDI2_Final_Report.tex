@@ -29,83 +29,78 @@ Email: deepanshul2026b@gim.ac.in, samarth.kamat2026b@gim.ac.in}}
 \maketitle
 
 \begin{abstract}
-Managers hold operational data but rarely have an analyst at hand to ask ``which country sells most?'', ``why did profit fall?'' or ``who is likely to leave?''. We present UDI~2.0, a conversational platform that answers such questions on any uploaded CSV/Excel table and turns the answers into business decisions. A planner (Gemini, or a trained offline intent model) converts each question into a structured plan; a validation gate checks every column, filter and data requirement against the real data; one of 18 controlled Python operations computes the result; and analyst, machine-learning and report agents add a column-relationship map, a 0--100 data-quality score with auditable cleaning, AutoML with one-standard-error selection and exact-additivity SHAP, statistical forecasting, root-cause decomposition and function-specific reports. On 100 held-out questions over four public datasets, frozen before any run, UDI was correct end to end on 73\% (95\% CI 64--81) with its offline planner and 75--87\% with two Gemini planners, against 47\% for a keyword router. On the 32 questions with a checkable number UDI returned the right value 72--81\% of the time, whereas the same Gemini model answering from the pasted table managed 31\% (McNemar $p<0.001$). The plain model declined invalid requests more reliably (94\% vs 56--83\%), which remains UDI's weakest behaviour. On public HR, telecom and bank-marketing data the selected models reached held-out ROC-AUC 0.80--0.83 after removing a post-outcome variable that had inflated the bank result to 0.94, and the quality engine recovered all five injected defect types. All 178 automated tests pass.
+Managers hold operational tables but rarely an analyst to ask ``which country sells most?'' or ``who is likely to leave?''. UDI~2.0 is a conversational platform that answers such questions on an uploaded flat table when they map to one of 18 controlled operations. A planner (Gemini, or a trained offline intent model) turns each question into a structured plan; a validation gate checks columns, filters and data sufficiency; a new \emph{concept-grounding check} asks for clarification when the question names something no single column represents, instead of substituting a related column; pandas and scikit-learn compute every number; and agents add a column-relationship map, a data-quality score with auditable cleaning, leakage-aware AutoML with SHAP, forecasting, root-cause analysis and function-specific reports. We evaluate on 104 questions written independently by the DataBench authors and 72 adversarial near-miss requests, frozen before any run, against two baselines on the same LLM. On the 41 independent number/category questions UDI with a Gemini planner was correct on 56\%, ahead of the same model reading the pasted table (@@P_IN_PCT@@) but behind the same model writing pandas code (85\%), whose freedom covers more question shapes. The grounding check raised refusals of near-miss requests from 64\% to 93\% with the offline planner and from 69\% to 86\% with the Gemini planner, at the cost of one correct answer each, matching the code agent (94\%). Quality checks found subtle typos and duplicates with $\geq$95\% recall and $\geq$77\% precision, and leakage-aware models reached ROC-AUC 0.80--0.83 on public HR, telecom and bank data. All 194 automated tests pass.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Conversational analytics, AutoML, explainable AI, SHAP, data quality, decision intelligence, multi-agent systems
+Conversational analytics, table question answering, abstention, AutoML, explainable AI, data quality, decision intelligence
 \end{IEEEkeywords}
 
 \section{Introduction}
-Business users in sales, marketing, HR and operations depend on analysts to turn questions into queries, models and charts. Dashboards answer only the questions they were built for, and large language models (LLMs) asked for numbers can return plausible but wrong values~\cite{hong2024,tang2025}. The first version of this project (UDI) separated \emph{language interpretation} (Gemini planning) from \emph{numerical computation} (validated Python operations) to prevent silent column substitution and invented numbers. Its evaluation, however, rested on generated data and unit tests, did not measure question routing or numerical correctness, and stopped at analytics rather than decisions.
+Business users depend on analysts to turn questions into queries, models and charts. Dashboards answer only the questions they were built for, and large language models (LLMs) asked for numbers can return plausible but wrong values~\cite{hong2024,tang2025}. Phase~1 of this project (UDI) separated \emph{language interpretation} (LLM planning) from \emph{computation} (validated Python operations). Two reviews then showed what that does and does not guarantee: verified arithmetic does not ensure that the question asked was the question answered, because a planner can map a concept the table lacks (``average volunteer age'') onto a real but different column (\texttt{Volunteers}).
 
-\textbf{Business problem.} A manager should be able to upload a table and obtain, in minutes and without code: (a) correct answers with charts, (b) a clear picture of how the columns relate, (c) an honest view of data quality, and (d) explained findings for a business function, with every number traceable to the data. Wrong answers are costly in exactly these settings: a misattributed sales decline or an attrition driver that is really a data-entry artefact leads to misallocated budgets.
+\textbf{Business problem.} A manager should be able to upload a table and obtain, without code: correct answers with charts, a clear picture of how the columns relate, an honest view of data quality and explained findings for a business function---and an explicit ``this table cannot answer that'' instead of a confident answer to a different question.
 
-\textbf{Contributions.} (1) A hybrid planner (Gemini or a trained offline intent model with schema linking), both behind one validation gate, so the same guarantees hold without an external API. (2) A data-intelligence layer: business semantics per column, a mixed-type relationship map and a quality score with reversible cleaning. (3) Explainable, leakage-aware AutoML: one-standard-error selection, time-ordered validation, dominant-feature warnings and exact-additivity SHAP. (4) Decision intelligence: root-cause decomposition, segmentation, statistical forecasting and a four-agent report pipeline with evidence-backed recommendations. (5) A reproducible evaluation: three frozen question sets with oracles and confidence intervals, an LLM planner, a plain-LLM baseline, a rule-based router and a linking ablation, four public datasets, a defect-injection study and an executed test suite.
+\textbf{Contributions.} (1) A planner-agnostic \emph{concept-grounding check} that turns near-miss substitutions into clarifications, evaluated with an offline planner and an LLM planner. (2) A data-intelligence layer: business semantics per column, a mixed-type relationship map, a quality score with reversible cleaning and checks whose precision and false-alarm rates are measured. (3) Explainable, leakage-aware AutoML with a decision-time audit of every model's features. (4) Decision intelligence: root-cause decomposition, segmentation, guarded forecasting and a four-agent report pipeline. (5) An evaluation on independently authored questions and adversarial near misses with per-question failure categories, against a plain LLM and an LLM code agent on the same model, plus earlier frozen sets, public datasets and an executed test suite.
 
 \section{Related Work}
-Text-to-SQL and LLM data agents translate questions into executable actions~\cite{hong2024,tang2025,sun2024}. Data-Copilot~\cite{zhang2023} and LAMBDA~\cite{lambda2024} use predefined interfaces or cooperating agents; Data Interpreter~\cite{hong2024di} and AutoML-GPT~\cite{zhangautoml} let LLMs drive data-science pipelines; AGQS~\cite{saha2024} adds plan verification; AgenticData~\cite{sun2025agentic} and SageCopilot~\cite{liao2026} extend agentic analytics to reporting; tool use is studied in~\cite{schick2023,yao2022}. UDI differs in three verifiable ways: execution is restricted to 18 validated operations, no number is ever produced by a language model, and a non-LLM fallback planner keeps these guarantees offline. Methodologically we build on SHAP~\cite{lundberg2017,strumbelj2014}, the one-standard-error rule~\cite{hastie2009}, Isolation Forest~\cite{liu2008}, robust outlier scores~\cite{iglewicz1993}, bias-corrected Cram\'er's V~\cite{bergsma2013}, data-quality dimensions~\cite{wang1996} and rolling-origin forecast evaluation~\cite{hyndman2021}.
-
+Text-to-SQL and LLM data agents translate questions into executable actions~\cite{hong2024,tang2025,sun2024}. Data-Copilot~\cite{zhang2023} and LAMBDA~\cite{lambda2024} use predefined interfaces or cooperating agents; Data Interpreter~\cite{hong2024di} and AutoML-GPT~\cite{zhangautoml} let LLMs drive data-science pipelines; AGQS~\cite{saha2024} verifies plans; AgenticData~\cite{sun2025agentic} and SageCopilot~\cite{liao2026} extend agents to reporting; tool use is studied in~\cite{schick2023,yao2022}. DataBench~\cite{databench2024,semeval2025} provides human-written questions over real tables, which we use as independent test data. UDI differs in that execution is restricted to 18 validated operations, no number is produced by a language model, an offline planner keeps these guarantees without an API, and unanswerable concepts are detected before execution. Methods we build on: SHAP~\cite{lundberg2017,strumbelj2014}, the one-standard-error rule~\cite{hastie2009}, Isolation Forest~\cite{liu2008}, robust outlier scores~\cite{iglewicz1993}, bias-corrected Cram\'er's V~\cite{bergsma2013}, data-quality dimensions~\cite{wang1996} and rolling-origin forecast evaluation~\cite{hyndman2021}.
 
 \section{System Architecture and Methodology}
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=1.5mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners=2pt, fill=#1, text width=7.9cm, minimum height=4.4mm, align=center, inner sep=1.5pt}, arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\begin{tikzpicture}[node distance=1.3mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners=2pt, fill=#1, text width=7.9cm, minimum height=4.2mm, align=center, inner sep=1.4pt}, arr/.style={-{Stealth[length=1.6mm]}, thick}]
 \node[box=violet!10] (ui) {React UI: Ask $\cdot$ Relationships $\cdot$ EDA $\cdot$ Data quality $\cdot$ Reports $\cdot$ History};
 \node[box=orange!12, below=of ui] (pl) {\textbf{Planner agent}: Gemini (if configured) \;|\; local intent model (schema linking + TF-IDF/LR)};
 \node[box=red!8, below=of pl] (vg) {\textbf{Validation gate}: unknown columns rejected $\cdot$ types $\cdot$ filter values $\cdot$ sufficiency};
-\node[box=blue!8, below=of vg] (ex) {\textbf{Analyst / ML agent}: 18 operations --- statistics, relationships, quality, EDA, AutoML + SHAP, forecasting, root cause, segments, reports};
+\node[box=red!14, below=of vg] (gr) {\textbf{Concept-grounding check}: requested concept $=$ one column? otherwise ask, never substitute};
+\node[box=blue!8, below=of gr] (ex) {\textbf{Analyst / ML agent}: 18 operations --- statistics, relationships, quality, EDA, AutoML + SHAP, forecasting, root cause, segments, reports};
 \node[box=green!10, below=of ex] (ba) {\textbf{Business Analyst agent}: findings $\cdot$ suggested actions $\cdot$ evidence $\cdot$ illustrative impact};
-\node[box=gray!10, below=of ba] (na) {\textbf{Narrator}: Gemini wording accepted only if every number is in the verified result};
-\node[box=yellow!12, below=of na] (st) {Flask API $\cdot$ SQLite persistence $\cdot$ auth $\cdot$ rate limits $\cdot$ background jobs $\cdot$ metrics $\cdot$ Docker};
-\foreach \a/\b in {ui/pl,pl/vg,vg/ex,ex/ba,ba/na} \draw[arr] (\a) -- (\b);
+\node[box=gray!10, below=of ba] (na) {\textbf{Narrator}: LLM wording accepted only if every number is in the verified result};
+\foreach \a/\b in {ui/pl,pl/vg,vg/gr,gr/ex,ex/ba,ba/na} \draw[arr] (\a) -- (\b);
 \end{tikzpicture}
 \caption{UDI 2.0 runtime pipeline. Language models interpret and word; only Python computes.}
 \label{fig:arch}
 \end{figure}
 
 \subsection{Planning: Gemini or an offline intent model}
-In \emph{auto} mode Gemini plans when an API key is configured; otherwise, or when a call fails, the local planner is used (\emph{gemini} and \emph{local} modes are strict). Gemini receives only the schema, column statistics, semantic types, a relationship digest and at most three sample rows, never the dataset. The local planner (i)~links n-grams to columns (exact name, token, light inflection, curated same-concept synonyms, fuzzy match) and to category values, (ii)~masks them (\textit{``which catcol has the highest numcol''}), (iii)~classifies the masked question into 18 operations plus \emph{unsupported} with TF-IDF word (1--3) and character (2--5) n-grams and multinomial logistic regression trained on 1,658 templated questions, and (iv)~fills slots (target, grouping, aggregation, filters, exclusions, horizon, scenario changes) deterministically. Because the classifier sees masked tokens it transfers across schemas. A prediction with $\max_c P(c\mid q)<0.30$ becomes a clarification. A variable that is not a column is passed on verbatim so the gate rejects it with the available columns; two rules catch near misses that linking alone would attach to a neighbour: a column word followed by an attribute noun that is not a column (``volunteer \emph{age}'' when only Volunteers exists), and ``how many \emph{noun}'' when the noun is neither a column, a category value nor a word for the rows.
+In \emph{auto} mode Gemini plans when a key is configured and the local planner otherwise. Gemini receives only the schema, column statistics, semantic types, a relationship digest and at most three sample rows, never the dataset. The local planner (i)~links n-grams to columns (exact name, token, light inflection, curated synonyms, fuzzy match) and category values, (ii)~masks them (\textit{``which catcol has the highest numcol''}), (iii)~classifies the masked question into 18 operations plus \emph{unsupported} with TF-IDF word (1--3) and character (2--5) n-grams and logistic regression trained on 1,658 templated questions, and (iv)~fills slots (target, grouping, aggregation, filters, exclusions, horizon) deterministically. A prediction with $\max_c P(c\mid q)<0.30$ becomes a clarification.
 
-\subsection{Validation gate and controlled operations}
-Every plan is checked against the data before execution: column existence (only case/spacing variants are canonicalised), type compatibility, filter values present in the data, and operation-specific sufficiency (e.g.\ $\geq$24 periods to forecast, $\geq$5 rows per class). The ten Phase~1 operations are extended with \emph{query\_records}, \emph{pivot\_table}, \emph{run\_eda}, \emph{assess\_data\_quality}, \emph{describe\_relationships}, \emph{explain\_change}, \emph{segment\_records} and \emph{generate\_report}. ``Which country has the highest sales'' becomes \emph{compare\_groups} with $\Sigma$Sales by Country because Sales is an additive money measure; prices, rates and scores are averaged instead.
+\subsection{Validation gate and concept grounding}
+Every plan is checked against the data: column existence (only case/spacing variants are canonicalised; unknown names return \texttt{INVALID\_COLUMN} with the available columns), type compatibility, filter values present in the data, and operation-specific sufficiency (e.g.\ $\geq$24 periods to forecast). The gate cannot tell that an \emph{existing} column means something else. The concept-grounding check therefore runs after the gate for every planner. It extracts the phrases a question asks about (the measure after ``average/total/number of'', the dimension after ``which \dots\ has'', the variable after ``predict/forecast/outliers in'', the noun after ``how many'') and requires each phrase to be grounded in \emph{one} column: its head word must be a token of that column's name (with stemming and curated synonyms), and every other content word must belong to the same column, to a category value, or to the row entity (``employee salary''). A modifier owned by a different column (``organization \emph{age}'') or by no column (``\emph{sick} days'', ``\emph{commute} time'') makes the phrase a new concept, and UDI replies ``I could not find `commute time' in this table, so I will not substitute another column. The closest columns are DistanceFromHome, \dots''. ``How many $x$'' with an unknown $x$ is accepted as a row count only when the question also constrains real columns. The check was developed on question sets v1--v3 only and frozen before the independent evaluation.
 
 \subsection{Data intelligence: semantics, relationships and quality}
-Each column receives a business semantic type (money, quantity, rate, score, duration, geography, product, outcome, flag) from name tokens and values. Pairwise association is put on a common $[0,1]$ scale: $|r|$ (Pearson, or Spearman when clearly monotone-nonlinear) for numeric pairs, the correlation ratio $\eta=\sqrt{SS_B/SS_T}$ for numeric--categorical pairs, and bias-corrected Cram\'er's V~\cite{bergsma2013} for categorical pairs (Fig.~\ref{fig:example}b). Hierarchies $A\!\to\!B$ are reported when $\geq$98\% of the repeated values of the finer column map to one parent; derived columns $y=a\circ b$ ($\circ\in\{+,-,\times,\div\}$) when the identity holds within 1\% on $\geq$97\% of rows; date-ordering rules and candidate keys complete the data dictionary. The quality score combines five dimensions $d$ with measured defect rates $r_d$:
+Each column receives a business semantic type (money, quantity, rate, score, duration, geography, product, outcome, flag) from name tokens and values. Pairwise association uses a common $[0,1]$ scale: $|r|$ (Pearson, or Spearman when monotone-nonlinear) for numeric pairs, the correlation ratio $\eta=\sqrt{SS_B/SS_T}$ for numeric--categorical pairs, and bias-corrected Cram\'er's V~\cite{bergsma2013} for categorical pairs (Fig.~\ref{fig:example}b). Hierarchies, derived formulas, date rules and keys complete the data dictionary. The quality score combines five dimensions $d$ with measured defect rates $r_d$:
 \begin{equation}
 Q=\textstyle\sum_{d} w_d\,100\left(1-\min(1,k_d r_d)\right),
 \end{equation}
-with $w=(.30,.20,.20,.15,.15)$ and $k=(1,4,4,4,2)$ for completeness (mean of missing-cell and incomplete-row rates), uniqueness, validity (unparsable values, impossible negatives, out-of-range rates), consistency (label variants, violated formulas and date rules) and outliers (modified $z>3.5$~\cite{iglewicz1993} \emph{and} beyond $3\times$IQR). Every issue carries a treatment (e.g.\ median imputation for a skewed variable, an ``Unknown'' category for categorical gaps); cleaning applies only the selected actions, logs each change, reports before/after and is reversible.
+with $w=(.30,.20,.20,.15,.15)$ and $k=(1,4,4,4,2)$ for completeness, uniqueness (exact duplicates; near duplicates that differ only in an identifier), validity (unparsable values, impossible negatives), consistency (case/spacing label variants, labels one edit away from a label ten times as frequent, violated formulas and date rules) and outliers (modified $z>3.5$~\cite{iglewicz1993} \emph{and} beyond $3\times$IQR). Every issue carries a treatment; cleaning applies only selected actions, logs each change and is reversible.
 
 \subsection{Explainable, leakage-aware AutoML}
-Five regressors or classifiers (linear/logistic, decision tree, random forest, gradient boosting, XGBoost) are trained in preprocessing pipelines (imputation, scaling, one-hot encoding; identifiers, text and dates excluded; user exclusions such as ``without duration'' honoured). Selection uses $K$-fold CV on the training split (5 folds; 3 above 3,000 rows); to avoid choosing a complex model because of fold noise we apply the one-standard-error rule~\cite{hastie2009}:
+Five regressors or classifiers (linear/logistic, tree, random forest, gradient boosting, XGBoost) are trained in preprocessing pipelines; identifiers, text and dates are excluded and user exclusions (``without duration'') honoured. Selection uses $K$-fold CV on the training split with the one-standard-error rule~\cite{hastie2009}:
 \begin{equation}
 m^{*}=\arg\min_{m}\ \mathrm{complexity}(m)\ \ \text{s.t.}\ \ \bar{e}_m\le \bar{e}_{\mathrm{best}}+\sigma_{\mathrm{best}}/\sqrt{K}.
 \end{equation}
-The winner is tuned by randomised search (kept only if CV improves) and evaluated once on a 20\% hold-out against a mean/majority baseline, with a paired fold test against the runner-up, a learning curve and a time-ordered 80/20 split when dates exist. Leakage is screened three ways: near-perfect correlation with the target, single-feature AUC $\geq$0.99, and a dominance warning when one column carries $\geq$30\% of the SHAP attribution, which asks the user to confirm the column is known at prediction time. Explanations are Shapley values on the \emph{raw} business columns, estimated by antithetic permutation sampling~\cite{strumbelj2014,lundberg2017}; ordering $\pi_k$ is paired with background row $b_k$, and
-\begin{equation}
-\phi_j(x)=\tfrac{1}{K}\textstyle\sum_{k}\big[f(z_{\pi_k,\le j})-f(z_{\pi_k,<j})\big],\;\; f(x)=\phi_0+\textstyle\sum_j\phi_j,
-\end{equation}
-so additivity is exact (gap $<10^{-14}$; error $<10^{-8}$ against closed-form Shapley values of a linear model in our tests).
+The winner is tuned, evaluated once on a 20\% hold-out against a baseline, and checked on a time-ordered split when dates exist. Leakage is screened by near-perfect target correlation, single-feature AUC $\geq$0.99 and a dominance warning when one column carries $\geq$30\% of the SHAP attribution; every model answer also lists its features and asks the user to confirm each is known at decision time. Explanations are Shapley values on the raw business columns, estimated by antithetic permutation sampling~\cite{strumbelj2014,lundberg2017} with exact additivity $f(x)=\phi_0+\sum_j\phi_j$ (error $<10^{-8}$ against closed-form values of a linear model).
 
 \subsection{Forecasting, decision intelligence and reports}
-Forecasts compare naive, seasonal-naive, moving-average, trend+season, ridge-autoregressive, random-forest and boosting lag models, damped Holt--Winters ETS and AIC-selected ARIMA/SARIMA in a rolling-origin backtest~\cite{hyndman2021}; intervals (80/95\%) widen with the horizon from step-ahead backtest errors, skill against the best baseline is reported, and a refit that leaves the plausible range falls back to the next-best model. \emph{explain\_change} decomposes a KPI change between two periods exactly over the groups $g$ of each dimension: $\Delta=\sum_g(M_{gB}-M_{gA})$ for sums, and $\Delta\bar{m}=\sum_g(w_{gB}-w_{gA})\bar m_{gA}+\sum_g w_{gB}(\bar m_{gB}-\bar m_{gA})$ (mix vs rate) for means. \emph{segment\_records} runs K-means with $k$ chosen by silhouette. For a business function, a Data Analyst agent (quality, relationships), a Business Analyst agent (KPIs, dimensions ranked by association with the outcome, comparisons, margins, trend, root cause), an ML agent (driver model with SHAP, segments, anomalies, forecast) and a Report agent assemble ranked findings with a suggested action, evidence and, where arithmetic allows, an illustrative non-causal impact. Agents can only call validated tools, and every call is logged in an agent trace exported with the PDF/Excel report. The API adds SQLite persistence, optional authentication with owner-scoped sessions, rate limiting, background jobs, metrics and a Docker image.
+Forecasts compare naive, seasonal, moving-average, trend+season, autoregressive, tree, ETS and ARIMA models in a rolling-origin backtest~\cite{hyndman2021} with horizon-dependent 80/95\% intervals and a guard that rejects a refit leaving the plausible range. \emph{explain\_change} decomposes a KPI change exactly over the groups of each dimension, into mix and rate effects for means. A Data Analyst, a Business Analyst, an ML and a Report agent assemble ranked findings with evidence and an illustrative, non-causal impact; agents can only call validated tools, and every call is logged in an exported trace. The API adds SQLite persistence, optional authentication, rate limiting, background jobs and a Docker image.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.93\textwidth]{figures/fig_example.pdf}
-\caption{Two UDI outputs on Global Superstore, drawn from the verified results the UI displays. (a) The answer to ``Which country generated the most sales?'', planned by the local planner and computed by \emph{compare\_groups}. (b) The relationship map: signed correlations for numeric pairs and $\eta$ / Cram\'er's V when a category is involved; the 0.99 cells expose the Region$\to$Market and Sub-Category$\to$Category hierarchies.}
+\caption{Two UDI outputs on Global Superstore, drawn from the verified results the UI displays. (a) The answer to ``Which country generated the most sales?'' (\emph{compare\_groups}). (b) The relationship map: signed correlations for numeric pairs and $\eta$ / Cram\'er's V when a category is involved; the 0.99 cells expose the Region$\to$Market and Sub-Category$\to$Category hierarchies.}
 \label{fig:example}
 \end{figure*}
 
 \section{Data and Experimental Setup}
-\textbf{Datasets.} Four public datasets are bundled (Table~\ref{tab:data}): a 1,000-order Global Superstore extract (sales; as published by a public mirror that does not document its sampling; Row IDs span all markets and years of the 51,290-order original), IBM HR Attrition (HR; itself simulated by IBM), IBM Telco Churn (customer; blank \texttt{TotalCharges}) and UCI Bank Marketing~\cite{moro2014} (41,188 calls). The seven 900-row generated Phase~1 domains are used for routing only and reported separately.
+\textbf{Datasets.} Four public datasets are bundled (Table~\ref{tab:data}): a 1,000-order Global Superstore extract (as published by a public mirror that does not document its sampling), IBM HR Attrition (itself simulated by IBM), IBM Telco Churn and UCI Bank Marketing~\cite{moro2014}. For independent testing we use the five DataBench tables available from a public mirror (Forbes billionaires, Titanic, a dating survey, NYC taxi trips and NYC 311 complaints; 373--100,000 rows, up to 46 columns), verified by SHA-256.
 
-\textbf{Question sets.} Three sets were frozen in turn, each after the fixes prompted by its predecessor: \emph{v1} (104 questions, six datasets), \emph{v2} (99 questions, nine datasets, 56 on five generated schemas never used in development) and \emph{v3} (100 questions, only the four public datasets, 25 each). v3 answers the concern that v2 leaned on generated data: 36 of its questions must be refused, mostly near misses (``average customer rating'', ``total sales by sales rep'', ``average interest rate on loans'' where only \texttt{loan} and \texttt{euribor3m} exist), plus unsupported actions and trend questions on undated tables. Gold labels give operation, target, grouping and filters; 32 v3 answers are checked against an independent pandas oracle. The questions were drafted with the AI tool that implemented the planner (Section~VIII); to limit this bias each set was hashed and committed before its first run, each system ran on it once, and later changes are never re-scored on the same set.
+\textbf{Independent and adversarial questions (v4).} Part~A contains all 104 DataBench questions on those tables (one with an empty gold answer excluded), written by the DataBench authors~\cite{databench2024}; 41 have a number or category answer, UDI's answer formats, and form the primary metric; the other 63 (yes/no and list answers) measure coverage. We re-computed 36 of the 41 gold answers with pandas before freezing and all matched. Part~B contains 72 adversarial near misses, eight per dataset over nine datasets, each naming a variable or grouping the table lacks: a real column plus a missing attribute (``average fare discount''), a missing sibling concept (``average annual income''), a missing dimension (``which embarkation port'') or a count of unrecorded things (``how many lifeboats''); the only correct outcome is to decline. The set, its scoring rule and the systems were committed before any run, and each system ran once. Part~B was written by the same author as the grounding rules, so it is not blind to the method; Part~A is.
 
-\textbf{Comparison systems.} Five planners share the same gate and operations: two \emph{Gemini planners} (\texttt{gemini-3.5-flash-lite} and \texttt{gemini-3.1-flash-lite}, temperature 0, structured JSON output; Python wording of answers), the \emph{local planner}, its \emph{exact-name-linking} ablation (no synonyms, inflection or fuzzy matching) and a \emph{keyword router} (a fixed keyword table chooses the operation; only literal names link). A \emph{plain LLM} (3.1~Flash-Lite; 3.5 rejected long prompts as overloaded) answers directly from the CSV pasted into the prompt (first 400k characters; Telco and Bank truncated) and is scored on the closed-form and refusal questions. Proportions carry Wilson 95\% intervals; paired differences use exact McNemar tests. Two earlier Gemini attempts were aborted and are not reported: one exhausted a 20-request daily quota, and one used a transport that did not enforce the plan schema.
+\textbf{Systems and scoring.} All LLM systems use Gemini 3.1 Flash-Lite at temperature 0: \emph{UDI} with the local or the Gemini planner, each with and without the grounding check (the check is deterministic and runs after planning, so it was applied to the logged plans); a \emph{code agent} that sees the same schema and three sample rows as UDI's planner and writes pandas code that we execute (the design of agents such as LAMBDA~\cite{lambda2024}); and a \emph{plain LLM} that reads the CSV pasted into the prompt (first 400k characters; Taxi and NYC~311 are truncated). An answer is correct if UDI's first reported metric or top-ranked group, or the baseline's reply, matches the gold value (numbers within 1\%). Latency is the median wall-clock time per question, including free-tier rate-limit waits. Proportions carry Wilson 95\% intervals; paired differences use exact McNemar tests. Earlier sets v1--v3 (303 questions drafted with AI assistance, gold operations and columns, pandas oracles) are summarised in Table~\ref{tab:sets}.
 
-\textbf{Models and robustness.} Hold-out metrics carry 95\% percentile-bootstrap intervals (1,000 resamples). Into IBM HR and Telco we injected 10\% missing values in two numeric columns, 2\% gross outliers, 1\% impossible negatives, 5\% case/spacing label variants and 3\% duplicate rows (seed 7), and measured detection recall, the quality score and the classifier's macro-F1 on original, corrupted and cleaned data. All runs use seed 42.
+\textbf{Quality checks.} False alarms are counted on the nine unmodified tables. Into six tables we injected, in separate columns, 1\% each of far outliers ($>Q_3+4$\,IQR), mild outliers ($Q_3+1.6$--$2.5$\,IQR), impossible negatives, case variants, one-letter typos, exact and near duplicates (seed 11).
 
 \begin{table}[t]
 \caption{Public datasets: profile and data intelligence}
@@ -119,129 +114,153 @@ Dataset & Rows & Cols & $Q$ (grade) & Issues & Pairs $\geq$.5 & Structure found\
 \midrule
 Global Superstore & 1,000 & 24 & 87.2 (B) & 3 & 12 & 6 hierarchies, ship$\geq$order date\\
 IBM HR Attrition & 1,470 & 35 & 100 (A) & 5 & 15 & key, 3 constant columns\\
-IBM Telco Churn & 7,043 & 21 & 100 (A) & 1 & 37 & key, 11 blank charges\\
+IBM Telco Churn & 7,043 & 21 & 99.7 (A) & 2 & 37 & key, 11 blank charges, 22 near-dups\\
 UCI Bank Marketing & 41,188 & 21 & 99.8 (A) & 3 & 20 & macro-indicator block\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \section{Results}
-\subsection{Question routing and numerical correctness}
-Table~\ref{tab:bench} splits the local planner's held-out results by data source. On v1 (run once) it was 88.5\% correct end to end; after general fixes (outcome names such as \texttt{y}, grouping words, scenario verbs) it reached 91.1\% on v2's unseen generated schemas but only 83.7\% on v2's public questions, and 73.0\% on v3, which uses public data only and has three times as many refusal questions. Gains on generated schemas therefore overstate performance on real business tables. Every wrong number traced to a wrong plan; no answer contained a number not computed from the data. After v2, ``average volunteer age'' had been answered with the Volunteers column; the two near-miss rules of Section~III fix this and the similar ``how many garbage trucks'' case (v2 re-run after the fix: 11/11 refusals, not held-out), but v3 shows the problem is not solved: 9 of its 13 refusal failures attached a missing concept to an existing column (``sales by sales rep''$\to$total Sales, ``credit score''$\to$marital) and 3 answered an unsupported action as a query.
+\subsection{Independent questions and near misses}
+Table~\ref{tab:v4} and Fig.~\ref{fig:v4} report v4; each system ran once. \emph{Independent questions.} The LLM code agent answered 35 of the 41 number/category questions correctly (85\%) and 81 of all 104; UDI with the same model as planner answered 23 (56\%; 13 vs 0 discordant, $p=2\times10^{-4}$ against the code agent) and with its local planner 14 (34\%); @@P_SENTENCE@@ Restricting execution to 18 audited operations therefore costs coverage on independently phrased questions: UDI has no answer format for the 63 yes/no and list questions, returns record-level look-ups (``the source of wealth of the youngest billionaire'') as a table rather than a value, and its gate rejected five ``most common $x$'' plans in which Gemini named $x$ as both measure and grouping. Two questions (one in scope) crashed on a count over a name column. Both defects were fixed after the run, with regression tests, and are not re-scored. \emph{Near misses.} The grounding check raised refusals from 46 to 67 of 72 with the local planner (21 vs 0 discordant, $p<10^{-5}$) and from 50 to 62 with the Gemini planner ($p<10^{-3}$), costing one correct answer each; with it, offline UDI declined as often as the code agent (67 vs 68, $p=1.0$). A live run with the check switched on reproduced the logged-plan outcome on all 176 questions.
 
 \begin{table}[t]
-\caption{Local planner on held-out questions by data source (Wilson 95\% CI; small cells as counts)}
-\label{tab:bench}
+\caption{Held-out v4: 41 independent DataBench number/category questions, all 104 DataBench questions, and 72 adversarial near misses (Wilson 95\% CI). Same LLM for every LLM system.}
+\label{tab:v4}
 \centering\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lccccc}
 \toprule
-Metric & v2 generated (56) & v2 public (43) & v3 public (100)\\
+System & Correct (41) & Wrong & All (104) & Near misses declined & Median s\\
 \midrule
-Intent, answerable & 100\% \ci{93.0}{100} & 86.5\% \ci{72.0}{94.1} & 92.2\% \ci{83.0}{96.6}\\
-Column mapping & 95.5\% \ci{84.9}{98.7} & 87.1\% \ci{71.2}{94.9} & 85.7\% \ci{73.3}{92.9}\\
-Invalid-request refusal & 3/5 & 5/6 & 63.9\% \ci{47.6}{77.5}\\
-Numerical (oracle) & 14/15 & 16/17 & 71.9\% \ci{54.6}{84.4}\\
-Answerable answered & 96.1\% \ci{86.8}{98.9} & 89.2\% \ci{75.3}{95.7} & 93.8\% \ci{85.0}{97.5}\\
-\textbf{End-to-end pass} & \textbf{91.1\%} \ci{80.7}{96.1} & \textbf{83.7\%} \ci{70.0}{91.9} & \textbf{73.0\%} \ci{63.6}{80.7}\\
+Plain LLM, table in prompt & @@P_ROW@@\\
+LLM code agent & 35 \ci{72}{93} & 3 & 81 & 68 \ci{87}{98} & 1.6\\
+UDI, Gemini planner & 23 \ci{41}{70} & 8 & 23 & 50 \ci{58}{79} & 1.4\\
+\textbf{UDI, Gemini + grounding} & 22 \ci{39}{68} & 8 & 22 & \textbf{62} \ci{76}{92} & 1.4\\
+UDI, local planner & 14 \ci{22}{49} & 14 & 14 & 46 \ci{52}{74} & 0.01\\
+\textbf{UDI, local + grounding} & 13 \ci{20}{47} & 11 & 13 & \textbf{67} \ci{85}{97} & 0.01
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Comparison with an LLM.} Table~\ref{tab:cmp} compares the systems on v3. With Gemini~3.5 Flash-Lite as planner UDI was correct end to end on 87\%, significantly more than with the local planner (20 vs 6 discordant questions, $p=0.009$), with 3.1 it reached 75\%, level with the local planner ($p=0.86$), at 2.5--7.5\,s per question against 20\,ms offline. The central comparison is with the plain LLM: given the table, the same 3.1 model returned the right number on only 10 of 32 closed-form questions (31.3\%; 5 of 15 when the table fitted entirely) (e.g.\ 300 orders instead of 1,000), while UDI with that model as planner was right on 26 (81.3\%; 18 vs 2 discordant, $p=4\times10^{-4}$). The plain model, however, refused 94.4\% of invalid requests against 55.6\% for UDI with the same model ($p=5\times10^{-4}$), and it also refused 6 answerable questions. The gate rejected 14 malformed Gemini plans (5 and 9; e.g.\ averaging a Yes/No outcome to express a rate) instead of executing them, but it cannot catch a planner that maps a missing concept to a related existing column (``commute time''$\to$DistanceFromHome, ``customer age''$\to$SeniorCitizen, ``credit score''$\to$cons.conf.idx, all made by both Gemini planners): it guarantees only that unknown names are rejected and that it never swaps columns itself. The weak keyword router reaches 47\% ($p=1.1\times10^{-4}$ vs local).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_v4.pdf}
+\caption{Where the answers go on v4. Left: of the 41 independent number/category questions, how many each system answered correctly, answered wrongly or declined. Right: share of the 72 near misses declined.}
+\label{fig:v4}
+\end{figure}
 
-\textbf{Ablation.} Exact-name linking was worse on v1 ($p=0.016$) but not on v2 ($p=0.75$) or v3 (74.0\% vs 73.0\%, $p=1.0$): richer linking maps more columns (85.7\% vs 77.6\%) but refuses fewer invalid requests (63.9\% vs 75.0\%), as fuzzy matches attach missing concepts to existing columns. It trades coverage for caution; we claim no net benefit.
+\textbf{Failure categories.} Categories were assigned by rules that use DataBench's column metadata (per-question logs in the repository). On the 41 independent questions, the errors of UDI with grounding (local / Gemini planner) were false declines (17 / 11: unsupported question shapes, rejected plans, one crash), wrong or substituted columns (5 / 4), an unapplied condition (1 / 0) and wrong values or operations (5 / 4); the code agent gave 3 wrong answers and 3 false declines@@P_CATS@@. The near misses still answered were 3 counts, 1 modifier and 1 dimension (local + grounding), 9 counts and 1 modifier (Gemini + grounding) and 2 modifiers and 2 dimensions (code agent): a planner that adds a filter turns ``how many trips were cancelled?'' into a filtered row count, which the grounding rule accepts.
+
+\subsection{Earlier frozen question sets}
+Table~\ref{tab:sets} summarises the three earlier sets, each frozen after the fixes prompted by its predecessor. On generated schemas the local planner reached 91\%, on public data 73--84\%, and the grounding check (developed on these sets, so not held out) lifted v3 refusals from 64\% to 89\%.
 
 \begin{table}[t]
-\caption{Systems on held-out v3 (n=100, public data; same gate and operations except the plain LLM)}
-\label{tab:cmp}
+\caption{Earlier frozen sets: end-to-end correctness (refusals of invalid requests in brackets)}
+\label{tab:sets}
 \centering\scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccc}
 \toprule
-System & Columns & Refusal & Numerical & End-to-end\\
+System & v2 generated (56) & v2 public (43) & v3 public (100)\\
 \midrule
-Keyword router & 36.7\% & 50.0\% & 40.6\% & 47.0\% \ci{37.5}{56.7}\\
-UDI local, exact linking & 77.6\% & 75.0\% & 75.0\% & 74.0\% \ci{64.6}{81.6}\\
-UDI local planner & 85.7\% & 63.9\% & 71.9\% & 73.0\% \ci{63.6}{80.7}\\
-UDI + Gemini 3.1 FL planner & 91.8\% & 55.6\% & 81.3\% & 75.0\% \ci{65.7}{82.5}\\
-\textbf{UDI + Gemini 3.5 FL planner} & \textbf{98.0\%} & 83.3\% & \textbf{81.3\%} & \textbf{87.0\%} \ci{79.0}{92.2}\\
-Plain LLM (3.1 FL), table in prompt & -- & \textbf{94.4\%} & 31.3\% & --\\
+Keyword router & 60.7\% & 32.6\% & 47.0\% (50\%)\\
+UDI local planner & 91.1\% & 83.7\% & 73.0\% (64\%)\\
+UDI + Gemini 3.1 / 3.5 Flash-Lite & -- & -- & 75.0 / 87.0\% (56 / 83\%)\\
+UDI local + grounding$^\dagger$ & -- & -- & 83.0\% (89\%)\\
 \bottomrule
+\multicolumn{4}{l}{\scriptsize $^\dagger$developed on these sets: in-sample, not a held-out result.}
 \end{tabular}
 \end{table}
 
 \begin{table*}[t]
-\caption{Selected models on public data: CV on the training split; hold-out metrics with bootstrap 95\% CIs; macro-averaged F1}
+\caption{Selected models on public data (CV on the training split; hold-out with bootstrap 95\% CIs; macro F1) and what each model's features represent at decision time}
 \label{tab:ml}
 \centering\scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
+\begin{tabular}{llllll}
 \toprule
-Dataset / target & Model & CV (mean $\pm$ sd) & Hold-out [bootstrap 95\% CI] & Top SHAP drivers (share)\\
+Dataset / target & Model & CV (mean $\pm$ sd) & Hold-out [bootstrap 95\% CI] & Top SHAP drivers & Known at decision time?\\
 \midrule
-Superstore / Profit & RF (1-SE rule, tuned) & RMSE 396 $\pm$ 43 & R$^2$ .707 [.593, .781] (base RMSE 536; time-ordered R$^2$ .554) & Discount 45\%, Sales 40\%\\
-HR / Attrition & XGBoost & F1 .718 $\pm$ .042 & F1 .636 [.549, .719]; AUC .796 [.723, .863]; PR-AUC .504 & OverTime 13\%, Income 8\%\\
-Telco / Churn & Random Forest & F1 .734 $\pm$ .012 & F1 .728 [.702, .752]; AUC .834 [.809, .856]; PR-AUC .640 & Contract 19\%, Internet 14\%\\
-Bank / y, all columns (leaky) & Random Forest & F1 .782 $\pm$ .011 & F1 .793 [.772, .812]; AUC .944 [.936, .952] & \emph{duration} 34\% (warning)\\
-\textbf{Bank / y, pre-call} & Random Forest & F1 .700 $\pm$ .013 & \textbf{F1 .720 [.697, .741]; AUC .798 [.772, .824]; PR-AUC .455} & emp.var.rate 16\%, nr.employed 10\%\\
+Superstore / Profit & RF (1-SE, tuned) & RMSE 396 $\pm$ 43 & R$^2$ .707 [.593, .781]; time-ordered R$^2$ .554 & Discount 45\%, Sales 40\% & order fields yes; profit booked later: pricing what-if only\\
+HR / Attrition & XGBoost & F1 .718 $\pm$ .042 & F1 .636 [.549, .719]; AUC .796 [.723, .863] & OverTime 13\%, Income 8\% & snapshot; survey timing undocumented (assumed pre-exit)\\
+Telco / Churn & Random Forest & F1 .734 $\pm$ .012 & F1 .728 [.702, .752]; AUC .834 [.809, .856] & Contract 19\%, Internet 14\% & yes, but tenure and TotalCharges stop growing at churn\\
+Bank / y, all columns & Random Forest & F1 .782 $\pm$ .011 & F1 .793 [.772, .812]; AUC .944 [.936, .952] & \emph{duration} 34\% (warning) & \textbf{no}: duration is known only after the call\\
+\textbf{Bank / y, pre-call} & Random Forest & F1 .700 $\pm$ .013 & \textbf{F1 .720 [.697, .741]; AUC .798 [.772, .824]} & emp.var.rate 16\% & yes; \texttt{campaign} includes the current call\\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-
-\textbf{Latency.} Descriptive answers take 10--60\,ms; model-based answers 3--13\,s (training, validation and SHAP on demand).
-
 \subsection{AutoML, explanations and leakage}
-Table~\ref{tab:ml} reports the selected models. All beat their baselines on threshold-free metrics; accuracy alone would mislead on imbalanced HR (0.861 vs a majority baseline of 0.840), which is why UDI reports macro-F1, ROC-AUC and PR-AUC. On Superstore, gradient boosting had the lowest CV RMSE (387.7) but random forest (395.7) lay within one standard error (23.6) and was chosen; the time-ordered check (R$^2$ 0.554 vs 0.707) reveals drift a random split hides. In the bank data, call \emph{duration} is recorded only after the call~\cite{moro2014}, so the all-columns ROC-AUC of 0.944 is not achievable when choosing whom to call. The dominance warning now flags it (34\% of attribution), and the realistic pre-call model (``predict subscription without duration'') reaches 0.798 \ci{0.772}{0.824}; we report only this figure as the bank result. The same warning also fires on Superstore's Discount (45\%), which \emph{is} known before a sale; the warning is therefore a prompt for a human check, not a leakage detector. SHAP drivers are business-plausible: OverTime and income for attrition, contract type and tenure for churn, macro indicators and contact channel for subscription.
+Table~\ref{tab:ml} reports the selected models. All beat their baselines on threshold-free metrics; accuracy alone would mislead on imbalanced HR (0.861 vs a majority baseline of 0.840), so UDI reports macro-F1, ROC-AUC and PR-AUC. On Superstore, gradient boosting had the lowest CV RMSE (387.7) but random forest (395.7) lay within one standard error and was chosen; the time-ordered check (R$^2$ 0.554 vs 0.707) reveals drift. In the bank data, call \emph{duration} is recorded after the call~\cite{moro2014}, so the all-columns AUC of 0.944 is unattainable when choosing whom to call; the dominance warning flags it and the pre-call model reaches 0.798. The last column states, for every model, what its features represent when the decision is taken; it is a judgement from dataset documentation, which for IBM HR does not record when each field was measured.
 
 \subsection{Data quality, forecasting and decision support}
-As Fig.~\ref{fig:gallery}e shows, the quality engine recovered 100\% of every injected defect type on both datasets (HR: 294 missing cells, 29 outliers, 14 negatives, 73 label variants, 44 duplicates; Telco about five times larger). The score fell from 100 to 92.3 (HR) and 92.0 (Telco) and returned to 99.9 and 99.8 after auto-cleaning. Macro-F1 moved little (HR 0.636/0.618/0.647; Telco 0.729/0.732/0.725 for original/corrupted/cleaned), so the tree ensembles were robust to these defects and the main value of cleaning here lies in correct descriptive statistics and group counts. Because the injected defects were gross, recall on subtle real-world errors will be lower. For monthly Superstore sales, AIC-selected ARIMA won the rolling backtest (RMSE 13,836) but diverged when refit on the full history; a new sanity guard (a forecast more than three history ranges outside the observed values is rejected) therefore fell back to trend + seasonal profile (RMSE 14,238, MAPE 25.1\%, 10.5\% below the best baseline), and the answer states why (Fig.~\ref{fig:gallery}c). A regression test now covers this. In reports the agents surfaced decision-relevant gaps such as attrition of 39.8\% among Sales Representatives versus 2.5\% among Research Directors, and churn of 42.7\% on month-to-month contracts versus 2.8\% on two-year contracts, each with its evidence.
+Table~\ref{tab:quality} and Fig.~\ref{fig:gallery}f report the quality checks. On subtle defects, far outliers, case variants, one-letter typos and exact or near duplicates were found with 95--100\% recall and 77--100\% precision; mild outliers are deliberately not flagged; impossible negatives were caught only where the column's meaning implies non-negativity (3 of 5 tables). On unmodified data the outlier rule flags 3--166 cells per 1,000 rows---genuine extremes rather than errors---so outlier flags are review prompts, and near-duplicate flags misfire on tables such as Titanic, where passengers differ only by name. With gross defects (Fig.~\ref{fig:gallery}e) recall was 100\% and the score recovered after cleaning while macro-F1 barely moved. For monthly Superstore sales, ARIMA won the backtest but diverged when refit; the guard fell back to trend + season (MAPE 25.1\%, 10.5\% better than the best baseline). In reports the agents surfaced attrition of 39.8\% among Sales Representatives versus 2.5\% among Research Directors, and churn of 42.7\% on month-to-month versus 2.8\% on two-year contracts, each with its evidence.
 
-\subsection{Generated domains and software verification}
-On the seven generated datasets the engine reached R$^2$ 0.28--0.90 and macro-F1 0.72--1.00; the perfect scores reflect labels generated as deterministic functions of other columns and are not evidence of real-world performance. The suite has 178 executed tests, all passing (Phase~1: 112 defined functions, 141 executed cases), including source scans for \texttt{exec}/\texttt{eval}, persistence across restarts, owner-scoped access, rate limiting and report export. The React build was verified and all six UI tabs were exercised in a headless browser, locally and on a free-tier public deployment.
+\begin{table}[t]
+\caption{Quality checks: subtle injected defects (mean over tables) and flags on unmodified tables (per 1,000 rows, range over nine tables)}
+\label{tab:quality}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccc}
+\toprule
+Check & Recall & Precision & Flags on clean data\\
+\midrule
+Far outlier ($>Q_3$+4\,IQR) & 100\% & 96\% & 0--166\\
+Mild outlier (by design) & 0\% & -- & see above\\
+Impossible negative & 60\% & 99\% & 0\\
+Case/spacing variant & 100\% & 100\% & 0--101\\
+One-letter label typo & 95\% & 100\% & 0--2.9\\
+Exact duplicate & 100\% & 99\% & 0--0.3\\
+Near duplicate (new id) & 100\% & 77\% & 0--83\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_gallery.pdf}
-\caption{Results gallery, all produced by UDI's operations on public data. (a) Hold-out ROC curves; the dashed curve is the leaky bank model that uses call duration. (b) SHAP drivers of attrition, coloured by the direction in which a higher value moves the predicted risk. (c) Monthly Superstore sales with the guarded forecast and 80/95\% bands. (d) Root-cause waterfall of the 2015-Q3$\to$Q4 profit change by market. (e) Defect injection: the quality score drops and recovers after cleaning while macro-F1 barely moves. (f) End-to-end correctness on the held-out v3 set (public data only) per dataset for the local planner, the Gemini planner and the keyword router.}
+\caption{Results gallery, produced by UDI's operations on public data. (a) Hold-out ROC curves; the dashed curve is the leaky bank model that uses call duration. (b) SHAP drivers of attrition, coloured by the direction a higher value moves the risk. (c) Monthly Superstore sales with the guarded forecast and 80/95\% bands. (d) Root-cause waterfall of the 2015-Q3$\to$Q4 profit change by market. (e) Gross defect injection: the quality score drops and recovers while macro-F1 barely moves. (f) Subtle defects in six tables: mean recall and precision per check (*mild outliers are not flagged by design).}
 \label{fig:gallery}
 \end{figure*}
 
-\section{Discussion}
-\textbf{Business value.} UDI moves from ``what happened'' to ``where it happened, how sure we are, and what to check next'': the relationship map explains the schema, the quality score states how far the data can be trusted, SHAP and root-cause waterfalls justify each finding, and the leakage warning stops a manager from trusting a model built on information unavailable at decision time. The offline planner keeps the gate where schemas cannot leave the organisation.
+\subsection{Software verification}
+The suite has 194 executed tests, all passing, including source scans for \texttt{exec}/\texttt{eval}, the grounding check, persistence across restarts, owner-scoped access, rate limiting and report export. The React build was exercised in a headless browser, locally and on a free-tier public deployment.
 
-\textbf{Case study.} Table~\ref{tab:case} replays an HR manager's session on IBM HR with the offline planner, unedited. The follow-up ``only for the Sales department'' keeps the earlier measure and grouping and adds a filter; the model answer names its baseline and drivers; a non-significant comparison is labelled as such instead of being ranked; and a request for a variable the data lacks is refused with the available columns. 
+\section{Discussion}
+\textbf{What the guarantees are.} UDI guarantees that every reported number is computed by pandas for the executed plan, that unknown column names are rejected, and---with the grounding check---that a question whose concept no single column represents is met with a question rather than a substitute. It does not guarantee that the plan answers the question: wrong conditions, unsupported question shapes and record-level look-ups remain, and on independent phrasing the offline planner is weak. The business value lies in moving from ``what happened'' to ``where, how sure, and what to check next'': the relationship map explains the schema, the quality score states how far the data can be trusted, SHAP and root-cause waterfalls justify each finding, and the decision-time audit stops a manager from trusting a model built on information unavailable when deciding.
+
+\textbf{Case study.} Table~\ref{tab:case} replays an HR session with the offline planner, unedited: a follow-up adds a filter, the model answer names its baseline and drivers, a non-significant comparison is not ranked, and a variable the data lacks is refused.
 
 \begin{table}[t]
 \caption{A recorded HR session (local planner, IBM HR data, unedited)}
 \label{tab:case}
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.05}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{4.0cm}}
 \toprule
 Question & Plan & Verified answer (abridged)\\
 \midrule
 Which job role has the highest attrition rate? & compare\_groups (Attrition by JobRole) & 39.8\% for Sales Representatives vs 2.5\% for Research Directors; $\chi^2$ $p=2.8{\times}10^{-15}$.\\
 Only for the Sales department & same + filter Department\,=\,Sales & Sales Representatives 39.8\% vs Managers 5.4\%; $p=2.6{\times}10^{-6}$.\\
-What predicts attrition? & predict\_class (Attrition) & XGBoost from 5 candidates; hold-out F1 0.636, AUC 0.796 (majority baseline acc.\ 0.840); drivers OverTime, MonthlyIncome, Age.\\
-Average monthly income by overtime & compare\_groups (Monthly\-Income by OverTime) & 6,549 vs 6,485; \emph{not significant} (Kruskal--Wallis $p=0.73$), so no ranking is claimed.\\
-What is the average bonus? & refused: INVALID\_COLUMN & ``The dataset does not contain a `bonus' variable. Available variables include Age, Attrition, \dots''\\
+What predicts attrition? & predict\_class (Attrition) & XGBoost; hold-out F1 0.636, AUC 0.796 (majority baseline acc.\ 0.840); a decision-time check lists the 30 features used.\\
+Average monthly income by overtime & compare\_groups & 6,549 vs 6,485; \emph{not significant} ($p=0.73$), no ranking claimed.\\
+What is the average commute time? & refused: INVALID\_COLUMN & ``The dataset does not contain a `commute' variable. Available variables include Age, \dots, DistanceFromHome, \dots''\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Limitations and threats to validity.} The question sets are small (CIs of $\pm$7--9 points) and were drafted with AI assistance rather than by independent users; pre-registration limits but does not remove this bias, and a study with managers' own questions is the most important next step. Only two small free-tier Gemini models were compared, on one set, and no code-writing agent such as LAMBDA was run. Refusal of near-miss variables is UDI's weakest behaviour (56--83\% on v3, below the plain LLM's 94\%): the gate rejects unknown names but cannot tell that an existing column means something else, so a semantic check of the requested concept against the data dictionary is needed. Analyses are associational: SHAP describes the model, decomposition shows where a change occurred, and impact estimates hold volumes constant. UDI handles one flat table per session.
+\textbf{Limitations and threats to validity.} v4's independent part covers five tables and 41 in-scope questions (CIs of about $\pm$15 points), and its near misses were written by the designer of the grounding rules. One free-tier LLM served every LLM system, and latencies include rate-limit waits. The code agent executes generated code, which we sandboxed for evaluation; UDI deliberately does not, trading coverage for auditability. Grounding is lexical: it misses near misses phrased as counts of unrecorded events and declines some answerable questions. Analyses are associational: SHAP describes the model, decomposition shows where a change occurred, and impact estimates hold volumes constant. UDI handles one flat table per session; productivity gains for managers were not measured.
 
 \section{Conclusion}
-UDI~2.0 shows that a conversational analyst can be both broad and verifiable: 18 validated operations, a relationship map, quality scoring with auditable cleaning, leakage-aware explainable AutoML, statistical forecasting, root-cause analysis and multi-agent reports, with no number ever produced by a language model. On held-out questions about public business data it was correct 73--87\% of the time end to end, and its numbers were right far more often than those of the same LLM answering directly (81\% vs 31\%); refusing near-miss requests is where the plain LLM is still better. Future work: a user study, a concept-level check against near-miss substitution, multi-table joins, conformal intervals and causal uplift estimates for recommendations.
+UDI~2.0 shows how far a verifiable analyst can go when language models only interpret and Python computes: 18 audited operations, a relationship map, quality checks with measured precision, leakage-aware explainable AutoML with a decision-time audit, guarded forecasting, root-cause analysis and multi-agent reports. On independently written questions it is more accurate than an LLM reading the table (56\% vs @@P_IN_PCT@@) but less accurate than an LLM writing pandas code (85\%), because its operations cover fewer question shapes; the concept-grounding check, which works with any planner, made it decline near-miss requests as reliably as that agent (93\% vs 94\%). Next steps: a sandboxed, grounded code path for questions no operation fits, yes/no and list answers, a study with managers' own questions, and multi-table joins.
 
 \section{Reproducibility and AI Use}
-Code, data, the hashed question sets, per-question logs, figures and test logs are at \href{https://github.com/SamarthKamat/AMLBT_PROJECT}{\texttt{github.com/SamarthKamat/AMLBT\_PROJECT}}. A live instance runs at \href{https://eda-tool-vz59.onrender.com}{\texttt{eda-tool-vz59.onrender.com}} (free tier). Setup: \texttt{docker compose up} or the run scripts. Tables~\ref{tab:bench}--\ref{tab:ml} and Figs.~\ref{fig:example}--\ref{fig:gallery} are reproduced by \texttt{evaluation/run\_benchmark.py} (\texttt{--planner local|local-exact|keyword|gemini}, \texttt{--questions}), \texttt{run\_llm\_direct.py}, \texttt{paired\_tests.py}, \texttt{run\_real\_datasets.py} and \texttt{make\_paper\_figures.py} (seed 42); the Gemini runs need a key (\texttt{GEMINI\_TRANSPORT=openai}, \texttt{GEMINI\_NARRATION=off}).
+Code, data-access scripts, the hashed question sets with their protocol, per-question logs, figures and test logs are public at \href{https://github.com/SamarthKamat/AMLBT_PROJECT}{\texttt{github.com/SamarthKamat/AMLBT\_PROJECT}} (no sign-in); a live instance runs at \href{https://eda-tool-vz59.onrender.com}{\texttt{eda-tool-vz59.onrender.com}} (free tier). Setup: \texttt{docker compose up} or the run scripts (README). DataBench tables are downloaded and hash-checked by \texttt{evaluation/external/fetch\_databench.py}; Tables~\ref{tab:v4}--\ref{tab:quality} and the figures are reproduced by \texttt{run\_v4.py}, \texttt{run\_benchmark.py}, \texttt{quality\_precision.py}, \texttt{run\_real\_datasets.py} and \texttt{make\_paper\_figures.py} (seed 42); LLM runs need a Gemini key.
 
-\textbf{AI use declaration.} \emph{Runtime:} Google Gemini is an optional component used only to plan questions and word verified results; it was also the comparison LLM in Section~V. \emph{Development:} in Phase~1, ChatGPT (OpenAI) was used for code assistance and, after the first review, for a design review proposing the Phase~2 modules. In Phase~2, Claude Code (Anthropic) was used to implement and refactor the backend and frontend, write the tests, draft both question sets and the evaluation scripts, run the experiments, and draft this manuscript and the documentation. The authors defined the requirements and scope, reviewed and ran the system, checked the reported results against the logs in the repository, and take responsibility for the content and conclusions.
+\textbf{AI use declaration.} \emph{Runtime:} Google Gemini is an optional component used only to plan questions and word verified results; it was also the comparison LLM in Section~V. \emph{Development:} in Phase~1, ChatGPT (OpenAI) was used for code assistance and, after the first review, for a design review proposing the Phase~2 modules. In Phase~2, Claude Code (Anthropic) was used to implement and refactor the backend and frontend, write the tests, draft question sets v1--v3 and the near-miss questions of v4, write the evaluation scripts, run the experiments, and draft this manuscript and the documentation. The DataBench questions were written by their authors, not by us or an AI tool. The authors defined the requirements and scope, reviewed and ran the system, checked the reported results against the logs in the repository, and take responsibility for the content and conclusions.
 
 \section*{Acknowledgment}
 The authors thank Prof.\ Suman Sanyal, Course Coordinator, for guidance and feedback.
@@ -270,5 +289,7 @@ The authors thank Prof.\ Suman Sanyal, Course Coordinator, for guidance and feed
 \bibitem{wang1996} R. Y. Wang and D. M. Strong, ``Beyond accuracy: What data quality means to data consumers,'' \emph{J. Manage. Inf. Syst.}, vol. 12, no. 4, pp. 5--33, 1996.
 \bibitem{hyndman2021} R. J. Hyndman and G. Athanasopoulos, \emph{Forecasting: Principles and Practice}, 3rd ed. Melbourne, Australia: OTexts, 2021.
 \bibitem{moro2014} S. Moro, P. Cortez, and P. Rita, ``A data-driven approach to predict the success of bank telemarketing,'' \emph{Decis. Support Syst.}, vol. 62, pp. 22--31, 2014.
+\bibitem{databench2024} J. Os\'es Grijalba, L. A. Ure\~na-L\'opez, E. Mart\'inez C\'amara, and J. Camacho-Collados, ``Question answering over tabular data with DataBench: A large-scale empirical evaluation of LLMs,'' in \emph{Proc. LREC-COLING}, 2024.
+\bibitem{semeval2025} J. Os\'es Grijalba \emph{et al.}, ``SemEval-2025 Task 8: Question answering over tabular data,'' in \emph{Proc. SemEval}, 2025.
 \end{thebibliography}
 \end{document}

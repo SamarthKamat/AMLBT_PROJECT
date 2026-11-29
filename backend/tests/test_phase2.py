@@ -438,3 +438,36 @@ def test_one_edit_typos_and_near_duplicates_are_flagged_without_false_alarms():
     p = profile_dataframe(d2, "t")
     q = assess_quality(d2, p, infer_semantics(d2, p))
     assert int(q["_near_duplicates"].sum()) == 6 and q["duplicate_rows"] == 0
+
+
+def test_count_and_distinct_count_on_a_text_column_do_not_crash():
+    from tests.fake_llm import ScriptedLLM
+    llm = ScriptedLLM()
+    llm.add("How many people are in Tech?", operation="get_summary", target_column="Name", aggregation="count",
+            filters=[{"column": "Group", "operator": "eq", "value": "Tech"}])
+    llm.add("Is every name unique?", operation="get_summary", target_column="Name", aggregation="nunique")
+    app = create_app(llm=llm, planner_mode="gemini")
+    c = app.test_client()
+    df = pd.DataFrame({"Name": [f"Person {i}" for i in range(60)] + ["Person 1"], "Group": ["Tech", "Retail", "Food"] * 20 + ["Tech"],
+                       "Worth": np.arange(61, dtype=float)})
+    buf = io.BytesIO()
+    df.to_csv(buf, index=False)
+    sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "p.csv")}, content_type="multipart/form-data").get_json()["session_id"]
+    a = c.post("/api/chat", json={"session_id": sid, "message": "How many people are in Tech?"}).get_json()
+    assert a["type"] == "answer" and a["result"]["metrics"]["Records"] == 21
+    b = c.post("/api/chat", json={"session_id": sid, "message": "Is every name unique?"}).get_json()
+    assert b["type"] == "answer" and b["result"]["metrics"]["Distinct Name"] == 60
+
+
+def test_same_column_as_measure_and_grouping_counts_records_per_group():
+    from tests.fake_llm import ScriptedLLM
+    llm = ScriptedLLM()
+    llm.add("Which colour is most common?", operation="compare_groups", target_column="Colour", group_by=["Colour"], sort_order="desc")
+    app = create_app(llm=llm, planner_mode="gemini")
+    c = app.test_client()
+    df = pd.DataFrame({"Colour": ["Brown"] * 30 + ["Blue"] * 12 + ["Green"] * 8, "Score": np.arange(50, dtype=float)})
+    buf = io.BytesIO()
+    df.to_csv(buf, index=False)
+    sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "c.csv")}, content_type="multipart/form-data").get_json()["session_id"]
+    a = c.post("/api/chat", json={"session_id": sid, "message": "Which colour is most common?"}).get_json()
+    assert a["type"] == "answer" and a["result"]["metrics"]["Top group"] == "Brown"

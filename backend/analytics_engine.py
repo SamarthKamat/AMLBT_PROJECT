@@ -71,6 +71,15 @@ def get_summary(vp: ValidatedPlan, ctx: ExecContext) -> Dict[str, Any]:
                            limitations=["No specific column was requested, so a whole-dataset overview is shown."])
 
     s = d[tgt]
+    # ---- counts on identifier / text columns (names, ids): count or distinct-count the values, never coerce to numbers
+    if agg in ("count", "nunique") and role not in ("categorical", "binary") and not pd.api.types.is_numeric_dtype(s):
+        filled = int(s.notna().sum())
+        if agg == "nunique":
+            v = int(s.nunique(dropna=True))
+            return make_result("get_summary", f"'{tgt}' has {v:,} distinct values across {filled:,} records.",
+                               title=f"Distinct values of {tgt}", metrics={f"Distinct {tgt}": v, "Records": filled})
+        return make_result("get_summary", f"There are {filled:,} records with a value for '{tgt}'.",
+                           title=f"Count of {tgt}", metrics={"Records": filled})
     # ---- categorical / binary breakdowns
     if role in ("categorical", "binary") and not (agg in NUMERIC_AGGS_SET and pd.api.types.is_numeric_dtype(s)):
         if agg == "nunique":
