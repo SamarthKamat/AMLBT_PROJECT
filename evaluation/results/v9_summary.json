@@ -1,0 +1,25 @@
+{
+  "systems": {
+    "code-agent": {
+      "n": 109,
+      "correct": 83,
+      "ci95": [
+        0.6734,
+        0.8317
+      ],
+      "wrong": 21,
+      "declined": 3,
+      "execution_failures": 2,
+      "not_run": 10,
+      "by_type": {
+        "boolean": "19/23",
+        "category": "17/23",
+        "list[category]": "17/20",
+        "list[number]": "12/22",
+        "number": "18/21"
+      },
+      "latency_median_s": 0.686
+    }
+  },
+  "pairs": {}
+}
