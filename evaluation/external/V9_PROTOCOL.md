@@ -34,3 +34,10 @@ failures logged on v4, v5 and v8) change UDI's accuracy on unseen questions.
 * Scorer self-test (each gold answer must score correct against itself): 119 of 120 pass. `v9-employee9-08` has answer type
   `number` but the gold value `Together` (a DataBench data error), so no answer can match it. It is excluded from scoring for
   every system; the primary denominator is therefore 119. The decision was made from the gold record alone, before any run.
+
+## Run record
+* 2026-11-30, attempt 1: all systems started on commit f8ba684. The Gemini free-tier daily limit (500 requests per project)
+  was reached after about 50 questions of each UDI configuration. Those UDI attempts kept no per-question results file and
+  were stopped; as with v6, they are set aside (not reported) and each UDI configuration is rerun in full after the daily
+  reset, now with a per-question results file (`results/v9_partial_<system>.jsonl`) so a quota stop can resume. The code
+  agent caches every reply; its 10 failed calls are retried after the reset and never scored.

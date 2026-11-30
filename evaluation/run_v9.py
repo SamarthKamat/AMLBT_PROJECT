@@ -46,7 +46,16 @@ def path_of(it):
     return HF / f"{it['databench_table']}.csv"
 
 
-def run_udi(items):
+def run_udi(items, tag):
+    """Each finished question is appended to results/v9_partial_<tag>.jsonl; a rerun skips questions already answered
+    without an API error (failed calls are retried, never scored)."""
+    part_p = OUT / f"v9_partial_{tag}.jsonl"
+    done = {}
+    if part_p.exists():
+        for l in open(part_p, encoding="utf-8"):
+            r = json.loads(l)
+            if r["outcome"] != "not run (API error)":
+                done[r["id"]] = r
     from app import create_app
     from gemini_client import GeminiService
     app = create_app(llm=GeminiService(), planner_mode="gemini")
@@ -54,6 +63,9 @@ def run_udi(items):
     store = app.extensions["udi_sessions"]
     sids, rows = {}, []
     for it in items:
+        if it["id"] in done:
+            rows.append(done[it["id"]])
+            continue
         ds = it["dataset"]
         if ds not in sids:
             p = path_of(it)
@@ -79,6 +91,8 @@ def run_udi(items):
         rows.append({"id": it["id"], "outcome": outcome, "status": body.get("type") or body.get("code"), "answered": answered,
                      "operation": plan.get("operation"), "candidates": [str(x)[:300] for x in cands], "output": (body.get("answer") or body.get("error") or "")[:300],
                      "seconds": round(secs, 3)})
+        with open(part_p, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rows[-1], default=str) + "\n")
         print(f"{it['id']:18s} {outcome:20s} {rows[-1]['status']:14s} {plan.get('operation')}", flush=True)
     return rows
 
@@ -177,7 +191,7 @@ def main():
         summarize()
         return
     items = load_items()
-    rows = run_udi(items) if a.system.startswith("udi") else run_llm(a.system, items)
+    rows = run_udi(items, a.tag or a.system) if a.system.startswith("udi") else run_llm(a.system, items)
     (OUT / f"v9_{a.tag or a.system}_log.json").write_text(json.dumps(rows, indent=1, default=str))
     summarize()
 

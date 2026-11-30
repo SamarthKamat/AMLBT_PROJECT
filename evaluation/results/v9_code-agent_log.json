@@ -1,0 +1,944 @@
+[
+ {
+  "id": "v9-telco9-01",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.808
+ },
+ {
+  "id": "v9-telco9-02",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 1.068
+ },
+ {
+  "id": "v9-telco9-03",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.917
+ },
+ {
+  "id": "v9-telco9-04",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.666
+ },
+ {
+  "id": "v9-telco9-05",
+  "outcome": "correct",
+  "answered": true,
+  "output": "7043",
+  "exec_error": null,
+  "seconds": 1.085
+ },
+ {
+  "id": "v9-telco9-06",
+  "outcome": "correct",
+  "answered": true,
+  "output": "118.75",
+  "exec_error": null,
+  "seconds": 0.659
+ },
+ {
+  "id": "v9-telco9-07",
+  "outcome": "correct",
+  "answered": true,
+  "output": "7043",
+  "exec_error": null,
+  "seconds": 0.757
+ },
+ {
+  "id": "v9-telco9-08",
+  "outcome": "correct",
+  "answered": true,
+  "output": "72",
+  "exec_error": null,
+  "seconds": 0.691
+ },
+ {
+  "id": "v9-telco9-09",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Electronic check",
+  "exec_error": null,
+  "seconds": 0.686
+ },
+ {
+  "id": "v9-telco9-10",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Month-to-month",
+  "exec_error": null,
+  "seconds": 0.57
+ },
+ {
+  "id": "v9-telco9-11",
+  "outcome": "correct",
+  "answered": true,
+  "output": "2889-FPWRM",
+  "exec_error": null,
+  "seconds": 50.46
+ },
+ {
+  "id": "v9-telco9-12",
+  "outcome": "correct",
+  "answered": true,
+  "output": "7569-NMZYQ",
+  "exec_error": null,
+  "seconds": 0.581
+ },
+ {
+  "id": "v9-telco9-13",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Fiber optic', 'DSL', 'No']",
+  "exec_error": null,
+  "seconds": 0.572
+ },
+ {
+  "id": "v9-telco9-14",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Electronic check', 'Mailed check', 'Bank transfer (automatic)', 'Credit card (automatic)']",
+  "exec_error": null,
+  "seconds": 0.643
+ },
+ {
+  "id": "v9-telco9-15",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Month-to-month', 'Two year']",
+  "exec_error": null,
+  "seconds": 0.846
+ },
+ {
+  "id": "v9-telco9-16",
+  "outcome": "execution failure",
+  "answered": false,
+  "output": "None",
+  "exec_error": "SyntaxError: invalid syntax (<llm>, line 2)",
+  "seconds": 0.831
+ },
+ {
+  "id": "v9-telco9-17",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[8684.8, 8672.45, 8670.1, 8594.4, 8564.75]",
+  "exec_error": null,
+  "seconds": 0.725
+ },
+ {
+  "id": "v9-telco9-18",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[118.75, 118.65, 118.6, 118.6]",
+  "exec_error": null,
+  "seconds": 0.573
+ },
+ {
+  "id": "v9-telco9-19",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[72, 72, 72, 72, 72, 72]",
+  "exec_error": null,
+  "seconds": 55.198
+ },
+ {
+  "id": "v9-telco9-20",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[np.int64(0), np.int64(1), np.int64(2)]",
+  "exec_error": null,
+  "seconds": 0.664
+ },
+ {
+  "id": "v9-supermarket9-01",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.699
+ },
+ {
+  "id": "v9-supermarket9-02",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 1.071
+ },
+ {
+  "id": "v9-supermarket9-03",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.753
+ },
+ {
+  "id": "v9-supermarket9-04",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.747
+ },
+ {
+  "id": "v9-supermarket9-05",
+  "outcome": "correct",
+  "answered": true,
+  "output": "3",
+  "exec_error": null,
+  "seconds": 0.68
+ },
+ {
+  "id": "v9-supermarket9-06",
+  "outcome": "correct",
+  "answered": true,
+  "output": "10",
+  "exec_error": null,
+  "seconds": 55.195
+ },
+ {
+  "id": "v9-supermarket9-07",
+  "outcome": "correct",
+  "answered": true,
+  "output": "10.6785",
+  "exec_error": null,
+  "seconds": 0.602
+ },
+ {
+  "id": "v9-supermarket9-08",
+  "outcome": "correct",
+  "answered": true,
+  "output": "340",
+  "exec_error": null,
+  "seconds": 0.778
+ },
+ {
+  "id": "v9-supermarket9-09",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Credit card",
+  "exec_error": null,
+  "seconds": 0.666
+ },
+ {
+  "id": "v9-supermarket9-10",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Fashion accessories",
+  "exec_error": null,
+  "seconds": 0.547
+ },
+ {
+  "id": "v9-supermarket9-11",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Member",
+  "exec_error": null,
+  "seconds": 0.635
+ },
+ {
+  "id": "v9-supermarket9-12",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Female",
+  "exec_error": null,
+  "seconds": 0.688
+ },
+ {
+  "id": "v9-supermarket9-13",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Credit card', 'Credit card', 'Ewallet']",
+  "exec_error": null,
+  "seconds": 56.148
+ },
+ {
+  "id": "v9-supermarket9-14",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Sports and travel', 'Fashion accessories']",
+  "exec_error": null,
+  "seconds": 0.655
+ },
+ {
+  "id": "v9-supermarket9-15",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Member', 'Normal', 'Member', 'Normal', 'Normal']",
+  "exec_error": null,
+  "seconds": 0.743
+ },
+ {
+  "id": "v9-supermarket9-16",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Male', 'Female', 'Female', 'Male']",
+  "exec_error": null,
+  "seconds": 0.791
+ },
+ {
+  "id": "v9-supermarket9-17",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[10, 10, 10, 10]",
+  "exec_error": null,
+  "seconds": 0.594
+ },
+ {
+  "id": "v9-supermarket9-18",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[10.17, 12.09, 12.54]",
+  "exec_error": null,
+  "seconds": 57.144
+ },
+ {
+  "id": "v9-supermarket9-19",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[6.6, 8.7, 4.5, 8.0, 4.4]",
+  "exec_error": null,
+  "seconds": 0.591
+ },
+ {
+  "id": "v9-supermarket9-20",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[0.5085, 0.6045]",
+  "exec_error": null,
+  "seconds": 0.619
+ },
+ {
+  "id": "v9-employee9-01",
+  "outcome": "declined",
+  "answered": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.649
+ },
+ {
+  "id": "v9-employee9-02",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.748
+ },
+ {
+  "id": "v9-employee9-03",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.558
+ },
+ {
+  "id": "v9-employee9-04",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 56.463
+ },
+ {
+  "id": "v9-employee9-05",
+  "outcome": "correct",
+  "answered": true,
+  "output": "14999",
+  "exec_error": null,
+  "seconds": 0.552
+ },
+ {
+  "id": "v9-employee9-06",
+  "outcome": "correct",
+  "answered": true,
+  "output": "0.64",
+  "exec_error": null,
+  "seconds": 0.595
+ },
+ {
+  "id": "v9-employee9-07",
+  "outcome": "declined",
+  "answered": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.874
+ },
+ {
+  "id": "v9-employee9-09",
+  "outcome": "declined",
+  "answered": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.796
+ },
+ {
+  "id": "v9-employee9-10",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "Together",
+  "exec_error": null,
+  "seconds": 0.575
+ },
+ {
+  "id": "v9-employee9-11",
+  "outcome": "correct",
+  "answered": true,
+  "output": "low",
+  "exec_error": null,
+  "seconds": 0.662
+ },
+ {
+  "id": "v9-employee9-12",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "medium",
+  "exec_error": null,
+  "seconds": 0.62
+ },
+ {
+  "id": "v9-employee9-13",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[1.0, 1.0, 1.0]",
+  "exec_error": null,
+  "seconds": 0.523
+ },
+ {
+  "id": "v9-employee9-14",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['No', 'Yes']",
+  "exec_error": null,
+  "seconds": 54.655
+ },
+ {
+  "id": "v9-employee9-15",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Together', 'Single', 'Married']",
+  "exec_error": null,
+  "seconds": 0.657
+ },
+ {
+  "id": "v9-employee9-16",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[10, 10, 10]",
+  "exec_error": null,
+  "seconds": 0.652
+ },
+ {
+  "id": "v9-employee9-17",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['sales', 'technical', 'support']",
+  "exec_error": null,
+  "seconds": 0.655
+ },
+ {
+  "id": "v9-employee9-18",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "['low', 'medium']",
+  "exec_error": null,
+  "seconds": 0.506
+ },
+ {
+  "id": "v9-employee9-19",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[202.49742647058824, 200.91135265700484, 200.75818752803949]",
+  "exec_error": null,
+  "seconds": 0.643
+ },
+ {
+  "id": "v9-employee9-20",
+  "outcome": "execution failure",
+  "answered": false,
+  "output": "None",
+  "exec_error": "NameError: name 'tsx' is not defined",
+  "seconds": 0.642
+ },
+ {
+  "id": "v9-bank9-01",
+  "outcome": "correct",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 0.569
+ },
+ {
+  "id": "v9-bank9-02",
+  "outcome": "correct",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 55.448
+ },
+ {
+  "id": "v9-bank9-03",
+  "outcome": "correct",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 0.881
+ },
+ {
+  "id": "v9-bank9-04",
+  "outcome": "correct",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 1.256
+ },
+ {
+  "id": "v9-bank9-05",
+  "outcome": "correct",
+  "answered": true,
+  "output": "34516.0",
+  "exec_error": null,
+  "seconds": 0.554
+ },
+ {
+  "id": "v9-bank9-06",
+  "outcome": "correct",
+  "answered": true,
+  "output": "18484",
+  "exec_error": null,
+  "seconds": 0.568
+ },
+ {
+  "id": "v9-bank9-07",
+  "outcome": "correct",
+  "answered": true,
+  "output": "2517",
+  "exec_error": null,
+  "seconds": 56.689
+ },
+ {
+  "id": "v9-bank9-08",
+  "outcome": "correct",
+  "answered": true,
+  "output": "73",
+  "exec_error": null,
+  "seconds": 1.086
+ },
+ {
+  "id": "v9-bank9-09",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Graduate",
+  "exec_error": null,
+  "seconds": 0.607
+ },
+ {
+  "id": "v9-bank9-10",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Less than $40K",
+  "exec_error": null,
+  "seconds": 0.87
+ },
+ {
+  "id": "v9-bank9-11",
+  "outcome": "correct",
+  "answered": true,
+  "output": "F",
+  "exec_error": null,
+  "seconds": 0.8
+ },
+ {
+  "id": "v9-bank9-12",
+  "outcome": "correct",
+  "answered": true,
+  "output": "0",
+  "exec_error": null,
+  "seconds": 0.68
+ },
+ {
+  "id": "v9-bank9-13",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Graduate', 'High School', 'Unknown']",
+  "exec_error": null,
+  "seconds": 1.018
+ },
+ {
+  "id": "v9-bank9-14",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Less than $40K', '$40K - $60K', '$80K - $120K', '$60K - $80K']",
+  "exec_error": null,
+  "seconds": 54.911
+ },
+ {
+  "id": "v9-bank9-15",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Less than $40K', '$40K - $60K', '$80K - $120K']",
+  "exec_error": null,
+  "seconds": 0.61
+ },
+ {
+  "id": "v9-bank9-16",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Less than $40K', '$40K - $60K']",
+  "exec_error": null,
+  "seconds": 1.092
+ },
+ {
+  "id": "v9-bank9-17",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[5821, 9271, 4318, 1545, 2387]",
+  "exec_error": null,
+  "seconds": 0.748
+ },
+ {
+  "id": "v9-bank9-18",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[6142, 8479, 1571, 6788, 2933]",
+  "exec_error": null,
+  "seconds": 0.641
+ },
+ {
+  "id": "v9-bank9-19",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[9667, 6883, 5578, 4026, 5500, 1160]",
+  "exec_error": null,
+  "seconds": 0.562
+ },
+ {
+  "id": "v9-bank9-20",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[4257, 5256, 9909, 1714, 2471, 5437]",
+  "exec_error": null,
+  "seconds": 0.64
+ },
+ {
+  "id": "v9-bakery9-01",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 1.178
+ },
+ {
+  "id": "v9-bakery9-02",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 53.954
+ },
+ {
+  "id": "v9-bakery9-03",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 0.639
+ },
+ {
+  "id": "v9-bakery9-04",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 0.641
+ },
+ {
+  "id": "v9-bakery9-05",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "94",
+  "exec_error": null,
+  "seconds": 0.579
+ },
+ {
+  "id": "v9-bakery9-06",
+  "outcome": "correct",
+  "answered": true,
+  "output": "159",
+  "exec_error": null,
+  "seconds": 0.625
+ },
+ {
+  "id": "v9-bakery9-07",
+  "outcome": "correct",
+  "answered": true,
+  "output": "9684",
+  "exec_error": null,
+  "seconds": 0.586
+ },
+ {
+  "id": "v9-bakery9-08",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "5089",
+  "exec_error": null,
+  "seconds": 0.663
+ },
+ {
+  "id": "v9-bakery9-09",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "afternoon",
+  "exec_error": null,
+  "seconds": 0.52
+ },
+ {
+  "id": "v9-bakery9-10",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Coffee",
+  "exec_error": null,
+  "seconds": 55.896
+ },
+ {
+  "id": "v9-bakery9-11",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "Raw bars",
+  "exec_error": null,
+  "seconds": 0.671
+ },
+ {
+  "id": "v9-bakery9-12",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "afternoon",
+  "exec_error": null,
+  "seconds": 0.638
+ },
+ {
+  "id": "v9-bakery9-13",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Coffee', 'Bread', 'Pastry']",
+  "exec_error": null,
+  "seconds": 0.747
+ },
+ {
+  "id": "v9-bakery9-14",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "['Chicken sand', 'Hack the stack', 'Polenta', 'Olum & polenta']",
+  "exec_error": null,
+  "seconds": 0.633
+ },
+ {
+  "id": "v9-bakery9-15",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Coffee', 'Bread', 'Tea', 'Cake', 'Pastry']",
+  "exec_error": null,
+  "seconds": 0.576
+ },
+ {
+  "id": "v9-bakery9-16",
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Art Tray', 'Mortimer', 'Mighty Protein', 'Vegan mincepie']",
+  "exec_error": null,
+  "seconds": 0.764
+ },
+ {
+  "id": "v9-bakery9-17",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[6279, 6412, 6474, 6716]",
+  "exec_error": null,
+  "seconds": 0.696
+ },
+ {
+  "id": "v9-bakery9-18",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[33, 17, 18, 22, 24]",
+  "exec_error": null,
+  "seconds": 0.607
+ },
+ {
+  "id": "v9-bakery9-19",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[1, 5, 8, 9, 11, 11]",
+  "exec_error": null,
+  "seconds": 54.499
+ },
+ {
+  "id": "v9-bakery9-20",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[9665, 9665]",
+  "exec_error": null,
+  "seconds": 1.142
+ },
+ {
+  "id": "v9-rfm9-01",
+  "outcome": "correct",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 0.943
+ },
+ {
+  "id": "v9-rfm9-02",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-03",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 1.302
+ },
+ {
+  "id": "v9-rfm9-04",
+  "outcome": "correct",
+  "answered": true,
+  "output": "True",
+  "exec_error": null,
+  "seconds": 1.329
+ },
+ {
+  "id": "v9-rfm9-05",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-06",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-07",
+  "outcome": "correct",
+  "answered": true,
+  "output": "80995",
+  "exec_error": null,
+  "seconds": 0.592
+ },
+ {
+  "id": "v9-rfm9-08",
+  "outcome": "correct",
+  "answered": true,
+  "output": "495478",
+  "exec_error": null,
+  "seconds": 0.745
+ },
+ {
+  "id": "v9-rfm9-09",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-10",
+  "outcome": "correct",
+  "answered": true,
+  "output": "Manual",
+  "exec_error": null,
+  "seconds": 0.758
+ },
+ {
+  "id": "v9-rfm9-11",
+  "outcome": "correct",
+  "answered": true,
+  "output": "PAPER CRAFT , LITTLE BIRDIE",
+  "exec_error": null,
+  "seconds": 0.705
+ },
+ {
+  "id": "v9-rfm9-12",
+  "outcome": "correct",
+  "answered": true,
+  "output": "United Kingdom",
+  "exec_error": null,
+  "seconds": 0.684
+ },
+ {
+  "id": "v9-rfm9-13",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-14",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-15",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-16",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-17",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ },
+ {
+  "id": "v9-rfm9-18",
+  "outcome": "wrong",
+  "answered": true,
+  "output": "['23843', '23166', '23005', '23005']",
+  "exec_error": null,
+  "seconds": 0.718
+ },
+ {
+  "id": "v9-rfm9-19",
+  "outcome": "correct",
+  "answered": true,
+  "output": "[1, 2, 12, 6, 4, 3]",
+  "exec_error": null,
+  "seconds": 0.699
+ },
+ {
+  "id": "v9-rfm9-20",
+  "outcome": "not run (API error)",
+  "answered": null,
+  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
+  "seconds": null
+ }
+]
