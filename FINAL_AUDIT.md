@@ -1,5 +1,7 @@
 # UDI 2.0 — final audit record
 
+The complete, current audit (including v7) is `submission/UDI2_Research_Audit.md`; this file keeps the v4–v6 record.
+
 Date of this record: 2026-11-30 (UTC). Branch: `claude/eager-wozniak-wjjtzk`. The commit that contains this file is the
 audited final version (see `git log -1`).
 

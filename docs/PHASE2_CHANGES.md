@@ -79,3 +79,11 @@ Defects found by v4 and fixed after its run (not re-scored): counting a text col
 * **v6** (authors' AI-assisted 40-question candidate bank, frozen with protocol `evaluation/external/V6_PROTOCOL.md`): gold recomputed with pandas (four answer-key values corrected), one ambiguous question excluded, near-miss labels checked against the schemas. Results: code agent 25/29 & 9/10, UDI + Gemini 14/29 & 8/10, plain LLM 9/29 & 10/10, UDI local 9/29 & 9/10. Not user-authored.
 * A Yes/No outcome "averaged" by a planner is now compared as a rate instead of rejected (found in v3, v4 and v6; fixed after v6, not re-scored).
 * `evaluation/audit.py` recomputes every statistic from raw logs and writes `results/per_question_all.csv`; `FINAL_AUDIT.md` records the evidence inventory, quality-control gate and repository check.
+
+### v7 (authors' 40-question business evaluation bank)
+
+Validated against the schemas before any run (6 rewritten, 2 excluded as ambiguous, 9 near misses confirmed), frozen with
+`evaluation/external/V7_PROTOCOL.md`, run once with six configurations. UDI + Gemini + pipeline without grounding: 27/29 correct,
+9/9 near misses refused, no substitutions (code agent 25/29, 9/9; p = 0.69); grounding cut this to 15/29 without adding refusals.
+Conclusion revised accordingly: grounding is a strict mode for planners that substitute, not a default benefit.
+Deliverables in `submission/`.
