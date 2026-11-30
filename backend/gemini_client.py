@@ -316,6 +316,11 @@ class GeminiService:
              history: List[Dict[str, Any]], pending: Optional[Dict[str, Any]] = None) -> AnalysisPlan:
         payload = {"domain": domain, "domain_context": domain_context, "dataset": llm_profile, "previous_turns": history[-4:],
                    "pending_clarification": pending, "question": question}
+        if config.ANSWER_SHAPE and config.PIPELINE:
+            import answer_shape
+            hint = answer_shape.planner_hint(answer_shape.detect(question))
+            if hint:
+                payload["expected_answer"] = hint
         contents = ("Return the analysis plan as one JSON object. Fields: " + _plan_field_help() + ".\n" + json.dumps(payload, default=str, ensure_ascii=False))
         feedback = ""
         for attempt in (1, 2):

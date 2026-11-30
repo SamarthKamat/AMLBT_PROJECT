@@ -84,6 +84,9 @@ def validate_steps(steps: List[Any], df: pd.DataFrame, resolve) -> List[Dict[str
             raise UDIError("INVALID_PLAN", f"The '{what}' step needs a column.")
         if name in cols:
             return name
+        alias = {"count": "value", "value": "count", "counts": "count", "frequency": "count", "total": "value"}.get(str(name).lower())
+        if alias in cols:                # after groupby/value_counts the LLM often names the aggregate 'count' or 'value'
+            return alias
         real = resolve(name)
         if real not in cols:
             raise UDIError("INVALID_COLUMN", f"'{name}' is not available at this step of the query (available: {', '.join(map(str, cols[:12]))}).")
@@ -267,7 +270,8 @@ def run_steps(steps: List[Dict[str, Any]], data: pd.DataFrame) -> Tuple[Any, pd.
             last_table = cur
             cur = cur[st["column"]]
         elif k == "reduce":
-            s = cur if isinstance(cur, pd.Series) else pd.Series(range(len(cur)))
+            # a reduce applied to a table reads its first column (the label column of a groupby / value_counts result)
+            s = cur if isinstance(cur, pd.Series) else (cur.iloc[:, 0] if len(cur.columns) else pd.Series(dtype=object))
             agg = st["agg"]
             if agg == "count":
                 cur = int(s.notna().sum()) if isinstance(cur, pd.Series) else int(len(cur))

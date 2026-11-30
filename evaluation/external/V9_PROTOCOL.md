@@ -29,3 +29,8 @@ failures logged on v4, v5 and v8) change UDI's accuracy on unseen questions.
 * Primary metric: correct answers over all 120 questions (Wilson 95% CI). Secondary: by answer type.
 * Paired comparisons with exact McNemar tests: udi-after vs udi-before; udi-after vs code-agent; udi-after vs plain-llm.
 * API failures are retried and never scored; any question that cannot be run is reported as "not run".
+
+## Addendum before any run (2026-11-30)
+* Scorer self-test (each gold answer must score correct against itself): 119 of 120 pass. `v9-employee9-08` has answer type
+  `number` but the gold value `Together` (a DataBench data error), so no answer can match it. It is excluded from scoring for
+  every system; the primary denominator is therefore 119. The decision was made from the gold record alone, before any run.
