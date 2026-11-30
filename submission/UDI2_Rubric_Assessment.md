@@ -11,7 +11,7 @@ the authors can rely on; they are deliberately conservative.
 | Achievement | 4 | 3.6 | 3.8–3.9 | §V, Tables I–III, Fig. 3–4 | Every reviewer action executed: independent DataBench questions, adversarial near misses, failure categories, matched baselines, quality-check precision, decision-time audit; five held-out sets; 203 tests | Some fixes came after the runs that exposed them (disclosed, not re-scored) |
 | Writing | 4 | 3.4 | 3.5–3.7 | whole paper | Claims narrowed and consistent; limitations explicit | Very dense six pages; small table fonts; much content moved to the repository |
 | Reproducibility | 4 | 3.5 | 3.8–3.9 | §VIII, README, `submission/UDI2_Reproducibility_Guide.md` | Public repository, hashed question sets, protocols written before runs, data fetch scripts, per-question logs, audit script | `main` merged; LLM runs depend on free-tier quotas and model versions |
-| Technical quality | 4 | 3.4 | 3.7–3.9 | §IV, §V, `audit.json` | Frozen sets, exact McNemar, Wilson CIs, independent gold answers, API failures never scored, live check of the grounding scoring | 9–41 scored answerable questions per set; v8 participant collection not independently verifiable; plain LLM incomplete on v8 |
+| Technical quality | 4 | 3.4 | 3.7–3.9 | §IV, §V, `audit.json` | Frozen sets, exact McNemar, Wilson CIs, independent gold answers, API failures never scored, live check of the grounding scoring | 9–41 scored answerable questions per set; v8 has no original collection record |
 | **Total** | **30** | **25.4** | **≈ 27.5–28.5** | | | |
 
 **Most likely: about 28 / 30.** The reviewer's three priority actions are now all addressed (participant questions in v8), but 29–30
@@ -20,5 +20,5 @@ participants'), grounding has mixed results, and v8 has only 9 answerable questi
 
 ## What could still raise the mark
 
-1. Keep the participants' original submissions (forms, emails) as evidence for v8.
+1. If any original record of the v8 questions turns up (messages, emails), add it to the repository with names removed.
 2. Rewrite the Introduction and Discussion in the authors' own words (Writing).
