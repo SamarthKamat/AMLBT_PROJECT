@@ -18,7 +18,8 @@ unanswerable; refusal precision; substitutions; execution failures; latency. API
 
 ## Post-run provenance and run notes (added 2026-11-30, after all runs; the frozen file is unchanged)
 
-* Contributors: six people (P01–P06), a mix of classmates and working professionals. According to the authors, none had seen
+* Contributors: six people (P01–P06): five classmates on the authors' programme and one working professional (35 of the 42
+  questions are from classmates; which ID is the professional was not recorded). According to the authors, none had seen
   UDI 2.0, its demo or any of its question banks before writing. No original collection record (form export, messages) was
   kept, so this cannot be verified from the repository.
 * The plain-LLM baseline stalled on the free-tier rate limit after 3 of 42 replies. It was resumed the same day with a key from a

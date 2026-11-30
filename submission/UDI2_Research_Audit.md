@@ -28,7 +28,7 @@ Audit date: 2026-11-30 (UTC). Repository: `github.com/SamarthKamat/AMLBT_PROJECT
 | v5 | 100 WikiTableQuestions (crowd workers), unseen tables | UDI local, UDI + Gemini with/without pipeline, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
 | v6 | 40 (authors' AI-assisted bank; 29 + 10 scored) | UDI local, UDI + Gemini, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
 | v7 | 40 (authors' AI-assisted evaluation bank; 29 + 9 scored) | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
-| v8 | 42 questions by six contributors P01–P06 (classmates and working professionals; by the authors' account none had seen UDI; no original collection record); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete (plain LLM resumed with a second project's key after a rate-limit stall; same model and prompt) |
+| v8 | 42 questions by six contributors P01–P06 (five classmates and one working professional; by the authors' account none had seen UDI; no original collection record); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete (plain LLM resumed with a second project's key after a rate-limit stall; same model and prompt) |
 | Quality checks | 9 unmodified tables + subtle defects in 6 | quality engine | — | complete |
 | Models / forecasting | 4 public datasets | AutoML, forecasting | — | complete |
 
