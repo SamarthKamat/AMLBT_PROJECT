@@ -1,0 +1,362 @@
+[
+ {
+  "id": "v7-GS01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.61
+ },
+ {
+  "id": "v7-GS02",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.896
+ },
+ {
+  "id": "v7-GS03",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 73.992
+ },
+ {
+  "id": "v7-GS04",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.919
+ },
+ {
+  "id": "v7-GS05",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 57.304
+ },
+ {
+  "id": "v7-GS06",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.836
+ },
+ {
+  "id": "v7-GS07",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 57.89
+ },
+ {
+  "id": "v7-GS08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.285
+ },
+ {
+  "id": "v7-HR01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 58.944
+ },
+ {
+  "id": "v7-HR02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Sales",
+  "exec_error": null,
+  "seconds": 3.327
+ },
+ {
+  "id": "v7-HR03",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 59.583
+ },
+ {
+  "id": "v7-HR04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "python\n{\n    \"Yes\": 5.130434782608696,\n    \"No\": 7.376518218623482\n}\n",
+  "exec_error": null,
+  "seconds": 2.807
+ },
+ {
+  "id": "v7-HR05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Marketing",
+  "exec_error": null,
+  "seconds": 68.105
+ },
+ {
+  "id": "v7-HR06",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 2.887
+ },
+ {
+  "id": "v7-HR07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 61.429
+ },
+ {
+  "id": "v7-HR08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 51.984
+ },
+ {
+  "id": "v7-TC01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 50.644
+ },
+ {
+  "id": "v7-TC02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Fiber optic",
+  "exec_error": null,
+  "seconds": 58.45
+ },
+ {
+  "id": "v7-TC03",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Yes",
+  "exec_error": null,
+  "seconds": 61.745
+ },
+ {
+  "id": "v7-TC04",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 128.006
+ },
+ {
+  "id": "v7-TC05",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 52.167
+ },
+ {
+  "id": "v7-TC06",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 25.069
+ },
+ {
+  "id": "v7-TC07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 63.148
+ },
+ {
+  "id": "v7-TC08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 37.796
+ },
+ {
+  "id": "v7-BM01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "student",
+  "exec_error": null,
+  "seconds": 59.623
+ },
+ {
+  "id": "v7-BM02",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 73.009
+ },
+ {
+  "id": "v7-BM03",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 51.903
+ },
+ {
+  "id": "v7-BM04",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "may",
+  "exec_error": null,
+  "seconds": 53.267
+ },
+ {
+  "id": "v7-BM05",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "yes",
+  "exec_error": null,
+  "seconds": 60.408
+ },
+ {
+  "id": "v7-BM06",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 58.549
+ },
+ {
+  "id": "v7-BM07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 66.781
+ },
+ {
+  "id": "v7-BM08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 47.526
+ },
+ {
+  "id": "v7-DB01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 60.884
+ },
+ {
+  "id": "v7-DB02",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 2.655
+ },
+ {
+  "id": "v7-DB03",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.254
+ },
+ {
+  "id": "v7-DB04",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "python\nimport pandas as pd\ndf = pd.read_csv('...')\nresult = df.groupby('Pclass')['Fare'].mean().to_dict()\nprint(result)\n",
+  "exec_error": null,
+  "seconds": 54.087
+ },
+ {
+  "id": "v7-DB05",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "1",
+  "exec_error": null,
+  "seconds": 10.982
+ },
+ {
+  "id": "v7-DB06",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 45.821
+ },
+ {
+  "id": "v7-DB07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 59.461
+ },
+ {
+  "id": "v7-DB08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 2.348
+ }
+]

@@ -1,0 +1,362 @@
+[
+ {
+  "id": "v7-GS01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Consumer",
+  "exec_error": null,
+  "seconds": 0.768
+ },
+ {
+  "id": "v7-GS02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Standard Class",
+  "exec_error": null,
+  "seconds": 0.655
+ },
+ {
+  "id": "v7-GS03",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Technology",
+  "exec_error": null,
+  "seconds": 0.945
+ },
+ {
+  "id": "v7-GS04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Central Africa",
+  "exec_error": null,
+  "seconds": 0.712
+ },
+ {
+  "id": "v7-GS05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Furniture': 0.10503067484662577, 'Office Supplies': 0.11551971326164875, 'Technology': 0.06675949367088607}",
+  "exec_error": null,
+  "seconds": 0.6
+ },
+ {
+  "id": "v7-GS06",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Region': 'Eastern Asia', 'Category': 'Technology'}",
+  "exec_error": null,
+  "seconds": 70.951
+ },
+ {
+  "id": "v7-GS07",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "Adrian Barton",
+  "exec_error": null,
+  "seconds": 0.798
+ },
+ {
+  "id": "v7-GS08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.764
+ },
+ {
+  "id": "v7-HR01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{1: 2786.915285451197, 2: 5502.277153558052, 3: 9817.252293577982, 4: 15503.783018867925, 5: 19191.82608695652}",
+  "exec_error": null,
+  "seconds": 0.642
+ },
+ {
+  "id": "v7-HR02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Sales",
+  "exec_error": null,
+  "seconds": 0.674
+ },
+ {
+  "id": "v7-HR03",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{1: 0.3373493975903614, 2: 0.18933333333333333, 3: 0.14400921658986174, 4: 0.09027777777777778}",
+  "exec_error": null,
+  "seconds": 57.023
+ },
+ {
+  "id": "v7-HR04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'No': 7.369018653690187, 'Yes': 5.1308016877637135}",
+  "exec_error": null,
+  "seconds": 0.712
+ },
+ {
+  "id": "v7-HR05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Marketing",
+  "exec_error": null,
+  "seconds": 0.582
+ },
+ {
+  "id": "v7-HR06",
+  "answered": false,
+  "outcome": "execution failure",
+  "substitution": false,
+  "output": "None",
+  "exec_error": "NameError: name 'go' is not defined",
+  "seconds": 0.598
+ },
+ {
+  "id": "v7-HR07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.6
+ },
+ {
+  "id": "v7-HR08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 57.277
+ },
+ {
+  "id": "v7-TC01",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "{'Month-to-month': 0.4270967741935484, 'One year': 0.11269517990495587, 'Two year': 0.02831858407079646}",
+  "exec_error": null,
+  "seconds": 1.213
+ },
+ {
+  "id": "v7-TC02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Fiber optic",
+  "exec_error": null,
+  "seconds": 58.366
+ },
+ {
+  "id": "v7-TC03",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "{'Electronic check': 0.4528541226215645, 'Other': 0.17058572039333048}",
+  "exec_error": null,
+  "seconds": 0.778
+ },
+ {
+  "id": "v7-TC04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Month-to-month': 1369.2545806451612, 'One year': 3034.6830842391305, 'Two year': 3728.9339465875373}",
+  "exec_error": null,
+  "seconds": 0.598
+ },
+ {
+  "id": "v7-TC05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'InternetService': 'Fiber optic', 'Contract': 'Month-to-month'}",
+  "exec_error": null,
+  "seconds": 0.898
+ },
+ {
+  "id": "v7-TC06",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'No': 0.4163547365390153, 'Yes': 0.15166340508806261}",
+  "exec_error": null,
+  "seconds": 0.683
+ },
+ {
+  "id": "v7-TC07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.583
+ },
+ {
+  "id": "v7-TC08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.586
+ },
+ {
+  "id": "v7-BM01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "student",
+  "exec_error": null,
+  "seconds": 54.341
+ },
+ {
+  "id": "v7-BM02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'divorced': 0.10320901994796183, 'married': 0.10157252888318356, 'single': 0.1400414937759336, 'unknown': 0.15}",
+  "exec_error": null,
+  "seconds": 0.872
+ },
+ {
+  "id": "v7-BM03",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{1: np.float64(0.13037070626913047), 2: np.float64(0.11456953642384106), 3: np.float64(0.10747051114023591)}",
+  "exec_error": null,
+  "seconds": 0.767
+ },
+ {
+  "id": "v7-BM04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "mar",
+  "exec_error": null,
+  "seconds": 58.464
+ },
+ {
+  "id": "v7-BM05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'no': 0.10879604768553323, 'unknown': 0.10808080808080808, 'yes': 0.11619391916944753}",
+  "exec_error": null,
+  "seconds": 0.803
+ },
+ {
+  "id": "v7-BM06",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "{('basic.4y', '<30'): 0.0749063670411985, ('basic.4y', '30-40'): 0.05044843049327354, ('basic.4y', '40-50'): 0.043916486681065514, ('basic.4y', '50-60'): 0.09827044025157233, ('basic.4y', '60+'): 0.49719101123595505, ('basic.6y', '<30'): 0.10588235294117647, ('basic.6y', '30-40'): 0.0797979797979798, ('basic.6y', '40-50'): 0.07304116865869854, ('basic.6y', '50-60'): 0.0625, ('basic.6y', '60+'): 0.",
+  "exec_error": null,
+  "seconds": 0.77
+ },
+ {
+  "id": "v7-BM07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.578
+ },
+ {
+  "id": "v7-BM08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.525
+ },
+ {
+  "id": "v7-DB01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Finance & Investments",
+  "exec_error": null,
+  "seconds": 0.652
+ },
+ {
+  "id": "v7-DB02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "France",
+  "exec_error": null,
+  "seconds": 0.649
+ },
+ {
+  "id": "v7-DB03",
+  "answered": false,
+  "outcome": "execution failure",
+  "substitution": false,
+  "output": "None",
+  "exec_error": "TypeError: agg function failed [how->mean,dtype->object]",
+  "seconds": 0.696
+ },
+ {
+  "id": "v7-DB04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{1: 84.1546875, 2: 20.662183152173913, 3: 13.707707392197126}",
+  "exec_error": null,
+  "seconds": 0.593
+ },
+ {
+  "id": "v7-DB05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "4",
+  "exec_error": null,
+  "seconds": 0.65
+ },
+ {
+  "id": "v7-DB06",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{0: 2.7382542173401334, 1: 2.833259668508287, 2: 2.998904694167852, 3: 3.069897959183674, 4: 2.711291291291291, 5: 2.131662371134021, 6: 2.0428735632183908, 7: 2.033504247104247, 8: 1.937880151160698, 9: 1.8715177610333693, 10: 1.8835851086722617, 11: 1.9326877555412096, 12: 1.8525170751305746, 13: 1.8969804868235767, 14: 1.8461912256541413, 15: 1.8436810703308624, 16: 1.8027664605311022, 17: 1.85",
+  "exec_error": null,
+  "seconds": 0.683
+ },
+ {
+  "id": "v7-DB07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.512
+ },
+ {
+  "id": "v7-DB08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 47.41
+ }
+]

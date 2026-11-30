@@ -1,0 +1,528 @@
+[
+ {
+  "id": "v7-GS01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Total of Sales = 1,710,971.47 across 1,000 records.",
+  "seconds": 0.044
+ },
+ {
+  "id": "v7-GS02",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a comparison across groups; or a trend over time?",
+  "seconds": 0.005
+ },
+ {
+  "id": "v7-GS03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Profit",
+   "Category"
+  ],
+  "output": "Total of Profit is highest for 'Technology' at 145,068.68 and lowest for 'Office Supplies' at 61,662.81, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 3.49e-10).",
+  "seconds": 0.016
+ },
+ {
+  "id": "v7-GS04",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "order",
+   "Region"
+  ],
+  "output": "I cannot perform this group comparison because the dataset does not contain a 'order' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 0.006
+ },
+ {
+  "id": "v7-GS05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Discount",
+   "Category"
+  ],
+  "output": "Average of Discount is highest for 'Office Supplies' at 0.12 and lowest for 'Technology' at 0.07, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 0.000166).",
+  "seconds": 0.015
+ },
+ {
+  "id": "v7-GS06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Profit",
+   "Region",
+   "Category"
+  ],
+  "output": "Total of Profit is highest for 'Eastern Asia \u00b7 Technology' at 21,770.49 and lowest for 'Western Africa \u00b7 Furniture' at -1,558.15, across 64 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 7.54e-26).",
+  "seconds": 0.026
+ },
+ {
+  "id": "v7-GS07",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [],
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.006
+ },
+ {
+  "id": "v7-GS08",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "customer satisfaction"
+  ],
+  "output": "I cannot perform this group comparison because the dataset does not contain a 'customer satisfaction' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 0.005
+ },
+ {
+  "id": "v7-HR01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "MonthlyIncome"
+  ],
+  "output": "Average of MonthlyIncome = 6,502.93 across 1,470 records.",
+  "seconds": 0.015
+ },
+ {
+  "id": "v7-HR02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "OverTime",
+   "Department"
+  ],
+  "output": "'Yes' (the event OverTime) makes up 28.7% of 'Sales' versus 27.0% of 'Human Resources'. Differences across groups are not statistically significant (chi-square p = 0.954).",
+  "seconds": 0.015
+ },
+ {
+  "id": "v7-HR03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "JobInvolvement"
+  ],
+  "output": "JobInvolvement: mean 2.73, median 3, range 1 to 4, total 4,013 across 1,470 records.",
+  "seconds": 0.009
+ },
+ {
+  "id": "v7-HR04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Attrition"
+  ],
+  "output": "Records is highest for 'No' at 1,233 and lowest for 'Yes' at 237, across 2 group(s).",
+  "seconds": 0.012
+ },
+ {
+  "id": "v7-HR05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "MonthlyIncome",
+   "EducationField"
+  ],
+  "output": "Average of MonthlyIncome is highest for 'Marketing' at 7,348.58 and lowest for 'Technical Degree' at 5,758.30, across 6 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 0.000153).",
+  "seconds": 0.018
+ },
+ {
+  "id": "v7-HR06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "query_records",
+  "planned_columns": [
+   "YearsSinceLastPromotion",
+   "EducationField"
+  ],
+  "output": "82 record(s) match (EducationField eq Other). Showing the 20 with the lowest 'YearsSinceLastPromotion': the first has 0.",
+  "seconds": 0.013
+ },
+ {
+  "id": "v7-HR07",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "query_records",
+  "planned_columns": [
+   "EducationField"
+  ],
+  "output": "464 record(s) match (EducationField eq Medical).",
+  "seconds": 0.01
+ },
+ {
+  "id": "v7-HR08",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "YearsWithCurrManager"
+  ],
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.005
+ },
+ {
+  "id": "v7-TC01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Contract",
+   "Churn",
+   "Contract"
+  ],
+  "output": "'Month-to-month' (the most common Contract) makes up 100.0% of 'No' versus 100.0% of 'Yes'.",
+  "seconds": 0.034
+ },
+ {
+  "id": "v7-TC02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "MonthlyCharges",
+   "InternetService"
+  ],
+  "output": "Average of MonthlyCharges is highest for 'Fiber optic' at 91.50 and lowest for 'No' at 21.08, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 0).",
+  "seconds": 0.019
+ },
+ {
+  "id": "v7-TC03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Churn",
+   "PaymentMethod"
+  ],
+  "output": "'Yes' (the event Churn) makes up 45.3% of 'Electronic check' versus 15.2% of 'Credit card (automatic)'. Differences across groups are statistically significant (chi-square p = 3.68e-140).",
+  "seconds": 0.019
+ },
+ {
+  "id": "v7-TC04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Contract"
+  ],
+  "output": "Contract has 3 distinct value(s) across 7,043 records; the most common is 'Month-to-month' with 3,875 records (55.0%).",
+  "seconds": 0.009
+ },
+ {
+  "id": "v7-TC05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Churn",
+   "InternetService",
+   "Contract"
+  ],
+  "output": "'Yes' (the event Churn) makes up 54.6% of 'Fiber optic \u00b7 Month-to-month' versus 0.8% of 'No \u00b7 Two year'. Differences across groups are statistically significant (chi-square p = 0).",
+  "seconds": 0.023
+ },
+ {
+  "id": "v7-TC06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Churn",
+   "TechSupport"
+  ],
+  "output": "'Yes' (the event Churn) makes up 41.6% of 'No' versus 7.4% of 'No internet service'. Differences across groups are statistically significant (chi-square p = 1.44e-180).",
+  "seconds": 0.019
+ },
+ {
+  "id": "v7-TC07",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "predict_class",
+  "planned_columns": [
+   "Churn"
+  ],
+  "output": "Random Forest Classifier was selected from 5 candidate classifiers (cross-validated macro F1 0.734) to predict 'Churn' (2 classes). On 1,409 held-out rows: accuracy 0.781 (majority-class baseline 0.735), macro precision 0.722, recall 0.737, F1 0.728, ROC-AUC = 0.834. For a typical record the predicted class is 'No' (probability 52%).",
+  "seconds": 24.656
+ },
+ {
+  "id": "v7-TC08",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "number"
+  ],
+  "output": "I cannot perform this summary because the dataset does not contain a 'number' variable. Available variables include customerID, gender, SeniorCitizen, Partner, Dependents, tenure, PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup and DeviceProtection.",
+  "seconds": 0.006
+ },
+ {
+  "id": "v7-BM01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a comparison across groups; or a summary statistic; or how the columns relate?",
+  "seconds": 0.04
+ },
+ {
+  "id": "v7-BM02",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a summary statistic; or a segmentation; or a comparison across groups?",
+  "seconds": 0.005
+ },
+ {
+  "id": "v7-BM03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "campaign"
+  ],
+  "output": "campaign: mean 2.57, median 2, range 1 to 56, total 105,754 across 41,188 records.",
+  "seconds": 0.016
+ },
+ {
+  "id": "v7-BM04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "y",
+   "month"
+  ],
+  "output": "'yes' (the event y) makes up 50.5% of 'mar' versus 6.4% of 'may'. Differences across groups are statistically significant (chi-square p = 0).",
+  "seconds": 0.035
+ },
+ {
+  "id": "v7-BM05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "y",
+   "housing",
+   "loan"
+  ],
+  "output": "'yes' (the event y) makes up 11.7% of 'yes \u00b7 no' versus 10.7% of 'no \u00b7 yes'. Differences across groups are not statistically significant (chi-square p = 0.133).",
+  "seconds": 0.058
+ },
+ {
+  "id": "v7-BM06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "age",
+   "education"
+  ],
+  "output": "Average of age is highest for 'illiterate' at 48.50 and lowest for 'high.school' at 38.00, across 8 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 0).",
+  "seconds": 0.039
+ },
+ {
+  "id": "v7-BM07",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "annual household"
+  ],
+  "output": "I cannot perform this summary because the dataset does not contain a 'annual household' variable. Available variables include age, job, marital, education, default, housing, loan, contact, month, day_of_week, duration and campaign.",
+  "seconds": 0.005
+ },
+ {
+  "id": "v7-BM08",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "query_records",
+  "planned_columns": [
+   "campaign"
+  ],
+  "output": "41,188 record(s) match (no filter). Showing the 20 with the highest 'campaign': the first has 56.",
+  "seconds": 0.025
+ },
+ {
+  "id": "v7-DB01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a summary statistic; or a comparison across groups; or unusual records / outliers?",
+  "seconds": 0.01
+ },
+ {
+  "id": "v7-DB02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "finalWorth",
+   "country"
+  ],
+  "output": "Average of finalWorth is highest for 'France' at 13,370.59 and lowest for 'Hungary' at 1,250, across 73 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.9e-14).",
+  "seconds": 0.03
+ },
+ {
+  "id": "v7-DB03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "query_records",
+  "planned_columns": [
+   "Sex"
+  ],
+  "output": "887 record(s) match (Sex in ['male', 'female']).",
+  "seconds": 0.01
+ },
+ {
+  "id": "v7-DB04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Fare"
+  ],
+  "output": "Average of Fare = 32.31 across 887 records.",
+  "seconds": 0.008
+ },
+ {
+  "id": "v7-DB05",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "payment_type"
+  ],
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.013
+ },
+ {
+  "id": "v7-DB06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "trip_distance"
+  ],
+  "output": "Average of trip_distance = 2.05 across 100,000 records.",
+  "seconds": 0.021
+ },
+ {
+  "id": "v7-DB07",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "Local intent model: unsupported (p=0.18); masked form 'which passenger had the highest hospital treatment expenditure'. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, fore",
+  "seconds": 0.004
+ },
+ {
+  "id": "v7-DB08",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [],
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.005
+ }
+]
