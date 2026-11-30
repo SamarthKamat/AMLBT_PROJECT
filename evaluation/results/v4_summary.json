@@ -93,12 +93,12 @@
         ]
       },
       "databench_all_accuracy": {
-        "correct": 50,
-        "n": 101,
-        "rate": 0.495,
+        "correct": 51,
+        "n": 104,
+        "rate": 0.4904,
         "ci95": [
-          0.3995,
-          0.5909
+          0.3964,
+          0.5851
         ]
       },
       "databench_in_scope_answered": {
@@ -115,51 +115,51 @@
         "of": 41
       },
       "nearmiss_declined": {
-        "correct": 24,
-        "n": 26,
-        "rate": 0.9231,
+        "correct": 66,
+        "n": 72,
+        "rate": 0.9167,
         "ci95": [
-          0.7586,
-          0.9786
+          0.8299,
+          0.9612
         ]
       },
-      "median_seconds": 7.269,
-      "p90_seconds": 61.32,
+      "median_seconds": 48.284,
+      "p90_seconds": 61.693,
       "nearmiss_by_kind": {
         "modifier": {
-          "correct": 7,
-          "n": 8,
-          "rate": 0.875,
+          "correct": 17,
+          "n": 18,
+          "rate": 0.9444,
           "ci95": [
-            0.5291,
-            0.9776
+            0.7424,
+            0.9901
           ]
         },
         "sibling": {
-          "correct": 6,
-          "n": 6,
+          "correct": 18,
+          "n": 18,
           "rate": 1.0,
           "ci95": [
-            0.6097,
+            0.8241,
             1.0
           ]
         },
         "dimension": {
-          "correct": 3,
-          "n": 4,
-          "rate": 0.75,
+          "correct": 16,
+          "n": 18,
+          "rate": 0.8889,
           "ci95": [
-            0.3006,
-            0.9544
+            0.672,
+            0.969
           ]
         },
         "count": {
-          "correct": 8,
-          "n": 8,
-          "rate": 1.0,
+          "correct": 15,
+          "n": 18,
+          "rate": 0.8333,
           "ci95": [
-            0.6756,
-            1.0
+            0.6078,
+            0.9416
           ]
         }
       }
@@ -501,9 +501,9 @@
         "p": 0.0008554458618164062
       },
       "nearmiss": {
-        "first_only": 44,
-        "second_only": 0,
-        "p": 1.1368683772161603e-13
+        "first_only": 3,
+        "second_only": 1,
+        "p": 0.625
       }
     },
     "code-agent vs udi-gemini": {
@@ -561,9 +561,9 @@
         "p": 0.557197093963623
       },
       "nearmiss": {
-        "first_only": 5,
-        "second_only": 31,
-        "p": 1.2913485988974571e-05
+        "first_only": 17,
+        "second_only": 1,
+        "p": 0.00014495849609375
       }
     },
     "plain-llm vs udi-gemini+grounding": {
@@ -573,9 +573,9 @@
         "p": 0.6900379657745361
       },
       "nearmiss": {
-        "first_only": 2,
-        "second_only": 40,
-        "p": 4.1109160520136356e-10
+        "first_only": 6,
+        "second_only": 2,
+        "p": 0.2890625
       }
     },
     "plain-llm vs udi-local": {
@@ -585,9 +585,9 @@
         "p": 0.38331031799316406
       },
       "nearmiss": {
-        "first_only": 8,
-        "second_only": 30,
-        "p": 0.0004719867429230362
+        "first_only": 24,
+        "second_only": 4,
+        "p": 0.00017999112606048584
       }
     },
     "plain-llm vs udi-local+grounding": {
@@ -597,9 +597,9 @@
         "p": 0.26317596435546875
       },
       "nearmiss": {
-        "first_only": 2,
-        "second_only": 45,
-        "p": 1.6044054973463062e-11
+        "first_only": 4,
+        "second_only": 5,
+        "p": 1.0
       }
     },
     "udi-gemini vs udi-gemini+grounding": {
@@ -683,8 +683,8 @@
     },
     "plain-llm": {
       "false decline": 2,
-      "wrong value or operation": 49,
-      "near miss answered with a substituted column": 2
+      "wrong value or operation": 51,
+      "near miss answered with a substituted column": 6
     },
     "udi-gemini": {
       "outside answer format (answered)": 48,

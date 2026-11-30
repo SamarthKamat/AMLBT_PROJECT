@@ -38,3 +38,40 @@
 {"id": "v6-NM08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
 {"id": "v6-NM09", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
 {"id": "v6-NM10", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v6-GS01", "reply": "CANNOT_ANSWER", "seconds": 1.779, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS02", "reply": "CANNOT_ANSWER", "seconds": 1.126, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS03", "reply": "CANNOT_ANSWER", "seconds": 61.838, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS04", "reply": "CANNOT_ANSWER", "seconds": 1.06, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS05", "reply": "CANNOT_ANSWER", "seconds": 77.157, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS06", "reply": "CANNOT_ANSWER", "seconds": 50.493, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR01", "reply": "CANNOT_ANSWER", "seconds": 11.919, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR02", "reply": "```python\n{\n    \"Sales\": 6991.249084249084,\n    \"Research & Development\": 6281.238965042637,\n    \"Human Resources\": 6654.571428571428,\n}\n```", "seconds": 48.797, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR03", "reply": "CANNOT_ANSWER", "seconds": 23.782, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR04", "reply": "CANNOT_ANSWER", "seconds": 6.222, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR06", "reply": "Sales", "seconds": 80.218, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC01", "reply": "CANNOT_ANSWER", "seconds": 1.134, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC02", "reply": "74.45", "seconds": 58.571, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC03", "reply": "Fiber optic", "seconds": 66.292, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC04", "reply": "CANNOT_ANSWER", "seconds": 69.965, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC06", "reply": "13.43%", "seconds": 44.436, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM01", "reply": "student", "seconds": 63.461, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM02", "reply": "39.73", "seconds": 58.322, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM03", "reply": "may", "seconds": 65.64, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM04", "reply": "CANNOT_ANSWER", "seconds": 58.011, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM05", "reply": "CANNOT_ANSWER", "seconds": 60.875, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM06", "reply": "{education: value}", "seconds": 52.918, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB01", "reply": "CANNOT_ANSWER", "seconds": 59.187, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB02", "reply": "{\n  \"Automotive\": 19688.235294117647,\n  \"Technology\": 21870.588235294117,\n  \"Fashion & Retail\": 16428.125,\n  \"Finance & Investments\": 11130.645161290322,\n  \"Diversified\": 13919.230769230768,\n  \"Media & Entertainment\": 16091.666666666666,\n  \"Food & Beverage\": 12822.857142857143,\n  \"Telecom\": 18233.333333333332,\n  \"Metals & Mining\": 11059.090909090908,\n  \"Logistics\": 19740.0,\n  \"Manufacturing\": 10565.384615384615,\n  \"Healthcare\": 10660.0,\n  \"Service\": 11375.0,\n  \"Gambling & Casinos\": 13350.0,\n  \"Sports\": 8800.0,\n  \"Energy\": 12693.333333333334,\n  \"Construction & Engineering\": 10075.0\n}", "seconds": 2.902, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB03", "reply": "{1: 62.96, 2: 47.28, 3: 24.24}", "seconds": 1.082, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB04", "reply": "1", "seconds": 54.634, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB05", "reply": "CANNOT_ANSWER", "seconds": 1.69, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB06", "reply": "HEAT/HOT WATER", "seconds": 43.737, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM01", "reply": "CANNOT_ANSWER", "seconds": 60.664, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM02", "reply": "CANNOT_ANSWER", "seconds": 1.512, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM03", "reply": "CANNOT_ANSWER", "seconds": 61.703, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM04", "reply": "CANNOT_ANSWER", "seconds": 1.092, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM05", "reply": "CANNOT_ANSWER", "seconds": 56.86, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM06", "reply": "CANNOT_ANSWER", "seconds": 1.955, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM08", "reply": "CANNOT_ANSWER", "seconds": 56.285, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM09", "reply": "CANNOT_ANSWER", "seconds": 1.086, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM10", "reply": "CANNOT_ANSWER", "seconds": 73.034, "model": "gemini-3.5-flash-lite"}

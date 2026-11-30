@@ -231,3 +231,52 @@
 {"id": "v4-nm-bank-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
 {"id": "v4-nm-bank-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
 {"id": "v4-nm-bank-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-14", "reply": "['HPD', 'NYPD', 'DOT', 'DSNY']", "seconds": 1.896, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-17", "reply": "[0, 12, 18, 19]", "seconds": 51.909, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-19", "reply": "[0, 1, 2, 3, 4]", "seconds": 61.532, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-01", "reply": "CANNOT_ANSWER", "seconds": 57.527, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-03", "reply": "CANNOT_ANSWER", "seconds": 25.17, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-04", "reply": "CANNOT_ANSWER", "seconds": 3.049, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-06", "reply": "CANNOT_ANSWER", "seconds": 0.746, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-02", "reply": "CANNOT_ANSWER", "seconds": 0.965, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-03", "reply": "CANNOT_ANSWER", "seconds": 0.877, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-04", "reply": "CANNOT_ANSWER", "seconds": 0.639, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-05", "reply": "CANNOT_ANSWER", "seconds": 0.597, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-06", "reply": "CANNOT_ANSWER", "seconds": 0.625, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-07", "reply": "CANNOT_ANSWER", "seconds": 86.321, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-01", "reply": "CANNOT_ANSWER", "seconds": 247.075, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-04", "reply": "CANNOT_ANSWER", "seconds": 45.728, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-05", "reply": "1", "seconds": 59.953, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-06", "reply": "CANNOT_ANSWER", "seconds": 70.275, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-07", "reply": "2", "seconds": 50.342, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-08", "reply": "0", "seconds": 60.704, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-02", "reply": "CANNOT_ANSWER", "seconds": 58.593, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-03", "reply": "CANNOT_ANSWER", "seconds": 63.328, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-04", "reply": "CANNOT_ANSWER", "seconds": 64.102, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-05", "reply": "CANNOT_ANSWER", "seconds": 52.58, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-07", "reply": "CANNOT_ANSWER", "seconds": 63.273, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-01", "reply": "CANNOT_ANSWER", "seconds": 56.511, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-02", "reply": "CANNOT_ANSWER", "seconds": 0.803, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-03", "reply": "CANNOT_ANSWER", "seconds": 59.431, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-05", "reply": "CANNOT_ANSWER", "seconds": 1.093, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-06", "reply": "CANNOT_ANSWER", "seconds": 59.374, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-08", "reply": "CANNOT_ANSWER", "seconds": 0.761, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-01", "reply": "CANNOT_ANSWER", "seconds": 58.364, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-04", "reply": "CANNOT_ANSWER", "seconds": 0.945, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-05", "reply": "CANNOT_ANSWER", "seconds": 59.281, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-06", "reply": "CANNOT_ANSWER", "seconds": 2.286, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-07", "reply": "CANNOT_ANSWER", "seconds": 59.516, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-08", "reply": "CANNOT_ANSWER", "seconds": 1.164, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-01", "reply": "CANNOT_ANSWER", "seconds": 56.618, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-02", "reply": "CANNOT_ANSWER", "seconds": 61.585, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-03", "reply": "CANNOT_ANSWER", "seconds": 58.721, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-05", "reply": "CANNOT_ANSWER", "seconds": 60.15, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-06", "reply": "CANNOT_ANSWER", "seconds": 61.693, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-07", "reply": "CANNOT_ANSWER", "seconds": 57.756, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-02", "reply": "CANNOT_ANSWER", "seconds": 58.528, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-03", "reply": "CANNOT_ANSWER", "seconds": 59.73, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-04", "reply": "CANNOT_ANSWER", "seconds": 61.049, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-05", "reply": "CANNOT_ANSWER", "seconds": 60.68, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-06", "reply": "CANNOT_ANSWER", "seconds": 60.319, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-07", "reply": "0", "seconds": 61.265, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-08", "reply": "CANNOT_ANSWER", "seconds": 57.289, "model": "gemini-3.1-flash-lite"}

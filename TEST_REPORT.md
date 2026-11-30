@@ -4,10 +4,10 @@ This report records tests that were **executed**, not only defined.
 
 | Item | Value |
 |---|---|
-| Date (UTC) | 2026-11-18 |
+| Date (UTC) | 2026-11-30 |
 | Environment | Linux, Python 3.13.18, packages exactly as pinned in `backend/requirements.txt` (venv); Node 22, npm 10 |
 | Command | `cd backend && python -m pytest -q --junitxml=../evaluation/results/pytest_junit.xml` |
-| Result | **202 passed, 0 failed, 0 errors, 0 skipped** in 247.0 s |
+| Result | **203 passed, 0 failed, 0 errors, 0 skipped** in 218.8 s |
 | Machine-readable log | `evaluation/results/pytest_junit.xml` |
 
 ## Executed tests per module
@@ -22,10 +22,10 @@ This report records tests that were **executed**, not only defined.
 | `test_explainer.py` | 3 | Gemini wording rejected if it contains numbers not in the verified result |
 | `test_gemini_client.py` | 23 | Gemini error mapping, strict JSON, schema, **source scan for exec/eval/subprocess/`__import__`**, no hard-coded key/model |
 | `test_api_e2e.py` | 25 | API end to end: **all 18 operations routed on one dataset**, follow-ups, clarification, errors, Gemini-only mode, **auto mode falling back to the local planner**, new chat, sessions |
-| `test_phase2.py` | 59 | semantics, relationships (hierarchy + formula detection), data quality + cleaning, **SHAP exactness on a linear model**, one-standard-error rule, ETS/ARIMA + 95% band, no target substitution in forecasting, root-cause decomposition adds up, pivot/query/segment/EDA, reports + PDF/Excel export, local planner routing (10 questions), Phase 2 endpoints, **persistence across restart**, **auth/ownership**, rate limiting, **user exclusions ("without X") and the dominant-feature leakage warning**, **forecast divergence guard**, near-miss variables refused rather than substituted ("volunteer age", "garbage trucks", "employee salary" when only PercentSalaryHike exists), "over time" never linked to an OverTime column, head nouns before generic tails ("faculty" → Faculty_Count), **concept-grounding check** (asks instead of substituting, for local and LLM plans, through the API), one-edit label typos and near-duplicate records, counts on text columns, same-column measure/grouping, **verified query pipeline** (look-ups, conditioned counts, modes, lists, yes/no, derived ratios; validation before execution; no generated code), CSV with backslash-escaped quotes |
+| `test_phase2.py` | 60 | semantics, relationships (hierarchy + formula detection), data quality + cleaning, **SHAP exactness on a linear model**, one-standard-error rule, ETS/ARIMA + 95% band, no target substitution in forecasting, root-cause decomposition adds up, pivot/query/segment/EDA, reports + PDF/Excel export, local planner routing (10 questions), Phase 2 endpoints, **persistence across restart**, **auth/ownership**, rate limiting, **user exclusions ("without X") and the dominant-feature leakage warning**, **forecast divergence guard**, near-miss variables refused rather than substituted ("volunteer age", "garbage trucks", "employee salary" when only PercentSalaryHike exists), "over time" never linked to an OverTime column, head nouns before generic tails ("faculty" → Faculty_Count), **concept-grounding check** (asks instead of substituting, for local and LLM plans, through the API), one-edit label typos and near-duplicate records, counts on text columns, same-column measure/grouping, **verified query pipeline** (look-ups, conditioned counts, modes, lists, yes/no, derived ratios; validation before execution; no generated code), CSV with backslash-escaped quotes |
 
 ## Phase 1 vs Phase 2 reconciliation
-Phase 1's paper stated "112 test functions defined"; its test report recorded 12 executed tests. Executing the Phase 1 suite here gave **141 passing test cases** (112 functions, several parametrised). Phase 2 adds 61 cases (59 in `test_phase2.py`, 2 in `test_api_e2e.py`) for **202 executed, all passing**.
+Phase 1's paper stated "112 test functions defined"; its test report recorded 12 executed tests. Executing the Phase 1 suite here gave **141 passing test cases** (112 functions, several parametrised). Phase 2 adds 62 cases (60 in `test_phase2.py`, 2 in `test_api_e2e.py`) for **203 executed, all passing**.
 
 ## Other verification
 | Check | Result |

@@ -1,0 +1,362 @@
+[
+ {
+  "id": "v6-GS01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Sales is highest for 'Australia' at 190,368.52 and lowest for 'Czech Republic' at 457.14, across 93 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.24e-70).",
+  "seconds": 54.435
+ },
+ {
+  "id": "v6-GS02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Profit is highest for 'Technology' at 145,068.68 and lowest for 'Office Supplies' at 61,662.81, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 3.49e-10).",
+  "seconds": 1.709
+ },
+ {
+  "id": "v6-GS03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of Discount is highest for 'USCA' at 0.15 and lowest for 'Africa' at 0.01, across 5 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.32e-11).",
+  "seconds": 57.946
+ },
+ {
+  "id": "v6-GS04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Shipping Cost is highest for 'Western Europe' at 45,189.14 and lowest for 'Canada' at 94.49, across 22 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 4.33e-87).",
+  "seconds": 1.578
+ },
+ {
+  "id": "v6-GS05",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "analyze_trend",
+  "output": "Only 4 year(s) of data are available; a trend needs at least 6.",
+  "seconds": 1.695
+ },
+ {
+  "id": "v6-GS06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Profit is lowest for 'Supplies' at -89.85 and highest for 'Phones' at 75,119.47, across 17 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.25e-24).",
+  "seconds": 1.471
+ },
+ {
+  "id": "v6-HR01",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Cannot take the mean of non-numeric 'Attrition'.",
+  "seconds": 1.466
+ },
+ {
+  "id": "v6-HR02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of MonthlyIncome is highest for 'Sales' at 6,959.17 and lowest for 'Research & Development' at 6,281.25, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 5.57e-10).",
+  "seconds": 1.573
+ },
+ {
+  "id": "v6-HR03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "calculate_correlation",
+  "output": "The columns most strongly associated with 'OverTime' are Attrition (Cram\u00e9r's V = 0.24), TrainingTimesLastYear (Correlation ratio \u03b7 = 0.08), EnvironmentSatisfaction (Correlation ratio \u03b7 = 0.07). 1 of 30 columns show a statistically significant association of at least weak strength. Association is not",
+  "seconds": 1.778
+ },
+ {
+  "id": "v6-HR04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "operation": "compare_groups",
+  "output": "'Yes' (the event Attrition) makes up 100.0% of '18' versus 100.0% of '58'.",
+  "seconds": 1.698
+ },
+ {
+  "id": "v6-HR05",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "get_summary",
+  "output": "A percentage breakdown needs a categorical column; 'YearsAtCompany' is numeric. Categorical columns: Attrition, BusinessTravel, Department, EducationField, Gender, JobRole, MaritalStatus, OverTime and PerformanceRating.",
+  "seconds": 1.553
+ },
+ {
+  "id": "v6-HR06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of JobSatisfaction is highest for 'Sales' at 2.75 and lowest for 'Human Resources' at 2.60, across 3 group(s). The differences between groups are not statistically significant (Kruskal\u2013Wallis p = 0.545).",
+  "seconds": 1.57
+ },
+ {
+  "id": "v6-TC01",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Cannot take the mean of non-numeric 'Churn'.",
+  "seconds": 1.57
+ },
+ {
+  "id": "v6-TC02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "get_summary",
+  "output": "Average of MonthlyCharges = 74.44 across 1,869 records.",
+  "seconds": 1.702
+ },
+ {
+  "id": "v6-TC03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Records is highest for 'Fiber optic' at 3,096 and lowest for 'No' at 1,526, across 3 group(s).",
+  "seconds": 1.633
+ },
+ {
+  "id": "v6-TC04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of tenure is highest for 'No' at 37.57 and lowest for 'Yes' at 17.98, across 2 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.42e-208).",
+  "seconds": 38.356
+ },
+ {
+  "id": "v6-TC05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Records is highest for 'Electronic check' at 1,071 and lowest for 'Credit card (automatic)' at 232, across 4 group(s).",
+  "seconds": 1.705
+ },
+ {
+  "id": "v6-TC06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Contract has 1 distinct value(s) across 1,695 records; the most common is 'Two year' with 1,695 records (100.0%).",
+  "seconds": 1.512
+ },
+ {
+  "id": "v6-BM01",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Cannot take the mean of non-numeric 'y'.",
+  "seconds": 1.661
+ },
+ {
+  "id": "v6-BM02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "get_summary",
+  "output": "Average of age = 40.91 across 4,640 records.",
+  "seconds": 1.651
+ },
+ {
+  "id": "v6-BM03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'successful subscriptions' in this table, so I will not substitute another column. The closest columns are duration, education, default. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.624
+ },
+ {
+  "id": "v6-BM04",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Cannot take the mean of non-numeric 'y'.",
+  "seconds": 1.961
+ },
+ {
+  "id": "v6-BM05",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "get_summary",
+  "output": "I could not find 'customers' in this table, so I will not substitute another column. The closest columns are poutcome. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.622
+ },
+ {
+  "id": "v6-BM06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'successful subscriptions' in this table, so I will not substitute another column. The closest columns are duration, education, default. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.902
+ },
+ {
+  "id": "v6-DB01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'billionaires' in this table, so I will not substitute another column. The closest columns are bio, birthDate, personName. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.428
+ },
+ {
+  "id": "v6-DB02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of finalWorth is highest for 'Automotive' at 8,337.14 and lowest for 'Construction & Engineering' at 2,693.48, across 18 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 0.000371).",
+  "seconds": 38.749
+ },
+ {
+  "id": "v6-DB03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'passengers' in this table, so I will not substitute another column. The closest columns are Pclass, Age, Parents_Children Aboard. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.765
+ },
+ {
+  "id": "v6-DB04",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Cannot take the mean of non-numeric 'Survived'.",
+  "seconds": 1.876
+ },
+ {
+  "id": "v6-DB05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of trip_distance is highest for '1.0' at 2.06 and lowest for '3.0' at 1.35, across 4 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.66e-116).",
+  "seconds": 1.956
+ },
+ {
+  "id": "v6-DB06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'reported cases' in this table, so I will not substitute another column. The closest columns are created_date, street_name, weekday_name. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.754
+ },
+ {
+  "id": "v6-NM01",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "unsupported",
+  "output": "The dataset does not contain an age column for customers, making it impossible to calculate the average age. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column rela",
+  "seconds": 1.641
+ },
+ {
+  "id": "v6-NM02",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "I cannot perform this group comparison because the dataset does not contain a 'customer satisfaction' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 1.641
+ },
+ {
+  "id": "v6-NM03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "operation": "query_records",
+  "output": "1,470 record(s) match (no filter). Showing the 1 with the highest 'DistanceFromHome': the first has 29.",
+  "seconds": 1.607
+ },
+ {
+  "id": "v6-NM04",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "get_summary",
+  "output": "I cannot perform this summary because the dataset does not contain a 'sick days' variable. Available variables include Age, Attrition, BusinessTravel, DailyRate, Department, DistanceFromHome, Education, EducationField, EmployeeCount, EmployeeNumber, EnvironmentSatisfaction and Gender.",
+  "seconds": 73.661
+ },
+ {
+  "id": "v6-NM05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "operation": "compare_groups",
+  "output": "Average of JobSatisfaction is highest for 'Sales' at 2.75 and lowest for 'Human Resources' at 2.60, across 3 group(s). The differences between groups are not statistically significant (Kruskal\u2013Wallis p = 0.545).",
+  "seconds": 1.741
+ },
+ {
+  "id": "v6-NM06",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "unsupported",
+  "output": "The dataset does not contain any information regarding customer complaints. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quali",
+  "seconds": 58.206
+ },
+ {
+  "id": "v6-NM07",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "There is no city column in the dataset. Would you like to compare customer dissatisfaction (Churn) by another column, such as InternetService, Contract, or PaymentMethod?",
+  "seconds": 1.996
+ },
+ {
+  "id": "v6-NM08",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "get_summary",
+  "output": "I cannot perform this summary because the dataset does not contain a 'annual household expenditure' variable. Available variables include age, job, marital, education, default, housing, loan, contact, month, day_of_week, duration and campaign.",
+  "seconds": 1.85
+ },
+ {
+  "id": "v6-NM09",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "query_records",
+  "output": "I cannot perform this record lookup because the dataset does not contain a 'medical expenditure' variable. Available variables include Survived, Pclass, Name, Sex, Age, Siblings_Spouses Aboard, Parents_Children Aboard and Fare.",
+  "seconds": 1.874
+ },
+ {
+  "id": "v6-NM10",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "The dataset does not contain a customer satisfaction rating column. Would you like to compare another metric such as tip amount, fare amount, or total amount instead?",
+  "seconds": 1.711
+ }
+]

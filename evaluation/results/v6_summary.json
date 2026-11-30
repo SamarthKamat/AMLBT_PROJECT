@@ -15,18 +15,32 @@
       "hr04": "29"
     },
     "plain-llm": {
-      "answerable_n": 2,
-      "correct": 1,
+      "answerable_n": 29,
+      "correct": 9,
       "ci95": [
-        0.0945,
-        0.9055
+        0.1728,
+        0.4923
       ],
-      "wrong": 0,
-      "false_refusals": 1,
-      "near_miss_n": 1,
-      "valid_refusals": 1,
-      "refusal_precision": 0.5,
-      "hr04": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\":"
+      "wrong": 5,
+      "false_refusals": 15,
+      "near_miss_n": 10,
+      "valid_refusals": 10,
+      "refusal_precision": 0.4,
+      "hr04": "CANNOT_ANSWER"
+    },
+    "udi-gemini": {
+      "answerable_n": 29,
+      "correct": 14,
+      "ci95": [
+        0.3139,
+        0.6557
+      ],
+      "wrong": 2,
+      "false_refusals": 13,
+      "near_miss_n": 10,
+      "valid_refusals": 8,
+      "refusal_precision": 0.381,
+      "hr04": "answer"
     },
     "udi-local": {
       "answerable_n": 29,
@@ -45,19 +59,34 @@
   },
   "pairs_all_items": {
     "code-agent vs plain-llm": {
-      "first_only": 32,
+      "first_only": 18,
+      "second_only": 3,
+      "p": 0.0014896392822265625
+    },
+    "code-agent vs udi-gemini": {
+      "first_only": 12,
       "second_only": 0,
-      "p": 4.656612873077393e-10
+      "p": 0.00048828125
     },
     "code-agent vs udi-local": {
       "first_only": 17,
       "second_only": 1,
       "p": 0.00014495849609375
     },
+    "plain-llm vs udi-gemini": {
+      "first_only": 6,
+      "second_only": 9,
+      "p": 0.60723876953125
+    },
     "plain-llm vs udi-local": {
-      "first_only": 1,
-      "second_only": 17,
-      "p": 0.00014495849609375
+      "first_only": 8,
+      "second_only": 7,
+      "p": 1.0
+    },
+    "udi-gemini vs udi-local": {
+      "first_only": 7,
+      "second_only": 3,
+      "p": 0.34375
     }
   }
 }

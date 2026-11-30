@@ -522,3 +522,11 @@ def test_csv_with_backslash_escaped_quotes_loads(tmp_path):
     p.write_text('"Title","Summary","Year"\n"A","He said \\"hi\\", then left","1999"\n"B","plain, text","2001"\n"C","x","2003"\n', encoding="utf-8")
     df = load_dataset(p)
     assert df.shape == (3, 3) and df["Year"].tolist() == [1999, 2001, 2003]
+
+
+def test_mean_of_a_yes_no_outcome_is_compared_as_a_rate():
+    df = pd.DataFrame({"Dept": ["A"] * 10 + ["B"] * 10, "Left": ["Yes"] * 6 + ["No"] * 4 + ["Yes"] * 2 + ["No"] * 8})
+    prof, roles, ctx = make_ctx(df, "r")
+    vp = validate_plan(AnalysisPlan(operation="compare_groups", target_column="Left", group_by=["Dept"], aggregation="mean"), df, prof, roles)
+    res = execute(vp, ctx)
+    assert vp.plan.aggregation is None and str(next(v for k, v in res["metrics"].items() if k.startswith("Highest share"))) == "A"

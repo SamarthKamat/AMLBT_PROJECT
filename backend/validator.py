@@ -206,6 +206,10 @@ def validate_plan(plan: AnalysisPlan, df: pd.DataFrame, profile: Dict[str, Any],
         if tgt and _is_numeric(df, roles, tgt) and p.aggregation in (None,):
             p.aggregation = "mean"
             assumptions.append(f"No aggregation was specified, so the average of '{tgt}' per group is used.")
+        if tgt and not _is_numeric(df, roles, tgt) and p.aggregation in NUMERIC_AGGS and df[tgt].dropna().nunique() == 2:
+            # the "average" of a yes/no outcome is its rate: compare the share of the event per group
+            p.aggregation = None
+            assumptions.append(f"'{tgt}' is a yes/no column, so its rate (share of the event) is compared across groups.")
         if tgt and not _is_numeric(df, roles, tgt) and p.aggregation in NUMERIC_AGGS:
             raise UDIError("INVALID_PLAN", f"Cannot take the {p.aggregation} of non-numeric '{tgt}'.")
     elif op == "analyze_trend":

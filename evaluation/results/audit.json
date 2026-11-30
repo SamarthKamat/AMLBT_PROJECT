@@ -44,20 +44,20 @@
           "precision_when_answered": 0.475
         },
         "databench_all": {
-          "n": 101,
-          "correct": 50
+          "n": 104,
+          "correct": 51
         },
         "near_miss": {
-          "n": 26,
-          "declined": 24,
+          "n": 72,
+          "declined": 66,
           "ci95": [
-            0.7586,
-            0.9786
+            0.8299,
+            0.9612
           ]
         },
-        "refusal_precision": 0.96,
+        "refusal_precision": 0.9851,
         "false_refusal_rate_in_scope": 0.0244,
-        "latency_median_s": 7.269
+        "latency_median_s": 48.284
       },
       "udi-gemini": {
         "in_scope": {
@@ -185,10 +185,10 @@
           "p_exact": 0.0008554458618164062
         },
         "near_miss": {
-          "n": 26,
-          "first_only": 0,
-          "second_only": 0,
-          "p_exact": 1.0
+          "n": 72,
+          "first_only": 3,
+          "second_only": 1,
+          "p_exact": 0.625
         }
       },
       "code-agent vs udi-gemini": {
@@ -255,10 +255,10 @@
           "p_exact": 0.557197093963623
         },
         "near_miss": {
-          "n": 26,
-          "first_only": 5,
+          "n": 72,
+          "first_only": 17,
           "second_only": 1,
-          "p_exact": 0.21875
+          "p_exact": 0.00014495849609375
         }
       },
       "plain-llm vs udi-gemini+grounding": {
@@ -269,10 +269,10 @@
           "p_exact": 0.6900379657745361
         },
         "near_miss": {
-          "n": 26,
-          "first_only": 2,
-          "second_only": 1,
-          "p_exact": 1.0
+          "n": 72,
+          "first_only": 6,
+          "second_only": 2,
+          "p_exact": 0.2890625
         }
       },
       "plain-llm vs udi-local": {
@@ -283,10 +283,10 @@
           "p_exact": 0.38331031799316406
         },
         "near_miss": {
-          "n": 26,
-          "first_only": 8,
-          "second_only": 1,
-          "p_exact": 0.0390625
+          "n": 72,
+          "first_only": 24,
+          "second_only": 4,
+          "p_exact": 0.00017999112606048584
         }
       },
       "plain-llm vs udi-local+grounding": {
@@ -297,9 +297,9 @@
           "p_exact": 0.26317596435546875
         },
         "near_miss": {
-          "n": 26,
-          "first_only": 2,
-          "second_only": 1,
+          "n": 72,
+          "first_only": 4,
+          "second_only": 5,
           "p_exact": 1.0
         }
       },
@@ -608,5 +608,136 @@
       }
     },
     "questions_file_sha256": "dc00dd786be88cc8c20c1ec277381799a90e436ad288897b498bc119e9939e38"
+  },
+  "v6": {
+    "systems": {
+      "code-agent": {
+        "answerable": {
+          "n": 29,
+          "correct": 25,
+          "ci95": [
+            0.6944,
+            0.945
+          ],
+          "wrong": 2,
+          "false_refusals": 2
+        },
+        "near_miss": {
+          "n": 10,
+          "refused": 9,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "refusal_precision": 0.8182,
+        "not_run": 0
+      },
+      "plain-llm": {
+        "answerable": {
+          "n": 29,
+          "correct": 9,
+          "ci95": [
+            0.1728,
+            0.4923
+          ],
+          "wrong": 5,
+          "false_refusals": 15
+        },
+        "near_miss": {
+          "n": 10,
+          "refused": 10,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "refusal_precision": 0.4,
+        "not_run": 0
+      },
+      "udi-gemini": {
+        "answerable": {
+          "n": 29,
+          "correct": 14,
+          "ci95": [
+            0.3139,
+            0.6557
+          ],
+          "wrong": 2,
+          "false_refusals": 13
+        },
+        "near_miss": {
+          "n": 10,
+          "refused": 8,
+          "ci95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "refusal_precision": 0.381,
+        "not_run": 0
+      },
+      "udi-local": {
+        "answerable": {
+          "n": 29,
+          "correct": 9,
+          "ci95": [
+            0.1728,
+            0.4923
+          ],
+          "wrong": 11,
+          "false_refusals": 9
+        },
+        "near_miss": {
+          "n": 10,
+          "refused": 9,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "refusal_precision": 0.5,
+        "not_run": 0
+      }
+    },
+    "pairs_all_scored_items": {
+      "code-agent vs plain-llm": {
+        "n": 39,
+        "first_only": 18,
+        "second_only": 3,
+        "p_exact": 0.0014896392822265625
+      },
+      "code-agent vs udi-gemini": {
+        "n": 39,
+        "first_only": 12,
+        "second_only": 0,
+        "p_exact": 0.00048828125
+      },
+      "code-agent vs udi-local": {
+        "n": 39,
+        "first_only": 17,
+        "second_only": 1,
+        "p_exact": 0.00014495849609375
+      },
+      "plain-llm vs udi-gemini": {
+        "n": 39,
+        "first_only": 6,
+        "second_only": 9,
+        "p_exact": 0.60723876953125
+      },
+      "plain-llm vs udi-local": {
+        "n": 39,
+        "first_only": 8,
+        "second_only": 7,
+        "p_exact": 1.0
+      },
+      "udi-gemini vs udi-local": {
+        "n": 39,
+        "first_only": 7,
+        "second_only": 3,
+        "p_exact": 0.34375
+      }
+    },
+    "questions_file_sha256": "ee557fe3792510beec3f74e44feccbc9b6bf001a265957e7ecd0383ecc9aa098"
   }
 }
