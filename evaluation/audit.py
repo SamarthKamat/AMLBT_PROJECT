@@ -171,9 +171,9 @@ def v6():
     return {"systems": res, "pairs_all_scored_items": pairs, "questions_file_sha256": sha(ROOT / "evaluation/benchmark_questions_v6.jsonl")}, per_q
 
 
-def v7():
-    items = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "evaluation/benchmark_questions_v7.jsonl", encoding="utf-8")}
-    logs = {p.name[3:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob("v7_*_log.json"))}
+def v7(SET="v7"):
+    items = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / f"evaluation/benchmark_questions_{SET}.jsonl", encoding="utf-8")}
+    logs = {p.name[3:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob(f"{SET}_*_log.json"))}
     res, per_q = {}, []
     for s, rs in logs.items():
         run = [r for r in rs.values() if r["outcome"] != "not run (API error)"]
@@ -189,7 +189,7 @@ def v7():
                   "column_substitutions": sum(bool(r.get("substitution")) for r in run), "not_run": len(rs) - len(run)}
         for r in rs.values():
             it = items[r["id"]]
-            per_q.append({"set": "v7", "question_id": r["id"], "dataset": it["dataset"], "question": it["q"], "provenance": it["provenance"],
+            per_q.append({"set": SET, "question_id": r["id"], "dataset": it["dataset"], "question": it["q"], "provenance": it["provenance"],
                           "question_class": it["gold_kind"], "gold_columns": it["gold_columns"], "gold_answer": json.dumps(it["gold"], default=str)[:200], "system": s,
                           "model": "offline intent model" if s.startswith("udi-local") else "gemini-3.5-flash-lite (temperature 0)",
                           "raw_output": str(r.get("output", ""))[:300], "status": r.get("status", ""), "outcome": r["outcome"],
@@ -197,14 +197,14 @@ def v7():
                           "latency_s": r.get("seconds", ""), "latency_method": "wall clock per question incl. rate-limit waits"})
     names = sorted(logs)
     pairs = {}
-    for part, kinds in (("answerable", ("category", "pair", "table", "values", "yes")), ("near_miss", ("decline",))):
+    for part, kinds in (("answerable", ("category", "pair", "table", "values", "yes", "labels", "number")), ("near_miss", ("decline",))):
         ok = {s: {i: r["outcome"] in ("correct", "valid refusal") for i, r in logs[s].items()
                   if items[i]["gold_kind"] in kinds and r["outcome"] != "not run (API error)"} for s in names}
         for a in names:
             for b in names:
                 if a < b:
                     pairs.setdefault(f"{a} vs {b}", {})[part] = mcnemar(ok[a], ok[b])
-    return {"systems": res, "pairs": pairs, "questions_file_sha256": sha(ROOT / "evaluation/benchmark_questions_v7.jsonl")}, per_q
+    return {"systems": res, "pairs": pairs, "questions_file_sha256": sha(ROOT / f"evaluation/benchmark_questions_{SET}.jsonl")}, per_q
 
 
 def main():
@@ -212,9 +212,10 @@ def main():
     a5, q5 = v5()
     a6, q6 = v6()
     a7, q7 = v7()
-    audit = {"v4": a4, "v5": a5, "v6": a6, "v7": a7}
+    a8, q8 = v7("v8")
+    audit = {"v4": a4, "v5": a5, "v6": a6, "v7": a7, "v8": a8}
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2))
-    rows = q4 + q5 + q6 + q7
+    rows = q4 + q5 + q6 + q7 + q8
     with open(OUT / "per_question_all.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
@@ -235,8 +236,9 @@ def main():
               f"false-refusal {v['answerable']['false_refusals']} | near misses {v['near_miss']['refused']}/{v['near_miss']['n']} | refusal precision {v['refusal_precision']} | not run {v['not_run']}")
     for k, v in a6["pairs_all_scored_items"].items():
         print(f"  {k:40s} {v}")
-    print("v7")
-    for s, v in a7["systems"].items():
+    for nm_, a_ in (("v7", a7), ("v8", a8)):
+      print(nm_)
+      for s, v in a_["systems"].items():
         print(f"  {s:24s} answerable {v['answerable']['correct']}/{v['answerable']['n']} {v['answerable']['ci95']} wrong {v['answerable']['wrong']} "
               f"false-refusal {v['answerable']['false_refusals']} exec-fail {v['answerable']['execution_failures']} | near misses {v['near_miss']['refused']}/{v['near_miss']['n']}"
               f" | refusal precision {v['refusal_precision']} | substitutions {v['column_substitutions']} | not run {v['not_run']}")

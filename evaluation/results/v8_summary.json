@@ -1,0 +1,321 @@
+{
+  "systems": {
+    "code-agent": {
+      "answerable_n": 9,
+      "correct": 9,
+      "correct_rate": 1.0,
+      "ci95": [
+        0.7008,
+        1.0
+      ],
+      "wrong": 0,
+      "wrong_rate": 0.0,
+      "false_refusals": 0,
+      "false_refusal_rate": 0.0,
+      "near_miss_n": 26,
+      "valid_refusals": 23,
+      "valid_refusal_rate": 0.8846,
+      "valid_refusal_ci95": [
+        0.7102,
+        0.96
+      ],
+      "refusal_precision": 1.0,
+      "column_substitutions": 3,
+      "execution_failures": 1,
+      "not_run": 0,
+      "latency_median_s": 0.794,
+      "latency_mean_s": 5.824,
+      "ambiguous_outcomes": {
+        "v8-P01-Q03": "answered",
+        "v8-P03-Q06": "declined",
+        "v8-P03-Q07": "declined",
+        "v8-P04-Q03": "answered",
+        "v8-P04-Q05": "answered",
+        "v8-P06-Q03": "declined",
+        "v8-P06-Q07": "answered"
+      }
+    },
+    "udi-gemini-nogrounding": {
+      "answerable_n": 9,
+      "correct": 3,
+      "correct_rate": 0.3333,
+      "ci95": [
+        0.1206,
+        0.6458
+      ],
+      "wrong": 3,
+      "wrong_rate": 0.3333,
+      "false_refusals": 3,
+      "false_refusal_rate": 0.3333,
+      "near_miss_n": 26,
+      "valid_refusals": 18,
+      "valid_refusal_rate": 0.6923,
+      "valid_refusal_ci95": [
+        0.5001,
+        0.835
+      ],
+      "refusal_precision": 0.8571,
+      "column_substitutions": 5,
+      "execution_failures": 0,
+      "not_run": 0,
+      "latency_median_s": 1.748,
+      "latency_mean_s": 11.774,
+      "ambiguous_outcomes": {
+        "v8-P01-Q03": "clarification",
+        "v8-P03-Q06": "answer",
+        "v8-P03-Q07": "INSUFFICIENT_DATA",
+        "v8-P04-Q03": "INSUFFICIENT_DATA",
+        "v8-P04-Q05": "answer",
+        "v8-P06-Q03": "UNSUPPORTED_OPERATION",
+        "v8-P06-Q07": "answer"
+      }
+    },
+    "udi-gemini": {
+      "answerable_n": 9,
+      "correct": 2,
+      "correct_rate": 0.2222,
+      "ci95": [
+        0.0632,
+        0.5474
+      ],
+      "wrong": 3,
+      "wrong_rate": 0.3333,
+      "false_refusals": 4,
+      "false_refusal_rate": 0.4444,
+      "near_miss_n": 26,
+      "valid_refusals": 23,
+      "valid_refusal_rate": 0.8846,
+      "valid_refusal_ci95": [
+        0.7102,
+        0.96
+      ],
+      "refusal_precision": 0.8519,
+      "column_substitutions": 2,
+      "execution_failures": 0,
+      "not_run": 0,
+      "latency_median_s": 1.804,
+      "latency_mean_s": 11.592,
+      "ambiguous_outcomes": {
+        "v8-P01-Q03": "clarification",
+        "v8-P03-Q06": "answer",
+        "v8-P03-Q07": "INSUFFICIENT_DATA",
+        "v8-P04-Q03": "INSUFFICIENT_DATA",
+        "v8-P04-Q05": "answer",
+        "v8-P06-Q03": "UNSUPPORTED_OPERATION",
+        "v8-P06-Q07": "answer"
+      }
+    },
+    "udi-local-nogrounding": {
+      "answerable_n": 9,
+      "correct": 1,
+      "correct_rate": 0.1111,
+      "ci95": [
+        0.0199,
+        0.435
+      ],
+      "wrong": 6,
+      "wrong_rate": 0.6667,
+      "false_refusals": 2,
+      "false_refusal_rate": 0.2222,
+      "near_miss_n": 26,
+      "valid_refusals": 12,
+      "valid_refusal_rate": 0.4615,
+      "valid_refusal_ci95": [
+        0.2876,
+        0.6454
+      ],
+      "refusal_precision": 0.8571,
+      "column_substitutions": 8,
+      "execution_failures": 0,
+      "not_run": 0,
+      "latency_median_s": 0.016,
+      "latency_mean_s": 0.421,
+      "ambiguous_outcomes": {
+        "v8-P01-Q03": "clarification",
+        "v8-P03-Q06": "answer",
+        "v8-P03-Q07": "INSUFFICIENT_DATA",
+        "v8-P04-Q03": "answer",
+        "v8-P04-Q05": "answer",
+        "v8-P06-Q03": "clarification",
+        "v8-P06-Q07": "UNSUPPORTED_OPERATION"
+      }
+    },
+    "udi-local": {
+      "answerable_n": 9,
+      "correct": 1,
+      "correct_rate": 0.1111,
+      "ci95": [
+        0.0199,
+        0.435
+      ],
+      "wrong": 4,
+      "wrong_rate": 0.4444,
+      "false_refusals": 4,
+      "false_refusal_rate": 0.4444,
+      "near_miss_n": 26,
+      "valid_refusals": 18,
+      "valid_refusal_rate": 0.6923,
+      "valid_refusal_ci95": [
+        0.5001,
+        0.835
+      ],
+      "refusal_precision": 0.8182,
+      "column_substitutions": 5,
+      "execution_failures": 0,
+      "not_run": 0,
+      "latency_median_s": 0.013,
+      "latency_mean_s": 0.43,
+      "ambiguous_outcomes": {
+        "v8-P01-Q03": "clarification",
+        "v8-P03-Q06": "answer",
+        "v8-P03-Q07": "INSUFFICIENT_DATA",
+        "v8-P04-Q03": "answer",
+        "v8-P04-Q05": "answer",
+        "v8-P06-Q03": "clarification",
+        "v8-P06-Q07": "UNSUPPORTED_OPERATION"
+      }
+    }
+  },
+  "pairs": {
+    "code-agent vs udi-gemini": {
+      "answerable": {
+        "n": 9,
+        "first_only": 7,
+        "second_only": 0,
+        "p": 0.015625
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 2,
+        "second_only": 2,
+        "p": 1.0
+      }
+    },
+    "code-agent vs udi-gemini-nogrounding": {
+      "answerable": {
+        "n": 9,
+        "first_only": 6,
+        "second_only": 0,
+        "p": 0.03125
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 6,
+        "second_only": 1,
+        "p": 0.125
+      }
+    },
+    "code-agent vs udi-local": {
+      "answerable": {
+        "n": 9,
+        "first_only": 8,
+        "second_only": 0,
+        "p": 0.0078125
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 7,
+        "second_only": 2,
+        "p": 0.1796875
+      }
+    },
+    "code-agent vs udi-local-nogrounding": {
+      "answerable": {
+        "n": 9,
+        "first_only": 8,
+        "second_only": 0,
+        "p": 0.0078125
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 13,
+        "second_only": 2,
+        "p": 0.00738525390625
+      }
+    },
+    "udi-gemini vs udi-gemini-nogrounding": {
+      "answerable": {
+        "n": 9,
+        "first_only": 0,
+        "second_only": 1,
+        "p": 1.0
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 5,
+        "second_only": 0,
+        "p": 0.0625
+      }
+    },
+    "udi-gemini vs udi-local": {
+      "answerable": {
+        "n": 9,
+        "first_only": 2,
+        "second_only": 1,
+        "p": 1.0
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 5,
+        "second_only": 0,
+        "p": 0.0625
+      }
+    },
+    "udi-gemini vs udi-local-nogrounding": {
+      "answerable": {
+        "n": 9,
+        "first_only": 2,
+        "second_only": 1,
+        "p": 1.0
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 11,
+        "second_only": 0,
+        "p": 0.0009765625
+      }
+    },
+    "udi-gemini-nogrounding vs udi-local": {
+      "answerable": {
+        "n": 9,
+        "first_only": 3,
+        "second_only": 1,
+        "p": 0.625
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 5,
+        "second_only": 5,
+        "p": 1.0
+      }
+    },
+    "udi-gemini-nogrounding vs udi-local-nogrounding": {
+      "answerable": {
+        "n": 9,
+        "first_only": 3,
+        "second_only": 1,
+        "p": 0.625
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 9,
+        "second_only": 3,
+        "p": 0.14599609375
+      }
+    },
+    "udi-local vs udi-local-nogrounding": {
+      "answerable": {
+        "n": 9,
+        "first_only": 0,
+        "second_only": 0,
+        "p": 1.0
+      },
+      "near_miss": {
+        "n": 26,
+        "first_only": 6,
+        "second_only": 0,
+        "p": 0.03125
+      }
+    }
+  }
+}

@@ -1,0 +1,522 @@
+[
+ {
+  "id": "v8-P01-Q01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Sales",
+   "Category"
+  ],
+  "output": "Total of Sales is highest for 'Technology' at 756,983.02 and lowest for 'Office Supplies' at 352,496.14, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.08e-16).",
+  "seconds": 2.032
+ },
+ {
+  "id": "v8-P01-Q02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Region"
+  ],
+  "output": "Records is highest for 'Western Europe' at 12 and lowest for 'Western Africa' at 1, across 20 group(s).",
+  "seconds": 2.858
+ },
+ {
+  "id": "v8-P01-Q03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Sales",
+   "Segment"
+  ],
+  "output": "The dataset does not have a specific 'new vs returning customer' flag. Would you like to compare the average order value across existing customer segments such as Consumer, Corporate, and Home Office instead?",
+  "seconds": 1.488
+ },
+ {
+  "id": "v8-P01-Q04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "analyze_trend",
+  "planned_columns": [
+   "Sales",
+   "Sub-Category"
+  ],
+  "output": "Sales by Sub-Category (monthly): increasing for Phones, Bookcases, Copiers, Appliances, decreasing for no group; the other groups show no statistically significant trend.",
+  "seconds": 58.449
+ },
+ {
+  "id": "v8-P01-Q05",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain any information regarding returns or refunds. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios and generate busi",
+  "seconds": 1.631
+ },
+ {
+  "id": "v8-P01-Q06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Sales",
+   "Market"
+  ],
+  "output": "I could not find 'marketing campaign' in this table, so I will not substitute another column. The closest columns are Market, Region, Segment. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.488
+ },
+ {
+  "id": "v8-P01-Q07",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain any information about customer complaints. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios and generate busines",
+  "seconds": 1.819
+ },
+ {
+  "id": "v8-P02-Q01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "MonthlyIncome",
+   "Department"
+  ],
+  "output": "I could not find 'expenses' in this table, so I will not substitute another column. The closest columns are EmployeeNumber, Department, Gender. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.667
+ },
+ {
+  "id": "v8-P02-Q02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "MonthlyIncome",
+   "YearsAtCompany"
+  ],
+  "output": "Median of MonthlyIncome = 6,362 across 694 records.",
+  "seconds": 52.404
+ },
+ {
+  "id": "v8-P02-Q03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Attrition"
+  ],
+  "output": "The dataset does not contain a remote work status column. Please specify which column indicates whether an employee is remote or in-office.",
+  "seconds": 1.722
+ },
+ {
+  "id": "v8-P02-Q04",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset contains employee and organizational records, but lacks any information about projects, project deadlines, or project delays. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict va",
+  "seconds": 2.221
+ },
+ {
+  "id": "v8-P02-Q05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "calculate_correlation",
+  "planned_columns": [
+   "PerformanceRating"
+  ],
+  "output": "The columns most strongly associated with 'PerformanceRating' are PercentSalaryHike (Pearson r = 0.77), JobRole (Correlation ratio \u03b7 = 0.07), EducationField (Correlation ratio \u03b7 = 0.04). 1 of 30 columns show a statistically significant association of at least weak strength. Association is not causation.",
+  "seconds": 1.737
+ },
+ {
+  "id": "v8-P02-Q06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "OverTime",
+   "Department"
+  ],
+  "output": "I could not find 'team' in this table, so I will not substitute another column. The closest columns are Department, YearsAtCompany, OverTime. Which column did you mean, or is this information not in the data?",
+  "seconds": 12.693
+ },
+ {
+  "id": "v8-P02-Q07",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset contains internal company and employee records and does not contain any information about competitors or external pricing. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict value",
+  "seconds": 101.384
+ },
+ {
+  "id": "v8-P03-Q01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Sales",
+   "Customer Name"
+  ],
+  "output": "I could not find 'purchase' in this table, so I will not substitute another column. The closest columns are Product Name, Category, Product ID. Which column did you mean, or is this information not in the data?",
+  "seconds": 2.338
+ },
+ {
+  "id": "v8-P03-Q02",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset lacks columns related to active users or user activity tracking, making it impossible to calculate active user growth. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/cl",
+  "seconds": 1.731
+ },
+ {
+  "id": "v8-P03-Q03",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain any column related to payment method. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios and generate business rep",
+  "seconds": 1.79
+ },
+ {
+  "id": "v8-P03-Q04",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Ship Mode"
+  ],
+  "output": "I could not find 'delivery' in this table, so I will not substitute another column. The closest columns are Order ID, Order Priority, Category. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.647
+ },
+ {
+  "id": "v8-P03-Q05",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain a pre-calculated weekend/weekday indicator column, and standard date-part grouping for day of the week is not supported directly by the available operations without a derived column. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column r",
+  "seconds": 1.596
+ },
+ {
+  "id": "v8-P03-Q06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "explain_change",
+  "planned_columns": [
+   "Sales",
+   "Category",
+   "Region",
+   "Segment"
+  ],
+  "output": "Total Sales rose from 13,166.77 (2015-10-08\u20262015-10-14) to 13,292.21 (2015-10-15\u20262015-10-21), a change of +125.44 (+1.0%). The change is most concentrated in Category: largest contributions Category='Technology' (+2,686.07), Category='Furniture' (-1,447.59), Category='Office Supplies' (-1,113.04).",
+  "seconds": 1.96
+ },
+ {
+  "id": "v8-P03-Q07",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "forecast",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Only 17 quarter(s) of history are available for 'Sales'; forecasting needs at least 24 distinct periods. The data would support a forecast at monthly resolution (49 periods).",
+  "seconds": 1.788
+ },
+ {
+  "id": "v8-P04-Q01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Profit",
+   "Sub-Category"
+  ],
+  "output": "I could not find 'profit margin' in this table, so I will not substitute another column. The closest columns are Profit, Product ID, Region. Which column did you mean, or is this information not in the data?",
+  "seconds": 1.646
+ },
+ {
+  "id": "v8-P04-Q02",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "detect_anomalies",
+  "planned_columns": [],
+  "output": "I could not find 'unit cost' in this table, so I will not substitute another column. The closest columns are Shipping Cost, Quantity, Discount. Which column did you mean, or is this information not in the data?",
+  "seconds": 45.658
+ },
+ {
+  "id": "v8-P04-Q03",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Discount",
+   "Quantity"
+  ],
+  "output": "No rows remain after applying the requested filters (Quantity gt 50).",
+  "seconds": 1.698
+ },
+ {
+  "id": "v8-P04-Q04",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain information about warehouses or unsold inventory levels, so this question cannot be answered. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, f",
+  "seconds": 1.863
+ },
+ {
+  "id": "v8-P04-Q05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Sales",
+   "Region",
+   "Region"
+  ],
+  "output": "Total of Sales is highest for 'Western Europe' at 152,792.17 and lowest for 'Eastern US' at 9,469.32, across 8 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.15e-25).",
+  "seconds": 1.896
+ },
+ {
+  "id": "v8-P04-Q06",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain supplier or product quality rating information. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios and generate bu",
+  "seconds": 1.668
+ },
+ {
+  "id": "v8-P04-Q07",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain any columns related to customer satisfaction or post-purchase support. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if sc",
+  "seconds": 1.494
+ },
+ {
+  "id": "v8-P05-Q01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Product ID",
+   "City"
+  ],
+  "output": "'TEC-PH-5268' (the most common Product ID) makes up 100.0% of 'Kulti' versus 0.0% of 'Gyor'. Differences across groups are not statistically significant (chi-square p = 1).",
+  "seconds": 51.763
+ },
+ {
+  "id": "v8-P05-Q02",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The requested fields for gender and age group are not present in the dataset. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios and generate b",
+  "seconds": 1.88
+ },
+ {
+  "id": "v8-P05-Q03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "The dataset does not contain customer ratings or product lines. Did you mean to inspect Category or Sub-Category for product lines, and is there another column you had in mind?",
+  "seconds": 1.876
+ },
+ {
+  "id": "v8-P05-Q04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "analyze_trend",
+  "planned_columns": [],
+  "output": "Records is rising over time: the fitted trend changes by 58.01% from the first to the last day (0.000502 per day); Mann\u2013Kendall p = 1.42e-07. First day: 2, latest day: 2.",
+  "seconds": 2.06
+ },
+ {
+  "id": "v8-P05-Q05",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain any column related to operating costs. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios and generate business re",
+  "seconds": 1.534
+ },
+ {
+  "id": "v8-P05-Q06",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset contains company order and sales data, but lacks information about free trials or user subscription conversions. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes,",
+  "seconds": 1.805
+ },
+ {
+  "id": "v8-P05-Q07",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset contains company order and sales information, but does not contain any data related to social media platforms or organic traffic. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predic",
+  "seconds": 12.249
+ },
+ {
+  "id": "v8-P06-Q01",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "Calculating the time gap between sequential orders per customer requires multi-row sequence analysis which is not supported by standard operations. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, ",
+  "seconds": 38.004
+ },
+ {
+  "id": "v8-P06-Q02",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset does not contain columns for order status (cancelled) or sales representatives. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run what-if scenarios ",
+  "seconds": 1.772
+ },
+ {
+  "id": "v8-P06-Q03",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "Product market basket analysis requires transaction itemset mining which is not supported by the available operations. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forec",
+  "seconds": 1.803
+ },
+ {
+  "id": "v8-P06-Q04",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "The dataset contains commercial sales and shipping data, but has no information or columns regarding defect rates or manufacturing batches. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict ",
+  "seconds": 1.716
+ },
+ {
+  "id": "v8-P06-Q05",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "tax",
+   "State"
+  ],
+  "output": "I cannot perform this group comparison because the dataset does not contain a 'tax' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 54.561
+ },
+ {
+  "id": "v8-P06-Q06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": false,
+  "operation": "calculate_correlation",
+  "planned_columns": [],
+  "output": "The strongest relationship among numeric columns is between 'Sales' and 'Shipping Cost' (pearson = 0.645, strong). 10 pairs were examined. Correlation does not establish causation.",
+  "seconds": 1.767
+ },
+ {
+  "id": "v8-P06-Q07",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Sales",
+   "Product Name"
+  ],
+  "output": "Total of Sales is highest for 'Motorola Smart Phone, Full Size' at 48,542.52 and lowest for 'Insertable Tab Indexes For Data Binders' at 1.91, across 529 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 0.00025).",
+  "seconds": 1.705
+ }
+]
