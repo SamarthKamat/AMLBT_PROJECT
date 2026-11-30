@@ -31,6 +31,8 @@ QUESTIONS = [
     ("Total distance by vehicle type", dict(operation="compare_groups", target_column="Distance", group_by=["Vehicle_Type"], aggregation="sum"), "compare_groups"),
     ("Highest delivery time city", dict(operation="compare_groups", target_column="Delivery_Time", group_by=["City"], aggregation="mean", sort_order="desc", top_n=1), "compare_groups"),
     # Phase 2 operations
+    ("Which city had the slowest single delivery?", dict(operation="query_pipeline", pipeline=[{"step": "sort", "column": "Delivery_Time", "order": "desc"},
+                                                       {"step": "head", "n": 1}, {"step": "select", "column": "City"}, {"step": "reduce", "agg": "first"}]), "query_pipeline"),
     ("Show the 5 slowest deliveries in Goa", dict(operation="query_records", target_column="Delivery_Time", sort_order="desc", top_n=5,
                                                    filters=[{"column": "City", "operator": "eq", "value": "Goa"}]), "query_records"),
     ("Average delivery time by city and traffic", dict(operation="pivot_table", target_column="Delivery_Time", group_by=["City"], pivot_column="Traffic", aggregation="mean"), "pivot_table"),
@@ -105,7 +107,7 @@ def test_twelve_different_questions_route_to_different_operations(env):
         assert body["result"]["success"] and body["result"]["operation"] == expected_op
         assert body["answer"] and body["answer_source"] in ("gemini", "python_summary")
         used.append(expected_op)
-    assert set(used) == set(OPERATIONS)                                   # all eighteen operations exercised on one dataset
+    assert set(used) == set(OPERATIONS)                                   # all nineteen operations exercised on one dataset
     route = client.get(f"/api/session/{sid}/routing").get_json()
     ops = [x["operation"] for x in route["routing"]]
     assert ops == used and len({*ops}) == len(OPERATIONS)

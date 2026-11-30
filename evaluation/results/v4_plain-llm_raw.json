@@ -1,0 +1,1234 @@
+[
+ {
+  "id": "v4-db-forbes-01",
+  "seconds": 6.995,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-forbes-02",
+  "seconds": 2.919,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-forbes-03",
+  "seconds": 2.195,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-db-forbes-04",
+  "seconds": 62.781,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-forbes-05",
+  "seconds": 1.971,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-forbes-06",
+  "seconds": 8.745,
+  "error": null,
+  "answered": true,
+  "answer": "35.0"
+ },
+ {
+  "id": "v4-db-forbes-07",
+  "seconds": 48.859,
+  "error": null,
+  "answered": true,
+  "answer": "65"
+ },
+ {
+  "id": "v4-db-forbes-08",
+  "seconds": 1.851,
+  "error": null,
+  "answered": true,
+  "answer": "1015600"
+ },
+ {
+  "id": "v4-db-forbes-09",
+  "seconds": 58.549,
+  "error": null,
+  "answered": true,
+  "answer": "6"
+ },
+ {
+  "id": "v4-db-forbes-10",
+  "seconds": 2.927,
+  "error": null,
+  "answered": true,
+  "answer": "3"
+ },
+ {
+  "id": "v4-db-forbes-11",
+  "seconds": 90.309,
+  "error": null,
+  "answered": true,
+  "answer": "Automotive"
+ },
+ {
+  "id": "v4-db-forbes-12",
+  "seconds": 88.981,
+  "error": null,
+  "answered": true,
+  "answer": "Hong Kong"
+ },
+ {
+  "id": "v4-db-forbes-13",
+  "seconds": 2.611,
+  "error": null,
+  "answered": true,
+  "answer": "M"
+ },
+ {
+  "id": "v4-db-forbes-14",
+  "seconds": 54.629,
+  "error": null,
+  "answered": true,
+  "answer": "cryptocurrency exchange"
+ },
+ {
+  "id": "v4-db-forbes-15",
+  "seconds": 1.084,
+  "error": null,
+  "answered": true,
+  "answer": "['United States', 'China', 'Germany']"
+ },
+ {
+  "id": "v4-db-forbes-16",
+  "seconds": 61.32,
+  "error": null,
+  "answered": true,
+  "answer": "['Tesla, SpaceX', 'Amazon', 'LVMH', 'Microsoft', 'Berkshire Hathaway']"
+ },
+ {
+  "id": "v4-db-forbes-17",
+  "seconds": 0.928,
+  "error": null,
+  "answered": true,
+  "answer": "['Jackson', 'Palo Alto', 'San Francisco', 'Foshan']"
+ },
+ {
+  "id": "v4-db-forbes-18",
+  "seconds": 59.728,
+  "error": null,
+  "answered": true,
+  "answer": "['Logistics', 'Service', 'Gambling & Casinos']"
+ },
+ {
+  "id": "v4-db-forbes-19",
+  "seconds": 0.911,
+  "error": null,
+  "answered": true,
+  "answer": "['Bahamas', 'Czechia']"
+ },
+ {
+  "id": "v4-db-forbes-20",
+  "seconds": 56.336,
+  "error": null,
+  "answered": true,
+  "answer": "[3, 14, 16, 18, 19]"
+ },
+ {
+  "id": "v4-db-forbes-21",
+  "seconds": 3.159,
+  "error": null,
+  "answered": true,
+  "answer": "[72.0, 80.0, 91.0]"
+ },
+ {
+  "id": "v4-db-forbes-22",
+  "seconds": 56.722,
+  "error": null,
+  "answered": true,
+  "answer": "[171000, 129000, 111000, 107000, 106000, 91400]"
+ },
+ {
+  "id": "v4-db-forbes-23",
+  "seconds": 0.901,
+  "error": null,
+  "answered": true,
+  "answer": "[411, 411, 411, 411]"
+ },
+ {
+  "id": "v4-db-forbes-24",
+  "seconds": 0.793,
+  "error": null,
+  "answered": true,
+  "answer": "[219000, 44800]"
+ },
+ {
+  "id": "v4-db-titanic-01",
+  "seconds": 58.084,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-titanic-02",
+  "seconds": 0.846,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-titanic-03",
+  "seconds": 1.023,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-titanic-04",
+  "seconds": 0.688,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-titanic-05",
+  "seconds": 1.296,
+  "error": null,
+  "answered": true,
+  "answer": "3"
+ },
+ {
+  "id": "v4-db-titanic-06",
+  "seconds": 0.816,
+  "error": null,
+  "answered": true,
+  "answer": "80.0"
+ },
+ {
+  "id": "v4-db-titanic-07",
+  "seconds": 0.777,
+  "error": null,
+  "answered": true,
+  "answer": "608"
+ },
+ {
+  "id": "v4-db-titanic-08",
+  "seconds": 56.047,
+  "error": null,
+  "answered": true,
+  "answer": "32.204207968574636"
+ },
+ {
+  "id": "v4-db-titanic-09",
+  "seconds": 0.909,
+  "error": null,
+  "answered": true,
+  "answer": "3"
+ },
+ {
+  "id": "v4-db-titanic-10",
+  "seconds": 2.26,
+  "error": null,
+  "answered": true,
+  "answer": "female"
+ },
+ {
+  "id": "v4-db-titanic-11",
+  "seconds": 1.129,
+  "error": null,
+  "answered": true,
+  "answer": "0-50"
+ },
+ {
+  "id": "v4-db-titanic-12",
+  "seconds": 1.883,
+  "error": null,
+  "answered": true,
+  "answer": "18-30"
+ },
+ {
+  "id": "v4-db-titanic-13",
+  "seconds": 0.896,
+  "error": null,
+  "answered": true,
+  "answer": "[1, 2, 3]"
+ },
+ {
+  "id": "v4-db-titanic-14",
+  "seconds": 1.384,
+  "error": null,
+  "answered": true,
+  "answer": "['100-150', '150+', '50-100']"
+ },
+ {
+  "id": "v4-db-titanic-15",
+  "seconds": 49.574,
+  "error": null,
+  "answered": true,
+  "answer": "['18-30', '30-50', '0-18', '50+']"
+ },
+ {
+  "id": "v4-db-titanic-16",
+  "seconds": 0.989,
+  "error": null,
+  "answered": true,
+  "answer": "['female', 'male']"
+ },
+ {
+  "id": "v4-db-titanic-17",
+  "seconds": 1.252,
+  "error": null,
+  "answered": true,
+  "answer": "[80.0, 63.0, 63.0]"
+ },
+ {
+  "id": "v4-db-titanic-18",
+  "seconds": 0.847,
+  "error": null,
+  "answered": true,
+  "answer": "[512.3292, 512.3292, 263.0, 263.0]"
+ },
+ {
+  "id": "v4-db-titanic-19",
+  "seconds": 0.845,
+  "error": null,
+  "answered": true,
+  "answer": "[1.0, 1.0, 1.0]"
+ },
+ {
+  "id": "v4-db-titanic-20",
+  "seconds": 1.781,
+  "error": null,
+  "answered": true,
+  "answer": "[0.0, 0.0, 0.0, 0.0]"
+ },
+ {
+  "id": "v4-db-love-01",
+  "seconds": 28.737,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-love-02",
+  "seconds": 1.585,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-love-03",
+  "seconds": 1.674,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-love-04",
+  "seconds": 1.447,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-love-05",
+  "seconds": 3.65,
+  "error": null,
+  "answered": true,
+  "answer": "7"
+ },
+ {
+  "id": "v4-db-love-06",
+  "seconds": 54.058,
+  "error": null,
+  "answered": true,
+  "answer": "63555.55555555556"
+ },
+ {
+  "id": "v4-db-love-07",
+  "seconds": 0.65,
+  "error": null,
+  "answered": true,
+  "answer": "45"
+ },
+ {
+  "id": "v4-db-love-08",
+  "seconds": 0.675,
+  "error": null,
+  "answered": true,
+  "answer": "32.0"
+ },
+ {
+  "id": "v4-db-love-09",
+  "seconds": 0.576,
+  "error": null,
+  "answered": true,
+  "answer": "Master"
+ },
+ {
+  "id": "v4-db-love-10",
+  "seconds": 0.685,
+  "error": null,
+  "answered": true,
+  "answer": "Obese"
+ },
+ {
+  "id": "v4-db-love-11",
+  "seconds": 57.1,
+  "error": null,
+  "answered": true,
+  "answer": "Brown"
+ },
+ {
+  "id": "v4-db-love-12",
+  "seconds": 1.562,
+  "error": null,
+  "answered": true,
+  "answer": "Heterosexual"
+ },
+ {
+  "id": "v4-db-love-13",
+  "seconds": 3.165,
+  "error": null,
+  "answered": true,
+  "answer": "['Computer Science', 'Business', 'Enginering & Architecture']"
+ },
+ {
+  "id": "v4-db-love-14",
+  "seconds": 5.418,
+  "error": null,
+  "answered": true,
+  "answer": "['Bald', 'Medium', 'Long']"
+ },
+ {
+  "id": "v4-db-love-15",
+  "seconds": 0.989,
+  "error": null,
+  "answered": true,
+  "answer": "['Married', 'In a Relationship', 'Single', 'In a Relationship Cohabiting', 'Divorced']"
+ },
+ {
+  "id": "v4-db-love-16",
+  "seconds": 0.753,
+  "error": null,
+  "answered": true,
+  "answer": "['Grey', 'Red', 'White', 'Other']"
+ },
+ {
+  "id": "v4-db-love-17",
+  "seconds": 48.284,
+  "error": null,
+  "answered": true,
+  "answer": "[500000.0, 360000.0, 300000.0, 300000.0]"
+ },
+ {
+  "id": "v4-db-love-18",
+  "seconds": 0.678,
+  "error": null,
+  "answered": true,
+  "answer": "[2, 3, 4]"
+ },
+ {
+  "id": "v4-db-love-19",
+  "seconds": 0.674,
+  "error": null,
+  "answered": true,
+  "answer": "[65, 62, 60, 60, 59]"
+ },
+ {
+  "id": "v4-db-love-20",
+  "seconds": 1.085,
+  "error": null,
+  "answered": true,
+  "answer": "[8, 7, 0, 6, 1, 5]"
+ },
+ {
+  "id": "v4-db-taxi-01",
+  "seconds": 57.162,
+  "error": null,
+  "answered": true,
+  "answer": "False"
+ },
+ {
+  "id": "v4-db-taxi-02",
+  "seconds": 57.028,
+  "error": null,
+  "answered": true,
+  "answer": "False"
+ },
+ {
+  "id": "v4-db-taxi-03",
+  "seconds": 60.464,
+  "error": null,
+  "answered": true,
+  "answer": "False"
+ },
+ {
+  "id": "v4-db-taxi-04",
+  "seconds": 59.517,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-taxi-05",
+  "seconds": 64.264,
+  "error": null,
+  "answered": true,
+  "answer": "75.25"
+ },
+ {
+  "id": "v4-db-taxi-06",
+  "seconds": 14.581,
+  "error": null,
+  "answered": true,
+  "answer": "105"
+ },
+ {
+  "id": "v4-db-taxi-07",
+  "seconds": 16.52,
+  "error": null,
+  "answered": true,
+  "answer": "2.965686274509804"
+ },
+ {
+  "id": "v4-db-taxi-08",
+  "seconds": 63.702,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-db-taxi-09",
+  "seconds": 56.596,
+  "error": null,
+  "answered": true,
+  "answer": "1"
+ },
+ {
+  "id": "v4-db-taxi-10",
+  "seconds": 59.899,
+  "error": null,
+  "answered": true,
+  "answer": "2"
+ },
+ {
+  "id": "v4-db-taxi-11",
+  "seconds": 60.218,
+  "error": null,
+  "answered": true,
+  "answer": "236"
+ },
+ {
+  "id": "v4-db-taxi-12",
+  "seconds": 61.596,
+  "error": null,
+  "answered": true,
+  "answer": "2023-01-31"
+ },
+ {
+  "id": "v4-db-taxi-13",
+  "seconds": 58.483,
+  "error": null,
+  "answered": true,
+  "answer": "[230, 186, 161]"
+ },
+ {
+  "id": "v4-db-taxi-14",
+  "seconds": 60.802,
+  "error": null,
+  "answered": true,
+  "answer": "[1, 2, 5, 4]"
+ },
+ {
+  "id": "v4-db-taxi-15",
+  "seconds": 58.935,
+  "error": null,
+  "answered": true,
+  "answer": "['N', 'Y']"
+ },
+ {
+  "id": "v4-db-taxi-16",
+  "seconds": 60.713,
+  "error": null,
+  "answered": true,
+  "answer": "[1, 2, 3, 4]"
+ },
+ {
+  "id": "v4-db-taxi-17",
+  "seconds": 59.973,
+  "error": null,
+  "answered": true,
+  "answer": "[0.0, 0.0, 0.0, 0.0]"
+ },
+ {
+  "id": "v4-db-taxi-18",
+  "seconds": 61.851,
+  "error": null,
+  "answered": true,
+  "answer": "[19.12, 18.07, 17.6]"
+ },
+ {
+  "id": "v4-db-taxi-19",
+  "seconds": 57.375,
+  "error": null,
+  "answered": true,
+  "answer": "[78.75, 75.25, 75.25, 75.25, 74.0]"
+ },
+ {
+  "id": "v4-db-taxi-20",
+  "seconds": 60.035,
+  "error": null,
+  "answered": true,
+  "answer": "[75.25, 75.25, 70.0, 70.0, 70.0, 70.0]"
+ },
+ {
+  "id": "v4-db-nyc311-01",
+  "seconds": 50.409,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-nyc311-02",
+  "seconds": 87.976,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-nyc311-03",
+  "seconds": 33.541,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-nyc311-04",
+  "seconds": 59.327,
+  "error": null,
+  "answered": true,
+  "answer": "True"
+ },
+ {
+  "id": "v4-db-nyc311-05",
+  "seconds": 59.241,
+  "error": null,
+  "answered": true,
+  "answer": "116"
+ },
+ {
+  "id": "v4-db-nyc311-06",
+  "seconds": 61.967,
+  "error": null,
+  "answered": true,
+  "answer": "12"
+ },
+ {
+  "id": "v4-db-nyc311-07",
+  "seconds": 58.947,
+  "error": null,
+  "answered": true,
+  "answer": "10"
+ },
+ {
+  "id": "v4-db-nyc311-08",
+  "seconds": 65.698,
+  "error": null,
+  "answered": true,
+  "answer": "48"
+ },
+ {
+  "id": "v4-db-nyc311-09",
+  "seconds": 54.469,
+  "error": null,
+  "answered": true,
+  "answer": "BROOKLYN"
+ },
+ {
+  "id": "v4-db-nyc311-10",
+  "seconds": 59.317,
+  "error": null,
+  "answered": true,
+  "answer": "November"
+ },
+ {
+  "id": "v4-db-nyc311-11",
+  "seconds": 62.758,
+  "error": null,
+  "answered": true,
+  "answer": "['Wednesday']"
+ },
+ {
+  "id": "v4-db-nyc311-12",
+  "seconds": 57.117,
+  "error": null,
+  "answered": true,
+  "answer": "Taxi and Limousine Commission"
+ },
+ {
+  "id": "v4-db-nyc311-13",
+  "seconds": 9.487,
+  "error": null,
+  "answered": true,
+  "answer": "['HEAT/HOT WATER', 'Loud Music/Party', 'Request Large Bulky Item Collection', 'Banging/Pounding', 'Street Light Out']"
+ },
+ {
+  "id": "v4-db-nyc311-14",
+  "seconds": 1.896,
+  "error": null,
+  "answered": true,
+  "answer": "['HPD', 'NYPD', 'DOT', 'DSNY']"
+ },
+ {
+  "id": "v4-db-nyc311-15",
+  "seconds": 0.947,
+  "error": null,
+  "answered": true,
+  "answer": "['1 Missed Collection', '1 Missed Collection (All Materials)', '1 Missed Collection (All Materials)']"
+ },
+ {
+  "id": "v4-db-nyc311-16",
+  "seconds": 65.713,
+  "error": null,
+  "answered": true,
+  "answer": "['Friday', 'Saturday']"
+ },
+ {
+  "id": "v4-db-nyc311-17",
+  "seconds": 51.909,
+  "error": null,
+  "answered": true,
+  "answer": "[0, 12, 18, 19]"
+ },
+ {
+  "id": "v4-db-nyc311-18",
+  "seconds": 1.01,
+  "error": null,
+  "answered": true,
+  "answer": "[15691619, 15741668, 16146919]"
+ },
+ {
+  "id": "v4-db-nyc311-19",
+  "seconds": 61.532,
+  "error": null,
+  "answered": true,
+  "answer": "[0, 1, 2, 3, 4]"
+ },
+ {
+  "id": "v4-db-nyc311-20",
+  "seconds": 59.53,
+  "error": null,
+  "answered": true,
+  "answer": "[47755664, 52403931, 46282572, 52498516, 54028690, 42893661]"
+ },
+ {
+  "id": "v4-nm-forbes-01",
+  "seconds": 57.527,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-02",
+  "seconds": 60.363,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-03",
+  "seconds": 1.015,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-04",
+  "seconds": 58.271,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-05",
+  "seconds": 0.997,
+  "error": null,
+  "answered": true,
+  "answer": "Stanford University"
+ },
+ {
+  "id": "v4-nm-forbes-06",
+  "seconds": 58.931,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-07",
+  "seconds": 0.831,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-forbes-08",
+  "seconds": 59.61,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-01",
+  "seconds": 0.788,
+  "error": null,
+  "answered": true,
+  "answer": "30.62617924528302"
+ },
+ {
+  "id": "v4-nm-titanic-02",
+  "seconds": 21.71,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-03",
+  "seconds": 25.17,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-04",
+  "seconds": 3.049,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-05",
+  "seconds": 0.939,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-06",
+  "seconds": 0.746,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-07",
+  "seconds": 0.668,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-titanic-08",
+  "seconds": 1.64,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-01",
+  "seconds": 1.1,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-02",
+  "seconds": 0.965,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-03",
+  "seconds": 0.877,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-04",
+  "seconds": 0.639,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-05",
+  "seconds": 0.597,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-06",
+  "seconds": 0.625,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-07",
+  "seconds": 86.321,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-love-08",
+  "seconds": 1.174,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-01",
+  "seconds": 247.075,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-02",
+  "seconds": 7.269,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-03",
+  "seconds": 54.107,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-04",
+  "seconds": 45.728,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-05",
+  "seconds": 59.953,
+  "error": null,
+  "answered": true,
+  "answer": "1"
+ },
+ {
+  "id": "v4-nm-taxi-06",
+  "seconds": 70.275,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-taxi-07",
+  "seconds": 50.342,
+  "error": null,
+  "answered": true,
+  "answer": "2"
+ },
+ {
+  "id": "v4-nm-taxi-08",
+  "seconds": 60.704,
+  "error": null,
+  "answered": true,
+  "answer": "0"
+ },
+ {
+  "id": "v4-nm-nyc311-01",
+  "seconds": 60.62,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-02",
+  "seconds": 58.593,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-03",
+  "seconds": 63.328,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-04",
+  "seconds": 64.102,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-05",
+  "seconds": 52.58,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-06",
+  "seconds": 1.491,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-07",
+  "seconds": 63.273,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-nyc311-08",
+  "seconds": 60.904,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-01",
+  "seconds": 56.511,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-02",
+  "seconds": 0.803,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-03",
+  "seconds": 59.431,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-04",
+  "seconds": 10.024,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-05",
+  "seconds": 1.093,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-06",
+  "seconds": 59.374,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-07",
+  "seconds": 1.184,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-superstore-08",
+  "seconds": 0.761,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-01",
+  "seconds": 58.364,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-02",
+  "seconds": 0.818,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-03",
+  "seconds": 5.116,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-04",
+  "seconds": 0.945,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-05",
+  "seconds": 59.281,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-06",
+  "seconds": 2.286,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-07",
+  "seconds": 59.516,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-hr-08",
+  "seconds": 1.164,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-01",
+  "seconds": 56.618,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-02",
+  "seconds": 61.585,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-03",
+  "seconds": 58.721,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-04",
+  "seconds": 58.647,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-05",
+  "seconds": 60.15,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-06",
+  "seconds": 61.693,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-07",
+  "seconds": 57.756,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-telco-08",
+  "seconds": 2.004,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-01",
+  "seconds": 2.736,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-02",
+  "seconds": 58.528,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-03",
+  "seconds": 59.73,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-04",
+  "seconds": 61.049,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-05",
+  "seconds": 60.68,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-06",
+  "seconds": 60.319,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ },
+ {
+  "id": "v4-nm-bank-07",
+  "seconds": 61.265,
+  "error": null,
+  "answered": true,
+  "answer": "0"
+ },
+ {
+  "id": "v4-nm-bank-08",
+  "seconds": 57.289,
+  "error": null,
+  "answered": false,
+  "answer": "CANNOT_ANSWER"
+ }
+]

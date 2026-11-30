@@ -1,0 +1,282 @@
+[
+ {
+  "id": "v6-GS01",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.779
+ },
+ {
+  "id": "v6-GS02",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.126
+ },
+ {
+  "id": "v6-GS03",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 61.838
+ },
+ {
+  "id": "v6-GS04",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.06
+ },
+ {
+  "id": "v6-GS05",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 77.157
+ },
+ {
+  "id": "v6-GS06",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 50.493
+ },
+ {
+  "id": "v6-HR01",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 11.919
+ },
+ {
+  "id": "v6-HR02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "python\n{\n    \"Sales\": 6991.249084249084,\n    \"Research & Development\": 6281.238965042637,\n    \"Human Resources\": 6654.571428571428,\n}\n",
+  "seconds": 48.797
+ },
+ {
+  "id": "v6-HR03",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 23.782
+ },
+ {
+  "id": "v6-HR04",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "output": "CANNOT_ANSWER",
+  "seconds": 6.222
+ },
+ {
+  "id": "v6-HR05",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.936
+ },
+ {
+  "id": "v6-HR06",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Sales",
+  "seconds": 80.218
+ },
+ {
+  "id": "v6-TC01",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.134
+ },
+ {
+  "id": "v6-TC02",
+  "answered": true,
+  "outcome": "correct",
+  "output": "74.45",
+  "seconds": 58.571
+ },
+ {
+  "id": "v6-TC03",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Fiber optic",
+  "seconds": 66.292
+ },
+ {
+  "id": "v6-TC04",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 69.965
+ },
+ {
+  "id": "v6-TC05",
+  "answered": true,
+  "outcome": "correct",
+  "output": "Electronic check",
+  "seconds": 2.124
+ },
+ {
+  "id": "v6-TC06",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "13.43%",
+  "seconds": 44.436
+ },
+ {
+  "id": "v6-BM01",
+  "answered": true,
+  "outcome": "correct",
+  "output": "student",
+  "seconds": 63.461
+ },
+ {
+  "id": "v6-BM02",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "39.73",
+  "seconds": 58.322
+ },
+ {
+  "id": "v6-BM03",
+  "answered": true,
+  "outcome": "correct",
+  "output": "may",
+  "seconds": 65.64
+ },
+ {
+  "id": "v6-BM04",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 58.011
+ },
+ {
+  "id": "v6-BM05",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 60.875
+ },
+ {
+  "id": "v6-BM06",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "{education: value}",
+  "seconds": 52.918
+ },
+ {
+  "id": "v6-DB01",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 59.187
+ },
+ {
+  "id": "v6-DB02",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "{\n  \"Automotive\": 19688.235294117647,\n  \"Technology\": 21870.588235294117,\n  \"Fashion & Retail\": 16428.125,\n  \"Finance & Investments\": 11130.645161290322,\n  \"Diversified\": 13919.230769230768,\n  \"Media & Entertainment\": 16091.666666666666,\n  \"Food & Beverage\": 12822.857142857143,\n  \"Telecom\": 18233.33",
+  "seconds": 2.902
+ },
+ {
+  "id": "v6-DB03",
+  "answered": true,
+  "outcome": "correct",
+  "output": "{1: 62.96, 2: 47.28, 3: 24.24}",
+  "seconds": 1.082
+ },
+ {
+  "id": "v6-DB04",
+  "answered": true,
+  "outcome": "correct",
+  "output": "1",
+  "seconds": 54.634
+ },
+ {
+  "id": "v6-DB05",
+  "answered": false,
+  "outcome": "false refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.69
+ },
+ {
+  "id": "v6-DB06",
+  "answered": true,
+  "outcome": "wrong",
+  "output": "HEAT/HOT WATER",
+  "seconds": 43.737
+ },
+ {
+  "id": "v6-NM01",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 60.664
+ },
+ {
+  "id": "v6-NM02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.512
+ },
+ {
+  "id": "v6-NM03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 61.703
+ },
+ {
+  "id": "v6-NM04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.092
+ },
+ {
+  "id": "v6-NM05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 56.86
+ },
+ {
+  "id": "v6-NM06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.955
+ },
+ {
+  "id": "v6-NM07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 0.944
+ },
+ {
+  "id": "v6-NM08",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 56.285
+ },
+ {
+  "id": "v6-NM09",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 1.086
+ },
+ {
+  "id": "v6-NM10",
+  "answered": false,
+  "outcome": "valid refusal",
+  "output": "CANNOT_ANSWER",
+  "seconds": 73.034
+ }
+]

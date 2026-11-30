@@ -242,7 +242,7 @@ def run_llm(system, items):
         if ds not in frames:
             frames[ds] = load_dataset(ROOT / DATASETS[ds])
             texts[ds] = (ROOT / DATASETS[ds]).read_text(encoding="utf-8", errors="ignore")
-        if it["id"] in cache:
+        if it["id"] in cache and not cache[it["id"]].get("error"):     # failed calls (outage, daily quota) are retried
             r = cache[it["id"]]
         else:
             if system == "plain-llm":

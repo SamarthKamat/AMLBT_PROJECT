@@ -23,7 +23,7 @@ OP_LABEL = {
     "predict_class": "classification", "predict_value": "prediction", "forecast": "forecast", "run_scenario": "scenario analysis",
     "query_records": "record lookup", "pivot_table": "pivot table", "run_eda": "exploratory analysis", "assess_data_quality": "data-quality check",
     "describe_relationships": "relationship analysis", "explain_change": "root-cause analysis", "segment_records": "segmentation",
-    "generate_report": "business report",
+    "generate_report": "business report", "query_pipeline": "query",
 }
 NUMERIC_AGGS = {"mean", "sum", "median", "min", "max", "std"}
 MIN_ROWS = {"regression": 30, "classification": 40, "anomaly": 20, "correlation": 20, "trend": 6}
@@ -206,6 +206,10 @@ def validate_plan(plan: AnalysisPlan, df: pd.DataFrame, profile: Dict[str, Any],
         if tgt and _is_numeric(df, roles, tgt) and p.aggregation in (None,):
             p.aggregation = "mean"
             assumptions.append(f"No aggregation was specified, so the average of '{tgt}' per group is used.")
+        if tgt and not _is_numeric(df, roles, tgt) and p.aggregation in NUMERIC_AGGS and df[tgt].dropna().nunique() == 2:
+            # the "average" of a yes/no outcome is its rate: compare the share of the event per group
+            p.aggregation = None
+            assumptions.append(f"'{tgt}' is a yes/no column, so its rate (share of the event) is compared across groups.")
         if tgt and not _is_numeric(df, roles, tgt) and p.aggregation in NUMERIC_AGGS:
             raise UDIError("INVALID_PLAN", f"Cannot take the {p.aggregation} of non-numeric '{tgt}'.")
     elif op == "analyze_trend":
@@ -307,6 +311,11 @@ def validate_plan(plan: AnalysisPlan, df: pd.DataFrame, profile: Dict[str, Any],
         p.business_function = p.business_function or "general"
     elif op in ("run_eda", "assess_data_quality", "describe_relationships"):
         pass
+    elif op == "query_pipeline":
+        from pipeline_engine import validate_steps
+        from schemas import PipelineStep
+        steps = validate_steps(p.pipeline or [], df, lambda name: resolve_column(name, df, roles, op))
+        p.pipeline = [PipelineStep(**{k: v for k, v in d.items() if v is not None}) for d in steps]
 
     # ---- filters / date ranges against the real values ----------------------------------
     data, filters_applied = apply_filters(df, p, t_col)

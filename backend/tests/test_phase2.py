@@ -471,3 +471,62 @@ def test_same_column_as_measure_and_grouping_counts_records_per_group():
     sid = c.post("/api/upload", data={"domain": "company", "file": (io.BytesIO(buf.getvalue()), "c.csv")}, content_type="multipart/form-data").get_json()["session_id"]
     a = c.post("/api/chat", json={"session_id": sid, "message": "Which colour is most common?"}).get_json()
     assert a["type"] == "answer" and a["result"]["metrics"]["Top group"] == "Brown"
+
+
+# ----------------------------------------------------------------------------- verified query pipeline
+def _pipe(df, steps):
+    prof, roles, ctx = make_ctx(df, "p")
+    vp = validate_plan(AnalysisPlan(operation="query_pipeline", pipeline=steps), df, prof, roles)
+    return execute(vp, ctx)["metrics"]["Answer"]
+
+
+def _people():
+    return pd.DataFrame({"Name": ["Ann", "Bob", "Cy", "Dee", "Eve", "Fay"], "Age": [31, 19, 45, 27, 60, 33], "Dept": ["Sales", "IT", "IT", "Sales", "HR", "IT"],
+                         "Income": [50.0, 30.0, 80.0, 45.0, 90.0, 60.0], "Hours": [40.0, 20.0, 40.0, 30.0, 45.0, 40.0], "Remote": ["Yes", "No", "Yes", "No", "No", "Yes"]})
+
+
+def test_pipeline_answers_record_lookups_counts_modes_lists_and_yes_no():
+    df = _people()
+    assert _pipe(df, [{"step": "sort", "column": "Age", "order": "asc"}, {"step": "head", "n": 1}, {"step": "select", "column": "Dept"}, {"step": "reduce", "agg": "first"}]) == "IT"
+    assert _pipe(df, [{"step": "filter", "column": "Dept", "operator": "eq", "value": "it"}, {"step": "filter", "column": "Income", "operator": "gt", "value": "50"},
+                      {"step": "reduce", "agg": "count"}]) == 2
+    assert _pipe(df, [{"step": "value_counts", "column": "Dept"}, {"step": "select", "column": "Dept"}, {"step": "reduce", "agg": "first"}]) == "IT"
+    assert _pipe(df, [{"step": "sort", "column": "Income", "order": "desc"}, {"step": "head", "n": 2}, {"step": "select", "column": "Name"}, {"step": "reduce", "agg": "list"}]) == ["Eve", "Cy"]
+    assert _pipe(df, [{"step": "filter", "column": "Remote", "operator": "eq", "value": "1"}, {"step": "reduce", "agg": "count"}, {"step": "test", "operator": "eq", "value": "3"}]) is True
+    assert _pipe(df, [{"step": "groupby", "by": ["Dept"], "agg": "mean", "column": "Income"}, {"step": "select", "column": "Dept"}, {"step": "reduce", "agg": "first"}]) == "HR"
+    v = _pipe(df, [{"step": "derive", "column": "Income", "arith": "div", "other_column": "Hours", "name": "rate"}, {"step": "select", "column": "rate"}, {"step": "reduce", "agg": "max"}])
+    assert abs(v - 2.0) < 1e-9
+
+
+@pytest.mark.parametrize("steps,code", [
+    ([{"step": "select", "column": "Bonus"}, {"step": "reduce", "agg": "mean"}], "INVALID_COLUMN"),
+    ([{"step": "filter", "column": "Dept", "operator": "eq", "value": "Legal"}, {"step": "reduce", "agg": "count"}], "INVALID_FILTER"),
+    ([{"step": "sort", "column": "Age", "order": "asc"}], "INVALID_PLAN"),                                   # must end in a value
+    ([{"step": "select", "column": "Age"}, {"step": "reduce", "agg": "mean"}, {"step": "sort", "column": "Age"}], "INVALID_PLAN"),
+    ([{"step": "select", "column": "Age"}] + [{"step": "head", "n": 1}] * 10, "INVALID_PLAN"),               # too many steps
+])
+def test_pipeline_is_validated_before_anything_runs(steps, code):
+    with pytest.raises(UDIError) as e:
+        _pipe(_people(), steps)
+    assert e.value.code == code
+
+
+def test_pipeline_runs_no_generated_code():
+    src = (Path(__file__).resolve().parents[1] / "pipeline_engine.py").read_text()
+    assert "exec(" not in src and "eval(" not in src and "__import__" not in src and "compile(" not in src
+
+
+def test_csv_with_backslash_escaped_quotes_loads(tmp_path):
+    from data_profiler import load_dataset
+    p = tmp_path / "t.csv"
+    p.write_text('"Title","Summary","Year"\n"A","He said \\"hi\\", then left","1999"\n"B","plain, text","2001"\n"C","x","2003"\n', encoding="utf-8")
+    df = load_dataset(p)
+    assert df.shape == (3, 3) and df["Year"].tolist() == [1999, 2001, 2003]
+
+
+def test_mean_of_a_yes_no_outcome_is_compared_as_a_rate():
+    df = pd.DataFrame({"Dept": ["A"] * 10 + ["B"] * 10, "Left": ["Yes"] * 6 + ["No"] * 4 + ["Yes"] * 2 + ["No"] * 8})
+    prof, roles, ctx = make_ctx(df, "r")
+    vp = validate_plan(AnalysisPlan(operation="compare_groups", target_column="Left", group_by=["Dept"], aggregation="mean"), df, prof, roles)
+    res = execute(vp, ctx)
+    assert vp.plan.aggregation is None and str(next(v for k, v in res["metrics"].items() if k.startswith("Highest share"))) == "A"

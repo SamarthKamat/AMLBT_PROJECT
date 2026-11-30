@@ -1,0 +1,362 @@
+[
+ {
+  "id": "v6-GS01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Sales is highest for 'Australia' at 190,368.52 and lowest for 'Czech Republic' at 457.14, across 93 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.24e-70).",
+  "seconds": 0.094
+ },
+ {
+  "id": "v6-GS02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Profit is highest for 'Technology' at 145,068.68 and lowest for 'Office Supplies' at 61,662.81, across 3 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 3.49e-10).",
+  "seconds": 0.025
+ },
+ {
+  "id": "v6-GS03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of Discount = 0.09 across 1,000 records.",
+  "seconds": 0.015
+ },
+ {
+  "id": "v6-GS04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Shipping Cost is highest for 'Western Europe' at 45,189.14 and lowest for 'Canada' at 94.49, across 22 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 4.33e-87).",
+  "seconds": 0.028
+ },
+ {
+  "id": "v6-GS05",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "analyze_trend",
+  "output": "Only 5 year(s) of data are available; a trend needs at least 6.",
+  "seconds": 0.017
+ },
+ {
+  "id": "v6-GS06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Total of Profit is lowest for 'Supplies' at -89.85 and highest for 'Phones' at 75,119.47, across 17 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.25e-24).",
+  "seconds": 0.026
+ },
+ {
+  "id": "v6-HR01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "'Yes' (the event Attrition) makes up 39.8% of 'Sales Representative' versus 2.5% of 'Research Director'. Differences across groups are statistically significant (chi-square p = 2.75e-15).",
+  "seconds": 0.026
+ },
+ {
+  "id": "v6-HR02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of MonthlyIncome = 6,502.93 across 1,470 records.",
+  "seconds": 0.012
+ },
+ {
+  "id": "v6-HR03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "calculate_correlation",
+  "output": "The columns most strongly associated with 'OverTime' are Attrition (Cram\u00e9r's V = 0.24), TrainingTimesLastYear (Correlation ratio \u03b7 = 0.08), EnvironmentSatisfaction (Correlation ratio \u03b7 = 0.07). 1 of 30 columns show a statistically significant association of at least weak strength. Association is not",
+  "seconds": 0.122
+ },
+ {
+  "id": "v6-HR04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "operation": "compare_groups",
+  "output": "Count of Age is highest for 'No' at 1,233 and lowest for 'Yes' at 237, across 2 group(s).",
+  "seconds": 0.019
+ },
+ {
+  "id": "v6-HR05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of NumCompaniesWorked = 2.69 across 1,470 records.",
+  "seconds": 0.011
+ },
+ {
+  "id": "v6-HR06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of JobSatisfaction is highest for 'Sales' at 2.75 and lowest for 'Human Resources' at 2.60, across 3 group(s). The differences between groups are not statistically significant (Kruskal\u2013Wallis p = 0.545).",
+  "seconds": 0.015
+ },
+ {
+  "id": "v6-TC01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "'Yes' (the event Churn) makes up 42.7% of 'Month-to-month' versus 2.8% of 'Two year'. Differences across groups are statistically significant (chi-square p = 5.86e-258).",
+  "seconds": 0.044
+ },
+ {
+  "id": "v6-TC02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of MonthlyCharges = 64.76 across 7,043 records.",
+  "seconds": 0.015
+ },
+ {
+  "id": "v6-TC03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Records is highest for 'Fiber optic' at 3,096 and lowest for 'No' at 1,526, across 3 group(s).",
+  "seconds": 0.022
+ },
+ {
+  "id": "v6-TC04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "operation": "compare_groups",
+  "output": "Average of tenure is highest for 'No' at 37.57 and lowest for 'Yes' at 17.98, across 2 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 2.42e-208).",
+  "seconds": 0.027
+ },
+ {
+  "id": "v6-TC05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "compare_groups",
+  "output": "Records is highest for 'No' at 5,174 and lowest for 'Yes' at 1,869, across 2 group(s).",
+  "seconds": 0.016
+ },
+ {
+  "id": "v6-TC06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Contract has 3 distinct value(s) across 7,043 records; the most common is 'Month-to-month' with 3,875 records (55.0%).",
+  "seconds": 0.012
+ },
+ {
+  "id": "v6-BM01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.039
+ },
+ {
+  "id": "v6-BM02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of age = 40.02 across 41,188 records.",
+  "seconds": 0.055
+ },
+ {
+  "id": "v6-BM03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'successful subscriptions' in this table, so I will not substitute another column. The closest columns are duration, education, default. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.014
+ },
+ {
+  "id": "v6-BM04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "query_records",
+  "output": "36,496 record(s) match (marital in ['married', 'single']).",
+  "seconds": 0.026
+ },
+ {
+  "id": "v6-BM05",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "get_summary",
+  "output": "I could not find 'customers' in this table, so I will not substitute another column. The closest columns are poutcome. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.02
+ },
+ {
+  "id": "v6-BM06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'successful subscriptions' in this table, so I will not substitute another column. The closest columns are duration, education, default. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.014
+ },
+ {
+  "id": "v6-DB01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'billionaires' in this table, so I will not substitute another column. The closest columns are bio, birthDate, personName. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.021
+ },
+ {
+  "id": "v6-DB02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of finalWorth = 4,762.35 across 2,668 records.",
+  "seconds": 0.013
+ },
+ {
+  "id": "v6-DB03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'passengers' in this table, so I will not substitute another column. The closest columns are Pclass, Age, Parents_Children Aboard. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.011
+ },
+ {
+  "id": "v6-DB04",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.008
+ },
+ {
+  "id": "v6-DB05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "operation": "get_summary",
+  "output": "Average of trip_distance = 2.05 across 100,000 records.",
+  "seconds": 0.057
+ },
+ {
+  "id": "v6-DB06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "operation": "compare_groups",
+  "output": "I could not find 'reported cases' in this table, so I will not substitute another column. The closest columns are created_date, street_name, weekday_name. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.335
+ },
+ {
+  "id": "v6-NM01",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "get_summary",
+  "output": "I cannot perform this summary because the dataset does not contain a 'age' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 0.011
+ },
+ {
+  "id": "v6-NM02",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "I cannot perform this group comparison because the dataset does not contain a 'customer satisfaction' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 0.009
+ },
+ {
+  "id": "v6-NM03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.009
+ },
+ {
+  "id": "v6-NM04",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "get_summary",
+  "output": "I cannot perform this summary because the dataset does not contain a 'number' variable. Available variables include Age, Attrition, BusinessTravel, DailyRate, Department, DistanceFromHome, Education, EducationField, EmployeeCount, EmployeeNumber, EnvironmentSatisfaction and Gender.",
+  "seconds": 0.008
+ },
+ {
+  "id": "v6-NM05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "operation": "compare_groups",
+  "output": "Records is highest for 'Research & Development' at 961 and lowest for 'Human Resources' at 63, across 3 group(s).",
+  "seconds": 0.017
+ },
+ {
+  "id": "v6-NM06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "get_summary",
+  "output": "I could not find 'customer complaints before cancellation' in this table, so I will not substitute another column. The closest columns are customerID, Contract, PaperlessBilling, Churn. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.01
+ },
+ {
+  "id": "v6-NM07",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.007
+ },
+ {
+  "id": "v6-NM08",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "get_summary",
+  "output": "I cannot perform this summary because the dataset does not contain a 'annual household' variable. Available variables include age, job, marital, education, default, housing, loan, contact, month, day_of_week, duration and campaign.",
+  "seconds": 0.007
+ },
+ {
+  "id": "v6-NM09",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "compare_groups",
+  "output": "I am not sure what analysis you want. Did you mean a comparison across groups; or a list of matching records?",
+  "seconds": 0.006
+ },
+ {
+  "id": "v6-NM10",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "operation": "query_records",
+  "output": "I am not sure what analysis you want. Did you mean a list of matching records; or a classification model; or unusual records / outliers?",
+  "seconds": 0.008
+ }
+]

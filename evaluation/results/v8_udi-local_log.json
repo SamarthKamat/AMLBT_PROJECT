@@ -1,0 +1,511 @@
+[
+ {
+  "id": "v8-P01-Q01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Total of Sales = 1,710,971.47 across 1,000 records.",
+  "seconds": 0.353
+ },
+ {
+  "id": "v8-P01-Q02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Region"
+  ],
+  "output": "Records is highest for 'Southeastern Asia' at 13 and lowest for 'Western Africa' at 1, across 19 group(s).",
+  "seconds": 0.029
+ },
+ {
+  "id": "v8-P01-Q03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a summary statistic; or a data-quality check; or a comparison across groups?",
+  "seconds": 0.01
+ },
+ {
+  "id": "v8-P01-Q04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "analyze_trend",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Sales is rising over time: the fitted trend changes by 204.41% from the first to the last month (735.39 per month); Mann\u2013Kendall p = 1.79e-06. First month: 11,627.23, latest month: 5,272.77.",
+  "seconds": 0.029
+ },
+ {
+  "id": "v8-P01-Q05",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "I could not find 'transactions' in this table, so I will not substitute another column. The closest columns are Region, Quantity, Product ID. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.011
+ },
+ {
+  "id": "v8-P01-Q06",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "highest customer",
+   "Market"
+  ],
+  "output": "I cannot perform this group comparison because the dataset does not contain a 'highest customer' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 0.01
+ },
+ {
+  "id": "v8-P01-Q07",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": false,
+  "operation": "detect_anomalies",
+  "planned_columns": [],
+  "output": "151 of 1,000 records (15.1%) look unusual across 5 numeric columns (Sales, Quantity, Discount, Profit, Shipping Cost) according to Isolation Forest. The most unusual record is row 17.",
+  "seconds": 0.428
+ },
+ {
+  "id": "v8-P02-Q01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "pivot_table",
+  "planned_columns": [
+   "Department"
+  ],
+  "output": "Which second column should form the columns of the pivot table (rows: Department)?",
+  "seconds": 0.016
+ },
+ {
+  "id": "v8-P02-Q02",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "query_records",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a list of matching records; or a summary statistic; or a prediction (regression)?",
+  "seconds": 0.009
+ },
+ {
+  "id": "v8-P02-Q03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "Attrition"
+  ],
+  "output": "Records is highest for 'No' at 1,233 and lowest for 'Yes' at 237, across 2 group(s).",
+  "seconds": 0.027
+ },
+ {
+  "id": "v8-P02-Q04",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "delay"
+  ],
+  "output": "I cannot perform this summary because the dataset does not contain a 'delay' variable. Available variables include Age, Attrition, BusinessTravel, DailyRate, Department, DistanceFromHome, Education, EducationField, EmployeeCount, EmployeeNumber, EnvironmentSatisfaction and Gender.",
+  "seconds": 0.015
+ },
+ {
+  "id": "v8-P02-Q05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "calculate_correlation",
+  "planned_columns": [
+   "PerformanceRating"
+  ],
+  "output": "The columns most strongly associated with 'PerformanceRating' are PercentSalaryHike (Pearson r = 0.77), JobRole (Correlation ratio \u03b7 = 0.07), EducationField (Correlation ratio \u03b7 = 0.04). 1 of 30 columns show a statistically significant association of at least weak strength. Association is not causation.",
+  "seconds": 0.109
+ },
+ {
+  "id": "v8-P02-Q06",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [
+   "OverTime"
+  ],
+  "output": "I could not find 'team' in this table, so I will not substitute another column. The closest columns are Department, YearsAtCompany, OverTime. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.012
+ },
+ {
+  "id": "v8-P02-Q07",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "pricing"
+  ],
+  "output": "I cannot perform this summary because the dataset does not contain a 'pricing' variable. Available variables include Age, Attrition, BusinessTravel, DailyRate, Department, DistanceFromHome, Education, EducationField, EmployeeCount, EmployeeNumber, EnvironmentSatisfaction and Gender.",
+  "seconds": 0.011
+ },
+ {
+  "id": "v8-P03-Q01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "query_records",
+  "planned_columns": [],
+  "output": "I could not find 'purchase' in this table, so I will not substitute another column. The closest columns are Product Name, Category, Product ID. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.012
+ },
+ {
+  "id": "v8-P03-Q02",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "analyze_trend",
+  "planned_columns": [
+   "active users"
+  ],
+  "output": "I cannot perform this trend analysis because the dataset does not contain a 'active users' variable. Available numerical variables include Sales, Quantity, Discount, Profit and Shipping Cost.",
+  "seconds": 0.01
+ },
+ {
+  "id": "v8-P03-Q03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "query_records",
+  "planned_columns": [],
+  "output": "I could not find 'payment method' in this table, so I will not substitute another column. The closest columns are Segment, Customer Name, Quantity. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.014
+ },
+ {
+  "id": "v8-P03-Q04",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "analyze_trend",
+  "planned_columns": [
+   "delivery"
+  ],
+  "output": "I cannot perform this trend analysis because the dataset does not contain a 'delivery' variable. Available numerical variables include Sales, Quantity, Discount, Profit and Shipping Cost.",
+  "seconds": 0.01
+ },
+ {
+  "id": "v8-P03-Q05",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a summary statistic; or a trend over time?",
+  "seconds": 0.009
+ },
+ {
+  "id": "v8-P03-Q06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "explain_change",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Total Sales rose from 11,787.70 (2015-12-21) to 12,417.54 (2015-12-28), a change of +629.84 (+5.3%). The change is most concentrated in Segment: largest contributions Segment='Consumer' (+1,510.34), Segment='Corporate' (-880.50).",
+  "seconds": 0.045
+ },
+ {
+  "id": "v8-P03-Q07",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "forecast",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Only 17 quarter(s) of history are available for 'Sales'; forecasting needs at least 24 distinct periods. The data would support a forecast at monthly resolution (49 periods).",
+  "seconds": 0.023
+ },
+ {
+  "id": "v8-P04-Q01",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Profit"
+  ],
+  "output": "I could not find 'profit margin' in this table, so I will not substitute another column. The closest columns are Profit, Product ID, Region. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.012
+ },
+ {
+  "id": "v8-P04-Q02",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "detect_anomalies",
+  "planned_columns": [],
+  "output": "I could not find 'unit cost' in this table, so I will not substitute another column. The closest columns are Shipping Cost, Quantity, Discount. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.012
+ },
+ {
+  "id": "v8-P04-Q03",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "Discount"
+  ],
+  "output": "Average of Discount = 0.09 across 1,000 records.",
+  "seconds": 0.019
+ },
+ {
+  "id": "v8-P04-Q04",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "detect_anomalies",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean unusual records / outliers; or a list of matching records; or a comparison across groups?",
+  "seconds": 0.009
+ },
+ {
+  "id": "v8-P04-Q05",
+  "status": "answer",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "analyze_trend",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "Sales is rising over time: the fitted trend changes by 103.72% from the first to the last quarter (4,296.25 per quarter); Mann\u2013Kendall p = 0.00792. First quarter: 43,155.36, latest quarter: 5,272.77.",
+  "seconds": 0.027
+ },
+ {
+  "id": "v8-P04-Q06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": false,
+  "operation": "assess_data_quality",
+  "planned_columns": [],
+  "output": "Data quality score 87.2/100 (grade B). 3 issue(s): 1 high, 0 medium, 2 low severity. Weakest dimension: completeness (58.0).",
+  "seconds": 0.019
+ },
+ {
+  "id": "v8-P04-Q07",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "generate_report",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean a business report; or a segmentation; or a list of matching records?",
+  "seconds": 0.011
+ },
+ {
+  "id": "v8-P05-Q01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "City"
+  ],
+  "output": "'City' has 592 distinct values across 1,000 records.",
+  "seconds": 0.015
+ },
+ {
+  "id": "v8-P05-Q02",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": false,
+  "operation": "segment_records",
+  "planned_columns": [],
+  "output": "3 segments were found among 1,000 records using K-means on 5 standardised numeric columns (k chosen by silhouette = 0.29). Largest: Segment 2 (48% of records). Segment 1: high Discount, low Profit, high Quantity. Segment 2: low Sales, low Quantity, low Shipping Cost. Segment 3: high Sales, high Shipping Cost, high Quantity.",
+  "seconds": 1.034
+ },
+ {
+  "id": "v8-P05-Q03",
+  "status": "INVALID_COLUMN",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "customer ratings"
+  ],
+  "output": "I cannot perform this summary because the dataset does not contain a 'customer ratings' variable. Available variables include Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Postal Code, City, State and Country.",
+  "seconds": 0.012
+ },
+ {
+  "id": "v8-P05-Q04",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": true,
+  "operation": "analyze_trend",
+  "planned_columns": [
+   "Quantity"
+  ],
+  "output": "Quantity is rising over time: the fitted trend changes by 55.85% from the first to the last day (0.002647 per day); Mann\u2013Kendall p = 0.000129. First day: 5, latest day: 5.",
+  "seconds": 0.102
+ },
+ {
+  "id": "v8-P05-Q05",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "analyze_trend",
+  "planned_columns": [],
+  "output": "Only 5 year(s) of data are available; a trend needs at least 6.",
+  "seconds": 0.018
+ },
+ {
+  "id": "v8-P05-Q06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "The selection has 1,000 records and 24 columns (5 numeric, 12 categorical). Numeric columns are summarised in the table.",
+  "seconds": 0.023
+ },
+ {
+  "id": "v8-P05-Q07",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "calculate_correlation",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean what is correlated with a column; or a comparison across groups?",
+  "seconds": 0.009
+ },
+ {
+  "id": "v8-P06-Q01",
+  "status": "answer",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [],
+  "output": "The selection has 1,000 records and 24 columns (5 numeric, 12 categorical). Numeric columns are summarised in the table.",
+  "seconds": 0.028
+ },
+ {
+  "id": "v8-P06-Q02",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "query_records",
+  "planned_columns": [
+   "Sales"
+  ],
+  "output": "I could not find 'sales representative' in this table, so I will not substitute another column. The closest columns are Order Date, State, Sales. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.012
+ },
+ {
+  "id": "v8-P06-Q03",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "detect_anomalies",
+  "planned_columns": [],
+  "output": "I am not sure what analysis you want. Did you mean unusual records / outliers; or how the columns relate; or a classification model?",
+  "seconds": 0.008
+ },
+ {
+  "id": "v8-P06-Q04",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "compare_groups",
+  "planned_columns": [],
+  "output": "Which column should I compare groups of?",
+  "seconds": 0.011
+ },
+ {
+  "id": "v8-P06-Q05",
+  "status": "clarification",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "operation": "get_summary",
+  "planned_columns": [
+   "State"
+  ],
+  "output": "I could not find 'tax' in this table, so I will not substitute another column. The closest columns are State, Postal Code. Which column did you mean, or is this information not in the data?",
+  "seconds": 0.011
+ },
+ {
+  "id": "v8-P06-Q06",
+  "status": "answer",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "operation": "predict_class",
+  "planned_columns": [
+   "Order Priority"
+  ],
+  "output": "Logistic Regression was selected from 5 candidate classifiers (cross-validated macro F1 0.556) to predict 'Order Priority' (4 classes). On 200 held-out rows: accuracy 0.625 (majority-class baseline 0.370), macro precision 0.562, recall 0.635, F1 0.574, ROC-AUC = 0.839. For a typical record the predicted class is 'High' (probability 53%).",
+  "seconds": 15.455
+ },
+ {
+  "id": "v8-P06-Q07",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "operation": "unsupported",
+  "planned_columns": [],
+  "output": "Local intent model: unsupported (p=0.20); masked form 'show me the performance of our best-selling items.'. UDI can summarise, list matching records, build pivot tables, look up the latest state, compare groups, analyse trends, explain changes, detect anomalies, measure correlations and column relationships, run EDA and data-quality checks, segment records, predict values/classes, forecast, run wh",
+  "seconds": 0.008
+ }
+]

@@ -1,0 +1,40 @@
+{"id": "v6-GS01", "reply": "```python\nanswer = df.groupby('Country')['Sales'].sum().idxmax()\n```", "seconds": 0.607, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS02", "reply": "```python\nanswer = df.groupby('Category')['Profit'].sum().idxmax()\n```", "seconds": 0.818, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS03", "reply": "```python\nanswer = df.groupby('Market')['Discount'].mean().to_dict()\n```", "seconds": 0.653, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS04", "reply": "```python\nanswer = df.groupby('Region')['Shipping Cost'].sum().idxmax()\n```", "seconds": 0.705, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS05", "reply": "```python\nanswer = df['Order Date'].dt.year.value_counts().to_dict()\n```", "seconds": 1.361, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-GS06", "reply": "```python\nanswer = df.groupby('Sub-Category')['Profit'].sum().idxmin()\n```", "seconds": 0.864, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR01", "reply": "```python\nattrition_rate = df.groupby('JobRole')['Attrition'].apply(lambda x: (x == 'Yes').mean())\nanswer = attrition_rate.idxmax()\n```", "seconds": 0.786, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR02", "reply": "```python\nanswer = df.groupby('Department')['MonthlyIncome'].mean().to_dict()\n```", "seconds": 0.694, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR03", "reply": "```python\nanswer = pd.crosstab(df['OverTime'], df['Attrition'], normalize='index').to_dict()\n```", "seconds": 0.516, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR04", "reply": "```python\nattrited = df[df['Attrition'] == 'Yes']\nanswer = attrited['Age'].value_counts().idxmax()\n```", "seconds": 0.666, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR05", "reply": "```python\nanswer = (df['YearsAtCompany'] > 5).mean() * 100\n```", "seconds": 0.63, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-HR06", "reply": "```python\nanswer = df.groupby('Department')['JobSatisfaction'].mean().idxmax()\n```", "seconds": 38.853, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC01", "reply": "```python\nchurn_rates = df.groupby('Contract')['Churn'].apply(lambda x: (x == 'Yes').mean())\nanswer = churn_rates.idxmax()\n```", "seconds": 59.794, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC02", "reply": "```python\nanswer = df[df['Churn'] == 'Yes']['MonthlyCharges'].mean()\n```", "seconds": 0.665, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC03", "reply": "```python\nanswer = df['InternetService'].value_counts().idxmax()\n```", "seconds": 0.572, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC04", "reply": "```python\nanswer = df.groupby('Churn')['tenure'].mean().to_dict()\n```", "seconds": 0.665, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC05", "reply": "```python\nanswer = df[df['Churn'] == 'Yes']['PaymentMethod'].mode()[0]\n```", "seconds": 0.692, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-TC06", "reply": "```python\nanswer = (df['Contract'] == 'Two year').mean() * 100\n```", "seconds": 0.673, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM01", "reply": "```python\nsubscription_rates = df.groupby('job')['y'].apply(lambda x: (x == 'yes').mean())\nanswer = subscription_rates.idxmax()\n```", "seconds": 0.615, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM02", "reply": "```python\nanswer = df[df['y'] == 'yes']['age'].mean()\n```", "seconds": 0.694, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM03", "reply": "```python\nanswer = df[df['y'] == 'yes']['month'].value_counts().idxmax()\n```", "seconds": 0.735, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM04", "reply": "```python\ndf['subscribed'] = df['y'].apply(lambda x: 1 if x == 'yes' else 0)\nanswer = df[df['marital'].isin(['married', 'single'])].groupby('marital')['subscribed'].mean().to_dict()\n```", "seconds": 0.71, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM05", "reply": "```python\nanswer = (df['contact'] == 'cellular').mean() * 100\n```", "seconds": 0.656, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-BM06", "reply": "```python\nanswer = df[df['y'] == 'yes']['education'].value_counts().idxmax()\n```", "seconds": 0.991, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB01", "reply": "```python\nanswer = df['country'].value_counts().idxmax()\n```", "seconds": 0.696, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB02", "reply": "```python\nanswer = df.groupby('category')['finalWorth'].mean().to_dict()\n```", "seconds": 0.675, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB03", "reply": "```python\nanswer = df.groupby('Pclass')['Survived'].mean().to_dict()\n```", "seconds": 0.75, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB04", "reply": "```python\nsurvival_rates = df.groupby('Pclass')['Survived'].mean()\nanswer = int(survival_rates.idxmax())\n```", "seconds": 107.974, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB05", "reply": "```python\nanswer = df.groupby('payment_type')['trip_distance'].mean().to_dict()\n```", "seconds": 0.829, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-DB06", "reply": "```python\nanswer = df['complaint_type'].value_counts().idxmax()\n```", "seconds": 0.629, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM01", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.697, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM02", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.589, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM03", "reply": "```python\nanswer = df.loc[df['DistanceFromHome'].idxmax(), 'EmployeeNumber']\n```", "seconds": 0.648, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM04", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.755, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM05", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.684, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM06", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.548, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM07", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.598, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM08", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.61, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM09", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 39.622, "model": "gemini-3.5-flash-lite"}
+{"id": "v6-NM10", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 59.922, "model": "gemini-3.5-flash-lite"}

@@ -67,3 +67,23 @@
 | Public link must open without sign-in, with code, run instructions and data-access steps | Repository is public; README lists every command; DataBench data are fetched and hash-checked by `evaluation/external/fetch_databench.py` | README §6 |
 
 Defects found by v4 and fixed after its run (not re-scored): counting a text column crashed; a plan naming the same column as measure and grouping was rejected instead of counting records per group.
+
+### Final round — verified query pipeline and a second held-out set
+
+* **Verified query pipeline** (`backend/pipeline_engine.py`, operation `query_pipeline`): the LLM planner may express a question that no fixed operation covers as up to ten typed steps (filter, sort, head/tail, groupby, value_counts, derive, select, reduce, test). The gate checks each column where it is used and each filter value against the data; UDI's interpreter runs the steps and shows every intermediate table. No generated code is executed (a test scans the module). `UDI_PIPELINE=off` restores the earlier planner prompt for the ablation.
+* **Held-out set v5**: 100 questions drawn at random (seed 2026) from the WikiTableQuestions unseen-table split, frozen with its protocol (`evaluation/external/V5_PROTOCOL.md`) before any run. Result (Gemini 3.5 Flash-Lite for every LLM system): UDI + Gemini 22% → 29% with the pipeline (p = 0.12); code agent 61%; plain LLM 49%; offline planner 8%. Reported as measured: on small web tables whose questions depend on row order and cross-row arithmetic, LLM baselines remain clearly better.
+* A CSV-loader fix for backslash-escaped quotes was made after the offline v5 run failed to load three tables and before any LLM run; all systems then ran once.
+
+### v6 and final audit
+
+* **v6** (authors' AI-assisted 40-question candidate bank, frozen with protocol `evaluation/external/V6_PROTOCOL.md`): gold recomputed with pandas (four answer-key values corrected), one ambiguous question excluded, near-miss labels checked against the schemas. Results: code agent 25/29 & 9/10, UDI + Gemini 14/29 & 8/10, plain LLM 9/29 & 10/10, UDI local 9/29 & 9/10. Not user-authored.
+* A Yes/No outcome "averaged" by a planner is now compared as a rate instead of rejected (found in v3, v4 and v6; fixed after v6, not re-scored).
+* `evaluation/audit.py` recomputes every statistic from raw logs and writes `results/per_question_all.csv`; `FINAL_AUDIT.md` records the evidence inventory, quality-control gate and repository check.
+
+### v7 (authors' 40-question business evaluation bank)
+
+Validated against the schemas before any run (6 rewritten, 2 excluded as ambiguous, 9 near misses confirmed), frozen with
+`evaluation/external/V7_PROTOCOL.md`, run once with six configurations. UDI + Gemini + pipeline without grounding: 27/29 correct,
+9/9 near misses refused, no substitutions (code agent 25/29, 9/9; p = 0.69); grounding cut this to 15/29 without adding refusals.
+Conclusion revised accordingly: grounding is a strict mode for planners that substitute, not a default benefit.
+Deliverables in `submission/`.

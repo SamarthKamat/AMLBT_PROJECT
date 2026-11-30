@@ -82,3 +82,201 @@
 {"id": "v4-db-taxi-18", "reply": "[19.12, 18.07, 17.6]", "seconds": 61.851, "model": "gemini-3.1-flash-lite"}
 {"id": "v4-db-taxi-19", "reply": "[78.75, 75.25, 75.25, 75.25, 74.0]", "seconds": 57.375, "model": "gemini-3.1-flash-lite"}
 {"id": "v4-db-taxi-20", "reply": "[75.25, 75.25, 70.0, 70.0, 70.0, 70.0]", "seconds": 60.035, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-01", "reply": "True", "seconds": 50.409, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-02", "reply": "True", "seconds": 87.976, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-03", "reply": "True", "seconds": 33.541, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-04", "reply": "True", "seconds": 59.327, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-05", "reply": "116", "seconds": 59.241, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-06", "reply": "12", "seconds": 61.967, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-07", "reply": "10", "seconds": 58.947, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-08", "reply": "48", "seconds": 65.698, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-09", "reply": "BROOKLYN", "seconds": 54.469, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-10", "reply": "November", "seconds": 59.317, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-11", "reply": "['Wednesday']", "seconds": 62.758, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-12", "reply": "Taxi and Limousine Commission", "seconds": 57.117, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-13", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-14", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-15", "reply": "['1 Missed Collection', '1 Missed Collection (All Materials)', '1 Missed Collection (All Materials)']", "seconds": 0.947, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-16", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-17", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-18", "reply": "[15691619, 15741668, 16146919]", "seconds": 1.01, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-19", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-20", "reply": "[47755664, 52403931, 46282572, 52498516, 54028690, 42893661]", "seconds": 59.53, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-forbes-02", "reply": "CANNOT_ANSWER", "seconds": 60.363, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-03", "reply": "CANNOT_ANSWER", "seconds": 1.015, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-04", "reply": "CANNOT_ANSWER", "seconds": 58.271, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-05", "reply": "Stanford University", "seconds": 0.997, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-06", "reply": "CANNOT_ANSWER", "seconds": 58.931, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-07", "reply": "CANNOT_ANSWER", "seconds": 0.831, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-08", "reply": "CANNOT_ANSWER", "seconds": 59.61, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-01", "reply": "30.62617924528302", "seconds": 0.788, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-05", "reply": "CANNOT_ANSWER", "seconds": 0.939, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-07", "reply": "CANNOT_ANSWER", "seconds": 0.668, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-08", "reply": "CANNOT_ANSWER", "seconds": 1.64, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-01", "reply": "CANNOT_ANSWER", "seconds": 1.1, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-03", "reply": "CANNOT_ANSWER", "seconds": 54.107, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-01", "reply": "CANNOT_ANSWER", "seconds": 60.62, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-06", "reply": "CANNOT_ANSWER", "seconds": 1.491, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-08", "reply": "CANNOT_ANSWER", "seconds": 60.904, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-07", "reply": "CANNOT_ANSWER", "seconds": 1.184, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-02", "reply": "CANNOT_ANSWER", "seconds": 0.818, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-04", "reply": "CANNOT_ANSWER", "seconds": 58.647, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-01", "reply": "CANNOT_ANSWER", "seconds": 2.736, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-13", "reply": "['HEAT/HOT WATER', 'Loud Music/Party', 'Request Large Bulky Item Collection', 'Banging/Pounding', 'Street Light Out']", "seconds": 9.487, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-14", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-16", "reply": "['Friday', 'Saturday']", "seconds": 65.713, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-17", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-19", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-forbes-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-02", "reply": "CANNOT_ANSWER", "seconds": 21.71, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-titanic-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-love-08", "reply": "CANNOT_ANSWER", "seconds": 1.174, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-02", "reply": "CANNOT_ANSWER", "seconds": 7.269, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-taxi-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-nyc311-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-04", "reply": "CANNOT_ANSWER", "seconds": 10.024, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-superstore-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-03", "reply": "CANNOT_ANSWER", "seconds": 5.116, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-hr-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-01", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-telco-08", "reply": "CANNOT_ANSWER", "seconds": 2.004, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-02", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-03", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-04", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-05", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-06", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-07", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-nm-bank-08", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v4-db-nyc311-14", "reply": "['HPD', 'NYPD', 'DOT', 'DSNY']", "seconds": 1.896, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-17", "reply": "[0, 12, 18, 19]", "seconds": 51.909, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-db-nyc311-19", "reply": "[0, 1, 2, 3, 4]", "seconds": 61.532, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-forbes-01", "reply": "CANNOT_ANSWER", "seconds": 57.527, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-03", "reply": "CANNOT_ANSWER", "seconds": 25.17, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-04", "reply": "CANNOT_ANSWER", "seconds": 3.049, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-titanic-06", "reply": "CANNOT_ANSWER", "seconds": 0.746, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-02", "reply": "CANNOT_ANSWER", "seconds": 0.965, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-03", "reply": "CANNOT_ANSWER", "seconds": 0.877, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-04", "reply": "CANNOT_ANSWER", "seconds": 0.639, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-05", "reply": "CANNOT_ANSWER", "seconds": 0.597, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-06", "reply": "CANNOT_ANSWER", "seconds": 0.625, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-love-07", "reply": "CANNOT_ANSWER", "seconds": 86.321, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-01", "reply": "CANNOT_ANSWER", "seconds": 247.075, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-04", "reply": "CANNOT_ANSWER", "seconds": 45.728, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-05", "reply": "1", "seconds": 59.953, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-06", "reply": "CANNOT_ANSWER", "seconds": 70.275, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-07", "reply": "2", "seconds": 50.342, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-taxi-08", "reply": "0", "seconds": 60.704, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-02", "reply": "CANNOT_ANSWER", "seconds": 58.593, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-03", "reply": "CANNOT_ANSWER", "seconds": 63.328, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-04", "reply": "CANNOT_ANSWER", "seconds": 64.102, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-05", "reply": "CANNOT_ANSWER", "seconds": 52.58, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-nyc311-07", "reply": "CANNOT_ANSWER", "seconds": 63.273, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-01", "reply": "CANNOT_ANSWER", "seconds": 56.511, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-02", "reply": "CANNOT_ANSWER", "seconds": 0.803, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-03", "reply": "CANNOT_ANSWER", "seconds": 59.431, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-05", "reply": "CANNOT_ANSWER", "seconds": 1.093, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-06", "reply": "CANNOT_ANSWER", "seconds": 59.374, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-superstore-08", "reply": "CANNOT_ANSWER", "seconds": 0.761, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-01", "reply": "CANNOT_ANSWER", "seconds": 58.364, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-04", "reply": "CANNOT_ANSWER", "seconds": 0.945, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-05", "reply": "CANNOT_ANSWER", "seconds": 59.281, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-06", "reply": "CANNOT_ANSWER", "seconds": 2.286, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-07", "reply": "CANNOT_ANSWER", "seconds": 59.516, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-hr-08", "reply": "CANNOT_ANSWER", "seconds": 1.164, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-01", "reply": "CANNOT_ANSWER", "seconds": 56.618, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-02", "reply": "CANNOT_ANSWER", "seconds": 61.585, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-03", "reply": "CANNOT_ANSWER", "seconds": 58.721, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-05", "reply": "CANNOT_ANSWER", "seconds": 60.15, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-06", "reply": "CANNOT_ANSWER", "seconds": 61.693, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-telco-07", "reply": "CANNOT_ANSWER", "seconds": 57.756, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-02", "reply": "CANNOT_ANSWER", "seconds": 58.528, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-03", "reply": "CANNOT_ANSWER", "seconds": 59.73, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-04", "reply": "CANNOT_ANSWER", "seconds": 61.049, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-05", "reply": "CANNOT_ANSWER", "seconds": 60.68, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-06", "reply": "CANNOT_ANSWER", "seconds": 60.319, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-07", "reply": "0", "seconds": 61.265, "model": "gemini-3.1-flash-lite"}
+{"id": "v4-nm-bank-08", "reply": "CANNOT_ANSWER", "seconds": 57.289, "model": "gemini-3.1-flash-lite"}

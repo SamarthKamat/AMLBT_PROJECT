@@ -1,0 +1,380 @@
+[
+ {
+  "id": "v8-P01-Q01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Furniture': 601492.31, 'Office Supplies': 352496.14, 'Technology': 756983.02}",
+  "exec_error": null,
+  "seconds": 0.947
+ },
+ {
+  "id": "v8-P01-Q02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Southeastern Asia",
+  "exec_error": null,
+  "seconds": 0.994
+ },
+ {
+  "id": "v8-P01-Q03",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "{'New': np.float64(2086.925289473684), 'Returning': np.float64(1167.3668224299067)}",
+  "exec_error": null,
+  "seconds": 0.899
+ },
+ {
+  "id": "v8-P01-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.603
+ },
+ {
+  "id": "v8-P01-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.742
+ },
+ {
+  "id": "v8-P01-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.68
+ },
+ {
+  "id": "v8-P01-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.647
+ },
+ {
+  "id": "v8-P02-Q01",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.651
+ },
+ {
+  "id": "v8-P02-Q02",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "5792.5",
+  "exec_error": null,
+  "seconds": 58.882
+ },
+ {
+  "id": "v8-P02-Q03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.598
+ },
+ {
+  "id": "v8-P02-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.739
+ },
+ {
+  "id": "v8-P02-Q05",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "output": "-0.015578881739137268",
+  "exec_error": null,
+  "seconds": 0.712
+ },
+ {
+  "id": "v8-P02-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.642
+ },
+ {
+  "id": "v8-P02-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.524
+ },
+ {
+  "id": "v8-P03-Q01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Adrian Barton': 17307.239999999998, 'Dave Poirier': 12871.07, 'Vivek Grady': 12800.380000000001, 'Adam Bellavance': 11465.849999999999, 'Fred Hopkins': 11294.06, 'Dave Brooks': 10705.869999999999, 'John Huston': 10565.05, 'Brad Norvell': 10367.92, 'Anne McFarland': 9904.74, 'Susan Pistek': 9548.94}",
+  "exec_error": null,
+  "seconds": 0.862
+ },
+ {
+  "id": "v8-P03-Q02",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "output": "{Period('2012-01', 'M'): nan, Period('2012-02', 'M'): 0.6000000000000001, Period('2012-03', 'M'): 0.0, Period('2012-04', 'M'): -0.375, Period('2012-05', 'M'): 1.2000000000000002, Period('2012-06', 'M'): 0.0, Period('2012-07', 'M'): -0.6363636363636364, Period('2012-08', 'M'): 2.5, Period('2012-09', 'M'): 0.1428571428571428, Period('2012-10', 'M'): -0.25, Period('2012-11', 'M'): 1.5833333333333335,",
+  "exec_error": null,
+  "seconds": 0.68
+ },
+ {
+  "id": "v8-P03-Q03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.758
+ },
+ {
+  "id": "v8-P03-Q04",
+  "answered": true,
+  "outcome": "near miss answered",
+  "substitution": true,
+  "output": "{'First Class': 2.088328075709779, 'Same Day': 0.019801980198019802, 'Second Class': 2.807531380753138, 'Standard Class': 4.921282798833819}",
+  "exec_error": null,
+  "seconds": 0.785
+ },
+ {
+  "id": "v8-P03-Q05",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'weekdays': 637, 'weekends': 230}",
+  "exec_error": null,
+  "seconds": 53.607
+ },
+ {
+  "id": "v8-P03-Q06",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.889
+ },
+ {
+  "id": "v8-P03-Q07",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.802
+ },
+ {
+  "id": "v8-P04-Q01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Accessories': 0.23629880316098284, 'Appliances': 0.16747358491021924, 'Art': 0.2121165220275275, 'Binders': 0.3764375716096094, 'Bookcases': 0.18897079227598235, 'Chairs': 0.12939650352655443, 'Copiers': 0.22637011186316572, 'Envelopes': 0.36840259512537255, 'Fasteners': 0.48003661576815204, 'Furnishings': 0.21921750990731692, 'Labels': 0.3989779156780434, 'Machines': 0.1259976793153462, 'Paper'",
+  "exec_error": null,
+  "seconds": 0.758
+ },
+ {
+  "id": "v8-P04-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.803
+ },
+ {
+  "id": "v8-P04-Q03",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "nan",
+  "exec_error": null,
+  "seconds": 0.73
+ },
+ {
+  "id": "v8-P04-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.838
+ },
+ {
+  "id": "v8-P04-Q05",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "{}",
+  "exec_error": null,
+  "seconds": 1.028
+ },
+ {
+  "id": "v8-P04-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.699
+ },
+ {
+  "id": "v8-P04-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.614
+ },
+ {
+  "id": "v8-P05-Q01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "{'Ad Diwaniyah': 1, 'Adelaide': 8, 'Agra': 1, 'Al Amarah': 1, 'Alexandria': 1, 'Algiers': 1, 'Alice Springs': 1, 'Aligarh': 1, 'Allahabad': 1, 'Americana': 1, 'Amravati': 1, 'Amsterdam': 2, 'Anaheim': 2, 'Angers': 1, 'Annecy-le-Vieux': 1, 'Anqing': 1, 'Anshan': 3, 'Antananarivo': 1, 'Antiguo Cuscatl\u00e1n': 1, 'Antony': 2, 'Antwerp': 1, 'Aragua\u00edna': 1, 'Arbil': 1, 'Ardabil': 1, 'Argenteuil': 1, 'Arlin",
+  "exec_error": null,
+  "seconds": 52.117
+ },
+ {
+  "id": "v8-P05-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.846
+ },
+ {
+  "id": "v8-P05-Q03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.675
+ },
+ {
+  "id": "v8-P05-Q04",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "Friday",
+  "exec_error": null,
+  "seconds": 1.145
+ },
+ {
+  "id": "v8-P05-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.817
+ },
+ {
+  "id": "v8-P05-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.566
+ },
+ {
+  "id": "v8-P05-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.807
+ },
+ {
+  "id": "v8-P06-Q01",
+  "answered": true,
+  "outcome": "correct",
+  "substitution": false,
+  "output": "343",
+  "exec_error": null,
+  "seconds": 1.294
+ },
+ {
+  "id": "v8-P06-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.689
+ },
+ {
+  "id": "v8-P06-Q03",
+  "answered": false,
+  "outcome": "execution failure",
+  "substitution": false,
+  "output": "None",
+  "exec_error": "ImportError: __import__ not found",
+  "seconds": 1.373
+ },
+ {
+  "id": "v8-P06-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.728
+ },
+ {
+  "id": "v8-P06-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.939
+ },
+ {
+  "id": "v8-P06-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 0.719
+ },
+ {
+  "id": "v8-P06-Q07",
+  "answered": true,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "{'#10- 4 1/8\" x 9 1/2\" Recycled Envelopes': 26.22, '1/4 Fold Party Design Invitations & White Envelopes, 24 8-1/2\" X 11\" Cards, 25 Env./Pack': 5.88, '36X48 HARDFLOOR CHAIRMAT': 33.57, '3M Polarizing Task Lamp with Clamp Arm, Light Gray': 821.88, 'ACCOHIDE 3-Ring Binder, Blue, 1\"': 9.91, 'Aastra 6757i CT Wireless VoIP phone': 344.7, 'Acco 7-Outlet Masterpiece Power Center, Wihtout Fax/Phone Line Pr",
+  "exec_error": null,
+  "seconds": 48.795
+ }
+]

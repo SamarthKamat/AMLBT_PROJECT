@@ -6,6 +6,7 @@ from typing import Any, Callable, Dict
 from analytics_engine import compare_groups, get_current_state, get_summary
 from anomaly_engine import detect_anomalies
 from business_engine import explain_change, pivot_table, query_records, segment_records
+from pipeline_engine import query_pipeline
 from eda_engine import assess_data_quality, describe_relationships, run_eda
 from report_engine import generate_report
 from context import ExecContext
@@ -36,6 +37,7 @@ OPERATION_TABLE: Dict[str, Callable[[ValidatedPlan, ExecContext], Dict[str, Any]
     "explain_change": explain_change,
     "segment_records": segment_records,
     "generate_report": generate_report,
+    "query_pipeline": query_pipeline,
 }
 assert set(OPERATION_TABLE) == set(OPERATIONS), "operation table out of sync with schema"
 

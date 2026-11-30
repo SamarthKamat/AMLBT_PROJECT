@@ -1,0 +1,1068 @@
+[
+ {
+  "id": "v5-001",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "6 November 1999"
+  ],
+  "ok": true,
+  "seconds": 1.644,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-002",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.623,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-003",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "33"
+  ],
+  "ok": false,
+  "seconds": 1.339,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-004",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "4"
+  ],
+  "ok": true,
+  "seconds": 1.47,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-005",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "10",
+   "Landon Donovan"
+  ],
+  "ok": true,
+  "seconds": 105.203,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-006",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.692,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-007",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Newcastle Falcons"
+  ],
+  "ok": false,
+  "seconds": 1.484,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-008",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.964,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-009",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3"
+  ],
+  "ok": false,
+  "seconds": 54.587,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-010",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.371,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-011",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 58.339,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-012",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.443,
+  "operation": "get_current_state"
+ },
+ {
+  "id": "v5-013",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.491,
+  "operation": "unsupported"
+ },
+ {
+  "id": "v5-014",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.483,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-015",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 55.476,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-016",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.584,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-017",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.641,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-018",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8"
+  ],
+  "ok": true,
+  "seconds": 1.868,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-019",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3",
+   "Downhill"
+  ],
+  "ok": true,
+  "seconds": 1.402,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-020",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "Total formal votes"
+  ],
+  "ok": false,
+  "seconds": 1.742,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-021",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.886,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-022",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "5"
+  ],
+  "ok": true,
+  "seconds": 1.631,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-023",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "6"
+  ],
+  "ok": true,
+  "seconds": 1.902,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-024",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.417,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-025",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Akola"
+  ],
+  "ok": true,
+  "seconds": 1.645,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-026",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.7,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-027",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "7"
+  ],
+  "ok": true,
+  "seconds": 1.48,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-028",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": false,
+  "seconds": 1.608,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-029",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.567,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-030",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "5"
+  ],
+  "ok": true,
+  "seconds": 1.597,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-031",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.579,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-032",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.343,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-033",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.682,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-034",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.712,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-035",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.615,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-036",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "278.0"
+  ],
+  "ok": false,
+  "seconds": 1.493,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-037",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "295.0"
+  ],
+  "ok": true,
+  "seconds": 84.121,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-038",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "35"
+  ],
+  "ok": false,
+  "seconds": 1.641,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-039",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "4"
+  ],
+  "ok": false,
+  "seconds": 1.777,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-040",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8"
+  ],
+  "ok": false,
+  "seconds": 56.5,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-041",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "5"
+  ],
+  "ok": true,
+  "seconds": 1.618,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-042",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "9"
+  ],
+  "ok": false,
+  "seconds": 1.349,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-043",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "16"
+  ],
+  "ok": false,
+  "seconds": 1.5,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-044",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "13"
+  ],
+  "ok": false,
+  "seconds": 1.717,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-045",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": false,
+  "seconds": 1.824,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-046",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": false,
+  "seconds": 1.642,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-047",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Maghreb"
+  ],
+  "ok": false,
+  "seconds": 1.552,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-048",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "12"
+  ],
+  "ok": false,
+  "seconds": 1.634,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-049",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1967-09-09"
+  ],
+  "ok": false,
+  "seconds": 1.515,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-050",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.461,
+  "operation": "unsupported"
+ },
+ {
+  "id": "v5-051",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": true,
+  "seconds": 1.659,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-052",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2003-10-06"
+  ],
+  "ok": false,
+  "seconds": 1.936,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-053",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8",
+   "Orion"
+  ],
+  "ok": true,
+  "seconds": 1.677,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-054",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3",
+   "English"
+  ],
+  "ok": true,
+  "seconds": 1.629,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-055",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.921,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-056",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "19",
+   "Morgan Freeman"
+  ],
+  "ok": true,
+  "seconds": 1.504,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-057",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "12"
+  ],
+  "ok": false,
+  "seconds": 1.502,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-058",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "12",
+   "2005-2010"
+  ],
+  "ok": true,
+  "seconds": 90.299,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-059",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.781,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-060",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 58.092,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-061",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "59"
+  ],
+  "ok": true,
+  "seconds": 1.545,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-062",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 58.28,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-063",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.715,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-064",
+  "status": "INSUFFICIENT_DATA",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 57.772,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-065",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.654,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-066",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.588,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-067",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.448,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-068",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 114.853,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-069",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.691,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-070",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 58.268,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-071",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "4"
+  ],
+  "ok": false,
+  "seconds": 1.632,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-072",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "10"
+  ],
+  "ok": false,
+  "seconds": 1.627,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-073",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "10"
+  ],
+  "ok": false,
+  "seconds": 1.563,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-074",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.719,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-075",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "6"
+  ],
+  "ok": true,
+  "seconds": 1.653,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-076",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.599,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-077",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.517,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-078",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.566,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-079",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "13",
+   "Aalborg"
+  ],
+  "ok": false,
+  "seconds": 1.489,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-080",
+  "status": "clarification",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.407,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-081",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": false,
+  "seconds": 1.743,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-082",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Democratic"
+  ],
+  "ok": false,
+  "seconds": 1.706,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-083",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3"
+  ],
+  "ok": true,
+  "seconds": 1.509,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-084",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "Geoff Ogilvy"
+  ],
+  "ok": true,
+  "seconds": 1.57,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-085",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.592,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-086",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.786,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-087",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "10"
+  ],
+  "ok": false,
+  "seconds": 1.62,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-088",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": false,
+  "seconds": 1.746,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-089",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.49,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-090",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.498,
+  "operation": "unsupported"
+ },
+ {
+  "id": "v5-091",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 86.068,
+  "operation": "get_current_state"
+ },
+ {
+  "id": "v5-092",
+  "status": "UNSUPPORTED_OPERATION",
+  "answered": false,
+  "candidates": [],
+  "ok": false,
+  "seconds": 1.535,
+  "operation": "unsupported"
+ },
+ {
+  "id": "v5-093",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2"
+  ],
+  "ok": true,
+  "seconds": 1.587,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-094",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1",
+   "Kevin Martin (7)"
+  ],
+  "ok": false,
+  "seconds": 56.618,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-095",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "4"
+  ],
+  "ok": false,
+  "seconds": 1.531,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-096",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.778,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-097",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "3"
+  ],
+  "ok": false,
+  "seconds": 56.518,
+  "operation": "get_summary"
+ },
+ {
+  "id": "v5-098",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "1"
+  ],
+  "ok": false,
+  "seconds": 1.551,
+  "operation": "query_records"
+ },
+ {
+  "id": "v5-099",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "2",
+   "\\Goodbye City...Hello Country\\\"\""
+  ],
+  "ok": false,
+  "seconds": 3.114,
+  "operation": "compare_groups"
+ },
+ {
+  "id": "v5-100",
+  "status": "answer",
+  "answered": true,
+  "candidates": [
+   "8"
+  ],
+  "ok": false,
+  "seconds": 54.795,
+  "operation": "query_records"
+ }
+]

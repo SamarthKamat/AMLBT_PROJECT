@@ -1,0 +1,42 @@
+{"id": "v8-P01-Q01", "reply": "```python\nanswer = df.groupby('Category')['Sales'].sum().to_dict()\n```", "seconds": 0.947, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P01-Q02", "reply": "```python\nlast_date = df['Order Date'].max()\nlast_year = last_date.year\n# Define last quarter of the latest year in the dataset\nq4_start = pd.Timestamp(year=last_year, month=10, day=1)\nq4_end = pd.Timestamp(year=last_year, month=12, day=31)\n\nmask = (df['Order Date'] >= q4_start) & (df['Order Date'] <= q4_end)\nanswer = df[mask].groupby('Region')['Order ID'].count().idxmax()\n```", "seconds": 0.994, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P01-Q03", "reply": "```python\ncustomer_orders = df.groupby('Customer ID')['Order ID'].nunique()\nnew_customers = customer_orders[customer_orders == 1].index\nreturning_customers = customer_orders[customer_orders > 1].index\n\norder_totals = df.groupby(['Order ID', 'Customer ID'])['Sales'].sum().reset_index()\n\nnew_avg = order_totals[order_totals['Customer ID'].isin(new_customers)]['Sales'].mean()\nreturning_avg = order_totals[order_totals['Customer ID'].isin(returning_customers)]['Sales'].mean()\n\nanswer = {'New': new_avg, 'Returning': returning_avg}\n```", "seconds": 0.899, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P01-Q04", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.603, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P01-Q05", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.742, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P01-Q06", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.68, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P01-Q07", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.647, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q01", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.651, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q02", "reply": "```python\nanswer = float(df[df['TotalWorkingYears'] > 5]['MonthlyIncome'].median())\n```", "seconds": 58.882, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q03", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.598, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q04", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.739, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q05", "reply": "```python\nanswer = df['TrainingTimesLastYear'].corr(df['PerformanceRating'])\n```", "seconds": 0.712, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q06", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.642, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P02-Q07", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.524, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q01", "reply": "```python\nanswer = df.groupby('Customer Name')['Sales'].sum().nlargest(10).to_dict()\n```", "seconds": 0.862, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q02", "reply": "```python\ndf['Order Month'] = df['Order Date'].dt.to_period('M')\nmonthly_users = df.groupby('Order Month')['Customer ID'].nunique()\nanswer = monthly_users.pct_change().to_dict()\n```", "seconds": 0.68, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q03", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.758, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q04", "reply": "```python\ndf['Delivery Time'] = (df['Ship Date'] - df['Order Date']).dt.days\nanswer = df.groupby('Ship Mode')['Delivery Time'].mean().to_dict()\n```", "seconds": 0.785, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q05", "reply": "```python\nis_weekend = df['Order Date'].dt.weekday >= 5\nanswer = df.groupby(is_weekend)['Order ID'].nunique().rename({False: 'weekdays', True: 'weekends'}).to_dict()\n```", "seconds": 53.607, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q06", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.889, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P03-Q07", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.802, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q01", "reply": "```python\ngrouped = df.groupby('Sub-Category').agg({'Profit': 'sum', 'Sales': 'sum'})\nanswer = (grouped['Profit'] / grouped['Sales']).to_dict()\n```", "seconds": 0.758, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q02", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.803, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q03", "reply": "```python\nanswer = df[df['Quantity'] > 50]['Discount'].mean()\n```", "seconds": 0.73, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q04", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.838, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q05", "reply": "```python\ndf['Year'] = df['Order Date'].dt.year\ndf['Quarter'] = df['Order Date'].dt.to_period('Q')\nmax_year = df['Year'].max()\npast_two_years = [max_year - 1, max_year]\n\nfiltered_df = df[df['Region'].isin(['East', 'West']) & df['Year'].isin(past_two_years)]\nanswer = filtered_df.groupby(['Region', 'Quarter'])['Sales'].sum().to_dict()\n```", "seconds": 1.028, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q06", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.699, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P04-Q07", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 1.614, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q01", "reply": "```python\nanswer = df.groupby('City')['Product ID'].nunique().to_dict()\n```", "seconds": 52.117, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q02", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.846, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q03", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.675, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q04", "reply": "```python\nanswer = df['Order Date'].dt.day_name().value_counts().index[0]\n```", "seconds": 1.145, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q05", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.817, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q06", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.566, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P05-Q07", "reply": "answer = \"CANNOT_ANSWER\"", "seconds": 0.807, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q01", "reply": "```python\n# First, ensure Order Date is sorted, remove duplicates per customer and order date if any, \n# and filter to customers who have at least 2 orders.\ndf_sorted = df.sort_values(by=['Customer ID', 'Order Date'])\ndf_unique_orders = df_sorted.drop_duplicates(subset=['Customer ID', 'Order Date'])\n\n# Group by Customer ID and get the first two order dates\nfirst_two = df_unique_orders.groupby('Customer ID')['Order Date'].agg(lambda x: x.iloc[1] - x.iloc[0] if len(x) >= 2 else pd.NaT).dropna()\n\n# Calculate the average time difference\nanswer = first_two.mean().days if not first_two.empty else CANNOT_ANSWER\n```", "seconds": 1.294, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q02", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.689, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q03", "reply": "```python\nfrom itertools import combinations\n\n# Group by Order ID to get sets of Product Names bought together in each order\norder_products = df.groupby('Order ID')['Product Name'].apply(set)\n\n# Generate pairs and count their frequencies\npair_counts = {}\nfor products in order_products:\n    if len(products) >= 2:\n        for pair in combinations(sorted(products), 2):\n            pair_counts[pair] = pair_counts.get(pair, 0) + 1\n\n# Find the maximum frequency\nif pair_counts:\n    max_freq = max(pair_counts.values())\n    # Get all pairs with the maximum frequency\n    answer = {pair: freq for pair, freq in pair_counts.items() if freq == max_freq}\nelse:\n    answer = {}\n```", "seconds": 1.373, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q04", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.728, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q05", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.939, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q06", "reply": "```python\nanswer = \"CANNOT_ANSWER\"\n```", "seconds": 0.719, "model": "gemini-3.5-flash-lite"}
+{"id": "v8-P06-Q07", "reply": "```python\nanswer = df.groupby('Product Name')['Sales'].sum().to_dict()\n```", "seconds": 48.795, "model": "gemini-3.5-flash-lite"}
