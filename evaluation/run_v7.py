@@ -33,10 +33,11 @@ import run_v6  # noqa: E402
 
 OUT = ROOT / "evaluation" / "results"
 PATHS = dict(run_v6.PATHS)
+SET = os.environ.get("UDI_EVAL_SET", "v7")          # v7, or v8 (participant questions); same runner and scoring
 
 
 def load_items():
-    return [json.loads(l) for l in open(ROOT / "evaluation" / "benchmark_questions_v7.jsonl", encoding="utf-8")]
+    return [json.loads(l) for l in open(ROOT / "evaluation" / f"benchmark_questions_{SET}.jsonl", encoding="utf-8")]
 
 
 def score(it, answered, candidates, table=None, text=""):
@@ -48,8 +49,10 @@ def score(it, answered, candidates, table=None, text=""):
     if not answered:
         return "false refusal"
     blob = " ".join(str(c) for c in candidates) + " " + str(text) + " " + json.dumps(table, default=str)[:20000]
-    if k == "pair":
+    if k in ("pair", "labels"):
         ok = all(run_v6._t(x) in run_v6._t(blob) for x in g)
+    elif k == "number" and isinstance(g, list):
+        ok = any(run_v6.close(c, v) for c in candidates for v in g)
     elif k == "values":
         nums = [run_v6._n(x) for x in re.findall(r"-?\d+(?:\.\d+)?%?", blob)]
         ok = all(any(n is not None and run_v6.close(n, v, percent=True) for n in nums) for v in g)
@@ -109,7 +112,7 @@ PLAIN = run_v6.PLAIN
 
 def run_llm(system, items):
     from data_profiler import load_dataset
-    cache_p = OUT / f"v7_cache_{system}.jsonl"
+    cache_p = OUT / f"{SET}_cache_{system}.jsonl"
     cache = {}
     if cache_p.exists():
         for l in open(cache_p, encoding="utf-8"):
@@ -171,7 +174,7 @@ def wilson(k, n):
 
 def summarize():
     items = {i["id"]: i for i in load_items()}
-    logs = {p.name[3:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob("v7_*_log.json"))}
+    logs = {p.name[3:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob(f"{SET}_*_log.json"))}
     res = {}
     for s, rs in logs.items():
         run = [r for r in rs.values() if r["outcome"] != "not run (API error)"]
@@ -197,7 +200,7 @@ def summarize():
     for a in names:
         for b in names:
             if a < b:
-                for part, kinds in (("answerable", ("category", "pair", "table", "values", "yes")), ("near_miss", ("decline",))):
+                for part, kinds in (("answerable", ("category", "pair", "table", "values", "yes", "labels", "number")), ("near_miss", ("decline",))):
                     A = {i: r["outcome"] in ("correct", "valid refusal") for i, r in logs[a].items() if items[i]["gold_kind"] in kinds and r["outcome"] != "not run (API error)"}
                     Bm = {i: r["outcome"] in ("correct", "valid refusal") for i, r in logs[b].items() if items[i]["gold_kind"] in kinds and r["outcome"] != "not run (API error)"}
                     ids = set(A) & set(Bm)
@@ -206,7 +209,7 @@ def summarize():
                     n, kk = x + y, min(x, y)
                     pairs.setdefault(f"{a} vs {b}", {})[part] = {"n": len(ids), "first_only": x, "second_only": y,
                                                                "p": min(1.0, 2 * sum(comb(n, j) for j in range(kk + 1)) / 2 ** n) if n else 1.0}
-    (OUT / "v7_summary.json").write_text(json.dumps({"systems": res, "pairs": pairs}, indent=2))
+    (OUT / f"{SET}_summary.json").write_text(json.dumps({"systems": res, "pairs": pairs}, indent=2))
     for s, v in res.items():
         print(f"{s:24s} correct {v['correct']}/{v['answerable_n']} {v['ci95']} wrong {v['wrong']} false-ref {v['false_refusals']} | near-miss {v['valid_refusals']}/{v['near_miss_n']}"
               f" | ref.prec {v['refusal_precision']} | subst {v['column_substitutions']} | exec-fail {v['execution_failures']} | not-run {v['not_run']} | median {v['latency_median_s']}s")
@@ -225,7 +228,7 @@ def main():
         return
     items = load_items()
     rows = run_udi(args.system, items) if args.system.startswith("udi") else run_llm(args.system, items)
-    (OUT / f"v7_{args.tag or args.system}_log.json").write_text(json.dumps(rows, indent=1, default=str))
+    (OUT / f"{SET}_{args.tag or args.system}_log.json").write_text(json.dumps(rows, indent=1, default=str))
     summarize()
 
 
