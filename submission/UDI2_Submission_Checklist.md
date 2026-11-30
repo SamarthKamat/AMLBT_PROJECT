@@ -7,11 +7,11 @@ Status as of 2026-11-30 (UTC). ✅ done and verified · ⚠️ needs the authors
 | 1 | Report is exactly 6 pages including references (IEEE conference template) | ✅ `report/UDI2_Final_Report.pdf` |
 | 2 | Every number in the abstract and text matches `evaluation/results/audit.json` | ✅ |
 | 3 | All denominators explicit (v4 41 + 72, v5 100, v6 29 + 10, v7 29 + 9, v8 9 + 26) | ✅ |
-| 4 | No pending-run notes; API failures never scored | ✅ (v8 plain LLM did not complete; stated in the paper and not reported) |
+| 4 | No pending-run notes; all runs complete; API failures never scored | ✅ |
 | 5 | Gold answers recomputed with pandas; corrections recorded | ✅ |
 | 6 | Ambiguous questions excluded and rewrites documented before any run | ✅ (`benchmark_questions_v7.jsonl`, `V7_PROTOCOL.md`) |
 | 7 | Near-miss labels checked against the schemas | ✅ |
-| 8 | Question provenance stated honestly (v8: written by six participants, provided by the authors, collection not independently verified; v6/v7 AI-assisted) | ✅ |
+| 8 | Question provenance stated honestly (v8: six contributors, no original collection record — stated in the paper; v6/v7 AI-assisted) | ✅ |
 | 9 | Statistics recomputed independently (Wilson CIs, exact McNemar) | ✅ |
 | 10 | Figures regenerated from the final logs and legible | ✅ |
 | 11 | References: 23, each cited in the text | ✅ |
@@ -22,7 +22,7 @@ Status as of 2026-11-30 (UTC). ✅ done and verified · ⚠️ needs the authors
 | 16 | Repository public and opens signed out | ✅ (HTTP 200, 2026-11-30) |
 | 17 | Default branch `main` contains the final version | ✅ merged (signed-out check: HTTP 200, README mentions `query_pipeline`) |
 | 18 | Live demo updated | ✅ Render redeployed from the final commit |
-| 19 | Questions written by independent users | ✅ v8: 42 questions from six participants P01–P06 (keep the participants' original submissions as evidence) |
+| 19 | Questions written by independent users | ⚠️ v8: 42 questions from six contributors P01–P06; no original collection record, so independence cannot be shown from the repository |
 | 20 | Authors have read the whole paper and can explain every number | ⚠️ |
 | 21 | Turnitin / AI-writing check on the final PDF; Introduction and Discussion rewritten in the authors' own words if required by the course | ⚠️ |
 | 22 | Submit the PDF (and the ZIPs if requested): `report/UDI2_Final_Report.pdf`, `report/UDI2_Final_Report_LaTeX.zip`, `UDI2_Final_Submission.zip` | ⚠️ |

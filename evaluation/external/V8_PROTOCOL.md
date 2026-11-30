@@ -15,3 +15,12 @@ sales/operations question against the Global Superstore extract. Each question w
 Gemini 3.5 Flash-Lite, temperature 0). **Scoring:** as v7, plus `labels` (all listed names appear) and `number` with
 alternative accepted readings. Metrics: correct / wrong / false refusals over the 9 answerable; refusal rate over the 26
 unanswerable; refusal precision; substitutions; execution failures; latency. API failures are "not run" and never scored.
+
+## Post-run provenance and run notes (added 2026-11-30, after all runs; the frozen file is unchanged)
+
+* Contributors: six people (P01–P06), a mix of classmates and working professionals. According to the authors, none had seen
+  UDI 2.0, its demo or any of its question banks before writing. No original collection record (form export, messages) was
+  kept, so this cannot be verified from the repository.
+* The plain-LLM baseline stalled on the free-tier rate limit after 3 of 42 replies. It was resumed the same day with a key from a
+  different Google project (same model, gemini-3.5-flash-lite, same prompt, temperature 0); the 3 cached replies were kept.
+  All 42 replies are in `results/v8_cache_plain-llm.jsonl`; no call failed.

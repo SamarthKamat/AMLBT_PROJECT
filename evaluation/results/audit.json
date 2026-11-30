@@ -1127,6 +1127,30 @@
         "column_substitutions": 3,
         "not_run": 0
       },
+      "plain-llm": {
+        "answerable": {
+          "n": 9,
+          "correct": 0,
+          "ci95": [
+            0.0,
+            0.2992
+          ],
+          "wrong": 1,
+          "false_refusals": 8,
+          "execution_failures": 0
+        },
+        "near_miss": {
+          "n": 26,
+          "refused": 26,
+          "ci95": [
+            0.8713,
+            1.0
+          ]
+        },
+        "refusal_precision": 0.7647,
+        "column_substitutions": 0,
+        "not_run": 0
+      },
       "udi-gemini-nogrounding": {
         "answerable": {
           "n": 9,
@@ -1225,6 +1249,20 @@
       }
     },
     "pairs": {
+      "code-agent vs plain-llm": {
+        "answerable": {
+          "n": 9,
+          "first_only": 9,
+          "second_only": 0,
+          "p_exact": 0.00390625
+        },
+        "near_miss": {
+          "n": 26,
+          "first_only": 0,
+          "second_only": 3,
+          "p_exact": 0.25
+        }
+      },
       "code-agent vs udi-gemini": {
         "answerable": {
           "n": 9,
@@ -1279,6 +1317,62 @@
           "first_only": 13,
           "second_only": 2,
           "p_exact": 0.00738525390625
+        }
+      },
+      "plain-llm vs udi-gemini": {
+        "answerable": {
+          "n": 9,
+          "first_only": 0,
+          "second_only": 2,
+          "p_exact": 0.5
+        },
+        "near_miss": {
+          "n": 26,
+          "first_only": 3,
+          "second_only": 0,
+          "p_exact": 0.25
+        }
+      },
+      "plain-llm vs udi-gemini-nogrounding": {
+        "answerable": {
+          "n": 9,
+          "first_only": 0,
+          "second_only": 3,
+          "p_exact": 0.25
+        },
+        "near_miss": {
+          "n": 26,
+          "first_only": 8,
+          "second_only": 0,
+          "p_exact": 0.0078125
+        }
+      },
+      "plain-llm vs udi-local": {
+        "answerable": {
+          "n": 9,
+          "first_only": 0,
+          "second_only": 1,
+          "p_exact": 1.0
+        },
+        "near_miss": {
+          "n": 26,
+          "first_only": 8,
+          "second_only": 0,
+          "p_exact": 0.0078125
+        }
+      },
+      "plain-llm vs udi-local-nogrounding": {
+        "answerable": {
+          "n": 9,
+          "first_only": 0,
+          "second_only": 1,
+          "p_exact": 1.0
+        },
+        "near_miss": {
+          "n": 26,
+          "first_only": 14,
+          "second_only": 0,
+          "p_exact": 0.0001220703125
         }
       },
       "udi-gemini vs udi-gemini-nogrounding": {

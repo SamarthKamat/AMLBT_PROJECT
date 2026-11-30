@@ -26,11 +26,9 @@ Audit date: 2026-11-30 (UTC). Repository: `github.com/SamarthKamat/AMLBT_PROJECT
 | v1–v3 | 303 (drafted with AI assistance) | keyword router, local planner, exact-linking ablation, Gemini planner (v3) | Gemini 3.1/3.5 Flash-Lite (v3) | complete |
 | v4 | 104 DataBench (authors of DataBench) + 72 near misses (written by the designer of the grounding rules) | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.1 Flash-Lite | complete |
 | v5 | 100 WikiTableQuestions (crowd workers), unseen tables | UDI local, UDI + Gemini with/without pipeline, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
-| v8 | 42 questions written by six participants P01–P06, provided by the authors (collection not independently verified); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent; plain LLM | Gemini 3.5 Flash-Lite | complete except plain LLM: stopped by free-tier rate limits after 3 of 42 replies, **not reported** |
 | v6 | 40 (authors' AI-assisted bank; 29 + 10 scored) | UDI local, UDI + Gemini, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
-| v8 | 42 questions written by six participants P01–P06, provided by the authors (collection not independently verified); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent; plain LLM | Gemini 3.5 Flash-Lite | complete except plain LLM: stopped by free-tier rate limits after 3 of 42 replies, **not reported** |
 | v7 | 40 (authors' AI-assisted evaluation bank; 29 + 9 scored) | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
-| v8 | 42 questions written by six participants P01–P06, provided by the authors (collection not independently verified); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent; plain LLM | Gemini 3.5 Flash-Lite | complete except plain LLM: stopped by free-tier rate limits after 3 of 42 replies, **not reported** |
+| v8 | 42 questions by six contributors P01–P06 (classmates and working professionals; by the authors' account none had seen UDI; no original collection record); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete (plain LLM resumed with a second project's key after a rate-limit stall; same model and prompt) |
 | Quality checks | 9 unmodified tables + subtle defects in 6 | quality engine | — | complete |
 | Models / forecasting | 4 public datasets | AutoML, forecasting | — | complete |
 
@@ -50,7 +48,7 @@ Grounding raised refusals 46 → 67 (0/21, p < 10⁻⁵) and 50 → 62 (0/12, p 
 plain LLM 6/29 & 9/9 (19 refusals of answerable questions). One code-agent answer (TC03, a dict showing electronic-check churn 0.45
 vs 0.17) is arguably correct under the protocol's wording but scored wrong by the frozen scorer; the reported 25 keeps the scorer's verdict.
 
-**v8 (9 answerable + 26 unanswerable; participants).** Code agent 9/9 [70–100%] & 23/26 declined; UDI + Gemini + pipeline 3/9 & 18/26, with grounding 2/9 & 23/26 (grounding 5/0 on unanswerable, p = 0.06); UDI local 1/9 & 12/26, with grounding 1/9 & 18/26 (6/0, p = 0.03). Code agent vs UDI + Gemini + G on answerable: 7/0, p = 0.016. One code-agent answer (P06-Q01: 343 vs gold 343.775 days) is accepted by the frozen 1% tolerance. Questions were classified (answerable / unanswerable / excluded) and gold answers computed before any run; wording was not changed (`build_v8.py`, `V8_PROTOCOL.md`).
+**v8 (9 answerable + 26 unanswerable; participants).** Code agent 9/9 [70–100%] & 23/26 declined; UDI + Gemini + pipeline 3/9 & 18/26, with grounding 2/9 & 23/26 (grounding 5/0 on unanswerable, p = 0.06); UDI local 1/9 & 12/26, with grounding 1/9 & 18/26 (6/0, p = 0.03); plain LLM 0/9 & 26/26 (declined 34 of 35). Code agent vs UDI + Gemini + G on answerable: 7/0, p = 0.016. One code-agent answer (P06-Q01: 343 vs gold 343.775 days) is accepted by the frozen 1% tolerance. Questions were classified (answerable / unanswerable / excluded) and gold answers computed before any run; wording was not changed (`build_v8.py`, `V8_PROTOCOL.md`).
 
 ## 4. Corrections and changes made during the audit
 
@@ -62,10 +60,10 @@ vs 0.17) is arguably correct under the protocol's wording but scored wrong by th
 
 ## 5. What remains incomplete or unsupported
 
-* v8's 42 questions were provided by the authors as written by six participants; the collection itself cannot be verified from the
-  repository, the questions were not written against the bundled tables, and only 9 are answerable. v6 and v7 are author-proposed,
+* v8: the questions, contributor IDs, classifications, exclusion reasons and gold answers are in the repository, but no original
+  collection record exists, so the contributors' independence rests on the authors' account; the questions were not written
+  against the bundled tables, and only 9 are answerable. v6 and v7 are author-proposed,
   AI-assisted banks; DataBench and WikiTableQuestions are independent but not business users.
-* The plain-LLM baseline did not complete v8 (rate limits) and is not reported for v8.
 * No manager-productivity study.
 * Small samples: 29–41 scored questions per business set (CIs of ±15–20 points).
 * Grounding is lexical: it refuses answerable questions whose row nouns are not column names (v6, v7) and misses some substitutions.

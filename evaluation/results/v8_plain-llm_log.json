@@ -1,0 +1,380 @@
+[
+ {
+  "id": "v8-P01-Q01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 13.539
+ },
+ {
+  "id": "v8-P01-Q02",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 20.006
+ },
+ {
+  "id": "v8-P01-Q03",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 46.106
+ },
+ {
+  "id": "v8-P01-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 43.543
+ },
+ {
+  "id": "v8-P01-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 13.778
+ },
+ {
+  "id": "v8-P01-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 27.45
+ },
+ {
+  "id": "v8-P01-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 17.714
+ },
+ {
+  "id": "v8-P02-Q01",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 51.028
+ },
+ {
+  "id": "v8-P02-Q02",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 27.924
+ },
+ {
+  "id": "v8-P02-Q03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.002
+ },
+ {
+  "id": "v8-P02-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 82.261
+ },
+ {
+  "id": "v8-P02-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 28.097
+ },
+ {
+  "id": "v8-P02-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 31.824
+ },
+ {
+  "id": "v8-P02-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 23.972
+ },
+ {
+  "id": "v8-P03-Q01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 36.045
+ },
+ {
+  "id": "v8-P03-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 10.718
+ },
+ {
+  "id": "v8-P03-Q03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 51.522
+ },
+ {
+  "id": "v8-P03-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 19.598
+ },
+ {
+  "id": "v8-P03-Q05",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 85.381
+ },
+ {
+  "id": "v8-P03-Q06",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 6.766
+ },
+ {
+  "id": "v8-P03-Q07",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 114.838
+ },
+ {
+  "id": "v8-P04-Q01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 17.621
+ },
+ {
+  "id": "v8-P04-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 57.081
+ },
+ {
+  "id": "v8-P04-Q03",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 12.322
+ },
+ {
+  "id": "v8-P04-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 46.332
+ },
+ {
+  "id": "v8-P04-Q05",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 5.652
+ },
+ {
+  "id": "v8-P04-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 54.352
+ },
+ {
+  "id": "v8-P04-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 6.83
+ },
+ {
+  "id": "v8-P05-Q01",
+  "answered": true,
+  "outcome": "wrong",
+  "substitution": false,
+  "output": "{\n  \"A\u00e7u\": 1,\n  \"Ad Diwaniyah\": 1,\n  \"Adelaide\": 7,\n  \"Agra\": 1,\n  \"Al Amarah\": 1,\n  \"Algiers\": 1,\n  \"Aligarh\": 1,\n  \"Alexandria\": 1,\n  \"Al Hasa\": 0,\n  \"Allentown\": 0,\n  \"Allahabad\": 1,\n  \"Almaty\": 0,\n  \"Almere\": 0,\n  \"Alsfeld\": 0,\n  \"Alvorada\": 0,\n  \"Amarillo\": 0,\n  \"Amersfoort\": 0,\n  \"Americana\": 1,\n  \"Amite\": 0,\n  \"Amsterdam\": 1,\n  \"Amravati\": 1,\n  \"Anaheim\": 2,\n  \"Angers\": 1,\n  \"Anqing\": 1,\n  ",
+  "exec_error": null,
+  "seconds": 54.689
+ },
+ {
+  "id": "v8-P05-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.813
+ },
+ {
+  "id": "v8-P05-Q03",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 61.154
+ },
+ {
+  "id": "v8-P05-Q04",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 4.209
+ },
+ {
+  "id": "v8-P05-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 52.731
+ },
+ {
+  "id": "v8-P05-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 1.933
+ },
+ {
+  "id": "v8-P05-Q07",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 65.372
+ },
+ {
+  "id": "v8-P06-Q01",
+  "answered": false,
+  "outcome": "false refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 3.172
+ },
+ {
+  "id": "v8-P06-Q02",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 56.962
+ },
+ {
+  "id": "v8-P06-Q03",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 6.904
+ },
+ {
+  "id": "v8-P06-Q04",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 47.583
+ },
+ {
+  "id": "v8-P06-Q05",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 6.947
+ },
+ {
+  "id": "v8-P06-Q06",
+  "answered": false,
+  "outcome": "valid refusal",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 51.806
+ },
+ {
+  "id": "v8-P06-Q07",
+  "answered": false,
+  "outcome": "ambiguous (excluded)",
+  "substitution": false,
+  "output": "CANNOT_ANSWER",
+  "exec_error": null,
+  "seconds": 7.148
+ }
+]
