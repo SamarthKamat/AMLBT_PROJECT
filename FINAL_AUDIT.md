@@ -1,6 +1,6 @@
 # UDI 2.0 — final audit record
 
-The complete, current audit (including v7) is `submission/UDI2_Research_Audit.md`; this file keeps the v4–v6 record.
+The complete, current audit (including v7 and v8) is `submission/UDI2_Research_Audit.md`; this file keeps the v4–v6 record.
 
 Date of this record: 2026-11-30 (UTC). Branch: `claude/eager-wozniak-wjjtzk`. The commit that contains this file is the
 audited final version (see `git log -1`).
@@ -69,6 +69,6 @@ API failures are classified "not run" and excluded from every denominator; the f
 
 ## 6. What remains outside this record
 
-* Questions written by independent users (classmates or managers) — not collected.
+* Questions written by independent users: see v8 (six participants) in `submission/UDI2_Research_Audit.md`.
 * A study of manager productivity — not performed.
-* Merging into `main` — to be done by the authors.
+* Merging into `main` — done (2026-11-30).

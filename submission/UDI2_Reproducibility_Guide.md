@@ -40,7 +40,7 @@ cd backend && .venv/bin/python -m pytest -q --junitxml=../evaluation/results/pyt
 
 ## 5. LLM settings (only for Gemini systems)
 
-Set in `backend/.env` or the shell: `GEMINI_API_KEY=<key>`, `GEMINI_MODEL=gemini-3.1-flash-lite` (v4) or `gemini-3.5-flash-lite` (v3, v5–v7),
+Set in `backend/.env` or the shell: `GEMINI_API_KEY=<key>`, `GEMINI_MODEL=gemini-3.1-flash-lite` (v4) or `gemini-3.5-flash-lite` (v3, v5–v8),
 `GEMINI_TRANSPORT=openai`, `GEMINI_NARRATION=off`. Ablation switches: `UDI_GROUNDING=off`, `UDI_PIPELINE=off`.
 Free-tier quotas reset daily; failed calls are cached as errors and retried on the next run, never scored.
 
@@ -53,13 +53,14 @@ $PY evaluation/run_v4.py --system udi-local          # v4; also udi-gemini, code
 $PY evaluation/run_v5.py --system udi-gemini         # v5; UDI_PIPELINE=off ... --tag udi-gemini-nopipe
 $PY evaluation/run_v6.py --system udi-gemini         # v6
 $PY evaluation/run_v7.py --system udi-gemini         # v7; UDI_GROUNDING=off ... --tag udi-gemini-nogrounding
+UDI_EVAL_SET=v8 $PY evaluation/run_v7.py --system udi-gemini   # v8 participant questions (same options; --summary for the table)
 $PY evaluation/audit.py                              # recomputes every statistic → results/audit.json, per_question_all.csv
 $PY evaluation/quality_precision.py                  # quality checks: false alarms, subtle defects
 $PY evaluation/run_real_datasets.py                  # models, robustness, forecasting
 $PY evaluation/make_paper_figures.py                 # figures
 ```
 
-Gold answers: `evaluation/external/build_v4.py` … `build_v7.py` (pandas, independent of the systems).
+Gold answers: `evaluation/external/build_v4.py` … `build_v8.py` (pandas, independent of the systems).
 
 ## 7. Paper
 
