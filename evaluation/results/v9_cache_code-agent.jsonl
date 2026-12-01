@@ -117,3 +117,13 @@
 {"id": "v9-rfm9-18", "reply": "```python\nanswer = df.nsmallest(4, 'Quantity')['StockCode'].tolist()\n```", "seconds": 0.718, "model": "gemini-3.5-flash-lite"}
 {"id": "v9-rfm9-19", "reply": "```python\nanswer = df['Quantity'].value_counts().head(6).index.tolist()\n```", "seconds": 0.699, "model": "gemini-3.5-flash-lite"}
 {"id": "v9-rfm9-20", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v9-rfm9-02", "reply": "```python\nanswer = bool((df['UnitPrice'] > 0).all())\n```", "seconds": 0.722, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-05", "reply": "```python\nanswer = df['StockCode'].nunique()\n```", "seconds": 0.677, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-06", "reply": "```python\nanswer = df['UnitPrice'].mean()\n```", "seconds": 0.557, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-09", "reply": "```python\nanswer = df['Country'].mode()[0]\n```", "seconds": 0.559, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-13", "reply": "```python\nanswer = df.groupby('Description')['Quantity'].sum().nlargest(3).index.tolist()\n```", "seconds": 0.597, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-14", "reply": "```python\nanswer = df.sort_values(by='Quantity', ascending=True)['Description'].head(2).tolist()\n```", "seconds": 0.74, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-15", "reply": "```python\nanswer = df['Country'].value_counts().head(4).index.tolist()\n```", "seconds": 0.547, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-16", "reply": "```python\nanswer = df['Country'].value_counts().nsmallest(3).index.tolist()\n```", "seconds": 0.526, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-17", "reply": "```python\nanswer = df.nlargest(5, 'Quantity')['InvoiceNo'].tolist()\n```", "seconds": 0.524, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-rfm9-20", "reply": "```python\nanswer = df['Quantity'].value_counts().nsmallest(3).index.tolist()\n```", "seconds": 35.371, "model": "gemini-3.5-flash-lite"}

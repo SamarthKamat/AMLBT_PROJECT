@@ -1,25 +1,116 @@
 {
   "systems": {
     "code-agent": {
-      "n": 109,
-      "correct": 83,
+      "n": 119,
+      "correct": 91,
       "ci95": [
-        0.6734,
-        0.8317
+        0.681,
+        0.8319
       ],
-      "wrong": 21,
+      "wrong": 23,
       "declined": 3,
       "execution_failures": 2,
-      "not_run": 10,
+      "not_run": 0,
       "by_type": {
-        "boolean": "19/23",
-        "category": "17/23",
-        "list[category]": "17/20",
-        "list[number]": "12/22",
-        "number": "18/21"
+        "boolean": "20/24",
+        "category": "18/24",
+        "list[category]": "20/24",
+        "list[number]": "13/24",
+        "number": "20/23"
       },
-      "latency_median_s": 0.686
+      "latency_median_s": 0.68
+    },
+    "udi-after-grounding": {
+      "n": 119,
+      "correct": 66,
+      "ci95": [
+        0.465,
+        0.6408
+      ],
+      "wrong": 27,
+      "declined": 26,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "18/24",
+        "category": "8/24",
+        "list[category]": "16/24",
+        "list[number]": "9/24",
+        "number": "15/23"
+      },
+      "latency_median_s": 1.753
+    },
+    "udi-after": {
+      "n": 119,
+      "correct": 85,
+      "ci95": [
+        0.6274,
+        0.7878
+      ],
+      "wrong": 30,
+      "declined": 4,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "21/24",
+        "category": "11/24",
+        "list[category]": "20/24",
+        "list[number]": "14/24",
+        "number": "19/23"
+      },
+      "latency_median_s": 1.759
+    },
+    "udi-before": {
+      "n": 119,
+      "correct": 85,
+      "ci95": [
+        0.6274,
+        0.7878
+      ],
+      "wrong": 30,
+      "declined": 4,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "22/24",
+        "category": "11/24",
+        "list[category]": "20/24",
+        "list[number]": "13/24",
+        "number": "19/23"
+      },
+      "latency_median_s": 1.716
     }
   },
-  "pairs": {}
+  "pairs": {
+    "code-agent vs udi-after": {
+      "first_only": 10,
+      "second_only": 4,
+      "p": 0.1795654296875
+    },
+    "code-agent vs udi-after-grounding": {
+      "first_only": 29,
+      "second_only": 4,
+      "p": 1.0928604751825333e-05
+    },
+    "code-agent vs udi-before": {
+      "first_only": 11,
+      "second_only": 5,
+      "p": 0.210113525390625
+    },
+    "udi-after vs udi-after-grounding": {
+      "first_only": 20,
+      "second_only": 1,
+      "p": 2.09808349609375e-05
+    },
+    "udi-after vs udi-before": {
+      "first_only": 2,
+      "second_only": 2,
+      "p": 1.0
+    },
+    "udi-after-grounding vs udi-before": {
+      "first_only": 1,
+      "second_only": 20,
+      "p": 2.09808349609375e-05
+    }
+  }
 }

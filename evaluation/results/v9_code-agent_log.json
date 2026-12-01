@@ -801,10 +801,11 @@
  },
  {
   "id": "v9-rfm9-02",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "False",
+  "exec_error": null,
+  "seconds": 0.722
  },
  {
   "id": "v9-rfm9-03",
@@ -824,17 +825,19 @@
  },
  {
   "id": "v9-rfm9-05",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "4070",
+  "exec_error": null,
+  "seconds": 0.677
  },
  {
   "id": "v9-rfm9-06",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "4.611113626088514",
+  "exec_error": null,
+  "seconds": 0.557
  },
  {
   "id": "v9-rfm9-07",
@@ -854,10 +857,11 @@
  },
  {
   "id": "v9-rfm9-09",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "United Kingdom",
+  "exec_error": null,
+  "seconds": 0.559
  },
  {
   "id": "v9-rfm9-10",
@@ -885,38 +889,43 @@
  },
  {
   "id": "v9-rfm9-13",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "wrong",
+  "answered": true,
+  "output": "['WORLD WAR 2 GLIDERS ASSTD DESIGNS', 'JUMBO BAG RED RETROSPOT', 'ASSORTED COLOUR BIRD ORNAMENT']",
+  "exec_error": null,
+  "seconds": 0.597
  },
  {
   "id": "v9-rfm9-14",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "['PAPER CRAFT , LITTLE BIRDIE', 'MEDIUM CERAMIC TOP STORAGE JAR']",
+  "exec_error": null,
+  "seconds": 0.74
  },
  {
   "id": "v9-rfm9-15",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "['United Kingdom', 'Germany', 'France', 'EIRE']",
+  "exec_error": null,
+  "seconds": 0.547
  },
  {
   "id": "v9-rfm9-16",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "['Saudi Arabia', 'Bahrain', 'Czech Republic']",
+  "exec_error": null,
+  "seconds": 0.526
  },
  {
   "id": "v9-rfm9-17",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "correct",
+  "answered": true,
+  "output": "[581483.0, 541431.0, 578841.0, 542504.0, 573008.0]",
+  "exec_error": null,
+  "seconds": 0.524
  },
  {
   "id": "v9-rfm9-18",
@@ -936,9 +945,10 @@
  },
  {
   "id": "v9-rfm9-20",
-  "outcome": "not run (API error)",
-  "answered": null,
-  "output": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head ",
-  "seconds": null
+  "outcome": "wrong",
+  "answered": true,
+  "output": "[-80995, -244, -132]",
+  "exec_error": null,
+  "seconds": 35.371
  }
 ]

@@ -41,3 +41,8 @@ failures logged on v4, v5 and v8) change UDI's accuracy on unseen questions.
   were stopped; as with v6, they are set aside (not reported) and each UDI configuration is rerun in full after the daily
   reset, now with a per-question results file (`results/v9_partial_<system>.jsonl`) so a quota stop can resume. The code
   agent caches every reply; its 10 failed calls are retried after the reset and never scored.
+* 2026-12-01, attempt 2 (commit 84a2b3b; key from a different Google project, same model and settings): udi-before,
+  udi-after, udi-after-grounding and the code agent (its 10 failed calls retried) completed all 119 questions with no failed
+  call. The plain LLM, whose prompts carry up to 400k characters of table, ran at about one question per four minutes under
+  the per-minute token limit; it was stopped after a few questions and is reported as not completed (its partial reply cache
+  is kept, not scored).

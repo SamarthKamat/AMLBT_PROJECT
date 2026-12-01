@@ -207,15 +207,46 @@ def v7(SET="v7"):
     return {"systems": res, "pairs": pairs, "questions_file_sha256": sha(ROOT / f"evaluation/benchmark_questions_{SET}.jsonl")}, per_q
 
 
+
+def v9():
+    items = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "evaluation/benchmark_questions_v9.jsonl", encoding="utf-8")}
+    logs = {p.name[3:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob("v9_*_log.json"))}
+    res, per_q = {}, []
+    for s, rs in logs.items():
+        run = [r for r in rs.values() if r["outcome"] != "not run (API error)"]
+        k = sum(r["outcome"] == "correct" for r in run)
+        res[s] = {"n": len(run), "correct": k, "ci95": wilson(k, len(run)), "wrong": sum(r["outcome"] == "wrong" for r in run),
+                  "declined": sum(r["outcome"] == "declined" for r in run), "execution_failures": sum(r["outcome"] == "execution failure" for r in run),
+                  "not_run": len(rs) - len(run)}
+        for r in rs.values():
+            it = items[r["id"]]
+            per_q.append({"set": "v9", "question_id": r["id"], "dataset": it["databench_table"], "question": it["q"], "provenance": it["provenance"],
+                          "question_class": it["answer_type"], "gold_columns": it["columns_used"], "gold_answer": str(it["answer"])[:200], "system": s,
+                          "model": "gemini-3.5-flash-lite (temperature 0)", "raw_output": str(r.get("output", ""))[:300], "status": r.get("status", ""),
+                          "outcome": r["outcome"], "failure_category": "" if r["outcome"] == "correct" else r["outcome"] + (f" ({r.get('operation')})" if r.get("operation") else ""),
+                          "latency_s": r.get("seconds", ""), "latency_method": "wall clock per question incl. rate-limit waits"})
+    names = sorted(logs)
+    pairs = {}
+    for a in names:
+        for b in names:
+            if a < b:
+                oka = {i: r["outcome"] == "correct" for i, r in logs[a].items() if r["outcome"] != "not run (API error)"}
+                okb = {i: r["outcome"] == "correct" for i, r in logs[b].items() if r["outcome"] != "not run (API error)"}
+                common = set(oka) & set(okb)
+                pairs[f"{a} vs {b}"] = mcnemar({i: oka[i] for i in common}, {i: okb[i] for i in common})
+    return {"systems": res, "pairs": pairs, "excluded_before_run": ["v9-employee9-08"],
+            "questions_file_sha256": sha(ROOT / "evaluation/benchmark_questions_v9.jsonl")}, per_q
+
 def main():
     a4, q4 = v4()
     a5, q5 = v5()
     a6, q6 = v6()
     a7, q7 = v7()
     a8, q8 = v7("v8")
-    audit = {"v4": a4, "v5": a5, "v6": a6, "v7": a7, "v8": a8}
+    a9, q9 = v9()
+    audit = {"v4": a4, "v5": a5, "v6": a6, "v7": a7, "v8": a8, "v9": a9}
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2))
-    rows = q4 + q5 + q6 + q7 + q8
+    rows = q4 + q5 + q6 + q7 + q8 + q9
     with open(OUT / "per_question_all.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
@@ -242,6 +273,11 @@ def main():
         print(f"  {s:24s} answerable {v['answerable']['correct']}/{v['answerable']['n']} {v['answerable']['ci95']} wrong {v['answerable']['wrong']} "
               f"false-refusal {v['answerable']['false_refusals']} exec-fail {v['answerable']['execution_failures']} | near misses {v['near_miss']['refused']}/{v['near_miss']['n']}"
               f" | refusal precision {v['refusal_precision']} | substitutions {v['column_substitutions']} | not run {v['not_run']}")
+    print("v9")
+    for s_, v in a9["systems"].items():
+        print(f"  {s_:24s} {v['correct']}/{v['n']} {v['ci95']} wrong {v['wrong']} declined {v['declined']} exec-fail {v['execution_failures']} not run {v['not_run']}")
+    for k, v in a9["pairs"].items():
+        print(f"  {k:44s} {v}")
     print(len(rows), "per-question rows")
 
 
