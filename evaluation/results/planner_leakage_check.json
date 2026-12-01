@@ -1,0 +1,12 @@
+{
+  "n_examples": 1658,
+  "n_templates": 287,
+  "random_5fold": {
+    "accuracy": 0.9608,
+    "macro_f1": 0.9564
+  },
+  "template_held_out_5fold": {
+    "accuracy": 0.7358,
+    "macro_f1": 0.7376
+  }
+}
