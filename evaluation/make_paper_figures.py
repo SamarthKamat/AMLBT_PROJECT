@@ -42,8 +42,8 @@ COL, PAGE = 3.5, 7.16
 # one palette for the whole paper
 NAVY, TEAL, AMBER, RED, GREY, SKY, PLUM = "#1f3b73", "#2a9d8f", "#e9a23b", "#d1495b", "#9aa3ad", "#5b8fd6", "#7b4fa0"
 plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 7, "axes.titlesize": 7.5, "axes.titleweight": "bold",
-    "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.2, "axes.spines.top": False,
+    "font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 8.4, "axes.titlesize": 9.0, "axes.titleweight": "bold",
+    "axes.labelsize": 8.4, "xtick.labelsize": 7.8, "ytick.labelsize": 7.8, "legend.fontsize": 7.4, "axes.spines.top": False,
     "axes.spines.right": False, "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True,
     "axes.edgecolor": "#555555", "axes.linewidth": 0.7, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
     "legend.frameon": False, "savefig.bbox": "tight", "savefig.pad_inches": 0.02, "pdf.fonttype": 42,
@@ -77,12 +77,12 @@ def example_figure():
     vals = [x["Total of Sales"] / 1000 for x in rows]
     bars = a.barh([x["Country"] for x in rows], vals, color=[NAVY] * (len(rows) - 1) + [AMBER], height=0.66)
     for b_, v in zip(bars, vals):
-        a.text(v + 2, b_.get_y() + b_.get_height() / 2, f"{v:.0f}k", va="center", fontsize=6.2)
+        a.text(v + 2, b_.get_y() + b_.get_height() / 2, f"{v:.0f}k", va="center", fontsize=7.4)
     a.set_xlim(0, max(vals) * 1.16)
     a.grid(axis="y", visible=False)
     a.set_xlabel("total sales (thousands)")
     _panel_label(a, "(a) “Which country generated the most sales?”")
-    a.text(0.98, 0.04, "compare_groups · 93 countries\nKruskal–Wallis p < 10⁻⁶⁹", transform=a.transAxes, ha="right", va="bottom", fontsize=6,
+    a.text(0.98, 0.04, "compare_groups · 93 countries\nKruskal–Wallis p < 10⁻⁶⁹", transform=a.transAxes, ha="right", va="bottom", fontsize=7.2,
            color="#444", bbox=dict(boxstyle="round,pad=0.3", fc="#f6f6f6", ec="#dddddd", lw=0.5))
     b = fig.add_subplot(gs[1])
     hm = rel["charts"][0]
@@ -102,13 +102,13 @@ def example_figure():
         for j in range(i + 1):
             v = M[i, j]
             if not np.isnan(v):
-                b.text(j, i, f"{v:.2f}".replace("0.", ".").replace("-.", "−."), ha="center", va="center", fontsize=5.6,
+                b.text(j, i, f"{v:.2f}".replace("0.", ".").replace("-.", "−."), ha="center", va="center", fontsize=6.7,
                        color="white" if abs(v) > 0.6 else "#222")
     for s in b.spines.values():
         s.set_visible(False)
     cb = fig.colorbar(im, ax=b, fraction=0.045, pad=0.02)
     cb.ax.tick_params(labelsize=6)
-    cb.set_label("signed r  /  η, Cramér's V", fontsize=6.2)
+    cb.set_label("signed r  /  η, Cramér's V", fontsize=7.4)
     _panel_label(b, "(b) Column relationship map (describe_relationships)")
     fig.savefig(OUT / "fig_example.pdf")
     plt.close(fig)
@@ -136,21 +136,21 @@ def ops_figure():
     ax.hlines(y, 0, acc, color=cols, lw=2.2)
     ax.plot(acc, y, "o", color=NAVY, ms=3.0)
     ax.set_yticks(y)
-    ax.set_yticklabels([o.replace("_", " ") for o in ops], fontsize=6.3)
+    ax.set_yticklabels([o.replace("_", " ") for o in ops], fontsize=7.6)
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 50, 100])
     ax.xaxis.set_major_formatter(mtick.PercentFormatter())
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("intent accuracy (n = 203)", fontsize=6.5)
+    ax.set_xlabel("intent accuracy (n = 203)", fontsize=7.8)
     ax.set_ylim(-0.7, len(ops) - 0.3)
     tr = ax.get_yaxis_transform()
     for i, o in enumerate(ops):
         t = med[i]
         ts = "\u2013" if np.isnan(t) else (f"{t * 1000:.0f} ms" if t < 1 else f"{t:.1f} s")
-        ax.text(1.04, i, f"{by[o]['ok']}/{by[o]['n']}", va="center", fontsize=6.1, transform=tr)
-        ax.text(1.30, i, ts, va="center", fontsize=6.1, color=PLUM, transform=tr)
-    ax.text(1.04, 1.02, "correct", fontsize=6.1, fontweight="bold", transform=ax.transAxes)
-    ax.text(1.30, 1.02, "median time", fontsize=6.1, fontweight="bold", color=PLUM, transform=ax.transAxes)
+        ax.text(1.04, i, f"{by[o]['ok']}/{by[o]['n']}", va="center", fontsize=7.3, transform=tr)
+        ax.text(1.30, i, ts, va="center", fontsize=7.3, color=PLUM, transform=tr)
+    ax.text(1.04, 1.02, "correct", fontsize=7.3, fontweight="bold", transform=ax.transAxes)
+    ax.text(1.30, 1.02, "median time", fontsize=7.3, fontweight="bold", color=PLUM, transform=ax.transAxes)
     fig.savefig(OUT / "fig_ops.pdf", bbox_inches=None)
     plt.close(fig)
     return {o: {"n": by[o]["n"], "ok": by[o]["ok"], "median_s": med[i]} for i, o in enumerate(ops)}
@@ -191,7 +191,7 @@ def gallery_figure():
     a.set_ylim(0, 1.01)
     a.set_xlabel("false positive rate")
     a.set_ylabel("true positive rate")
-    a.legend(loc="lower right", bbox_to_anchor=(1.0, 0.02), title="AUC", title_fontsize=6.2, handlelength=1.4, borderaxespad=0.2)
+    a.legend(loc="lower right", bbox_to_anchor=(1.0, 0.02), title="AUC", title_fontsize=8.9, handlelength=1.4, borderaxespad=0.2)
     _panel_label(a, "(a) Hold-out ROC curves")
     # (b) SHAP
     b = ax[0, 1]
@@ -206,12 +206,12 @@ def gallery_figure():
     vals = [i["share_%"] for i in items]
     bars = b.barh([i["feature"] for i in items], vals, color=[kind(i["direction"]) for i in items], height=0.66)
     for br, v in zip(bars, vals):
-        b.text(v + 0.3, br.get_y() + br.get_height() / 2, f"{v:.1f}%", va="center", fontsize=6)
+        b.text(v + 0.3, br.get_y() + br.get_height() / 2, f"{v:.1f}%", va="center", fontsize=7.2)
     b.set_xlim(0, max(vals) * 2.2)
     b.grid(axis="y", visible=False)
     b.set_xlabel("share of mean |SHAP| (%)")
     b.legend(handles=[Patch(color=RED, label="raises risk"), Patch(color=SKY, label="lowers risk"), Patch(color=PLUM, label="categorical")],
-             loc="upper right", bbox_to_anchor=(1.0, 0.86), handlelength=1, title="higher value", title_fontsize=6)
+             loc="upper right", bbox_to_anchor=(1.0, 0.86), handlelength=1, title="higher value", title_fontsize=8.6)
     _panel_label(b, "(b) What drives attrition (IBM HR)")
     # (c) forecast
     c = ax[0, 2]
@@ -244,9 +244,9 @@ def gallery_figure():
     for y_, w in zip(yy, wf):
         end = max(w["start"], w["start"] + w["delta"]) / 1e3
         lab = f"{w['value'] / 1e3:.1f}k" if w["kind"] in ("base", "total") else f"{w['value'] / 1e3:+.1f}k"
-        d.text(end + xmax * 0.02, y_, lab, va="center", fontsize=5.8)
+        d.text(end + xmax * 0.02, y_, lab, va="center", fontsize=7.0)
     d.set_yticks(yy)
-    d.set_yticklabels([w["label"].replace("Asia Pacific", "APAC") for w in wf], fontsize=6)
+    d.set_yticklabels([w["label"].replace("Asia Pacific", "APAC") for w in wf], fontsize=7.2)
     d.grid(axis="y", visible=False)
     d.set_xlim(0, xmax * 1.3)
     d.set_xlabel("profit (thousands)")
@@ -266,7 +266,7 @@ def gallery_figure():
     for k, (lab, vals) in enumerate(series):
         e.bar(x + (k - 1.5) * w_, vals, w_ * 0.95, color=cols[k], label=lab)
     e.set_xticks(x)
-    e.set_xticklabels(["original", "corrupted", "cleaned"], fontsize=6)
+    e.set_xticklabels(["original", "corrupted", "cleaned"], fontsize=7.2)
     e.tick_params(axis="x", pad=2)
     e.set_ylim(0, 128)
     e.set_yticks([0, 25, 50, 75, 100])
@@ -284,13 +284,13 @@ def gallery_figure():
     g.barh(yy + 0.19, [agg[k]["recall_mean"] * 100 for k, _ in kinds], 0.36, color=TEAL, label="recall")
     g.barh(yy - 0.19, [(agg[k]["precision_mean"] or 0) * 100 for k, _ in kinds], 0.36, color=NAVY, label="precision")
     g.set_yticks(yy)
-    g.set_yticklabels([lab for _, lab in kinds], fontsize=6)
+    g.set_yticklabels([lab for _, lab in kinds], fontsize=7.2)
     g.set_xlim(0, 100)
     g.set_xticks([0, 25, 50, 75, 100])
     g.xaxis.set_major_formatter(mtick.PercentFormatter())
     g.tick_params(axis="x", labelsize=5.8)
     g.grid(axis="y", visible=False)
-    g.legend(loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=2, handlelength=1.0, fontsize=5.8, frameon=False)
+    g.legend(loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=2, handlelength=1.0, fontsize=7.0, frameon=False)
     _panel_label(g, "(f) Subtle defects: recall / precision")
     fig.tight_layout(pad=0.3, h_pad=1.0, w_pad=1.0)
     fig.savefig(OUT / "fig_gallery.pdf")
@@ -321,22 +321,22 @@ def v4_figure():
         for val, colr, name in ((ok, TEAL, "correct"), (wrong, RED, "answered wrongly"), (dec, GREY, "declined / asked")):
             a.barh(y, val, left=left, color=colr, height=0.62, label=name if y == ys[0] else None)
             if val >= 3:
-                a.text(left + val / 2, y, str(val), ha="center", va="center", fontsize=5.6, color="white")
+                a.text(left + val / 2, y, str(val), ha="center", va="center", fontsize=6.7, color="white")
             left += val
         nm = [r for r in rs if r["part"] == "nearmiss"]
         rate = 100 * sum(r["ok"] == "True" for r in nm) / max(1, len(nm))
         b.barh(y, rate, color=NAVY, height=0.62)
-        b.text(min(rate, 100) + 2, y, f"{rate:.0f}%" + ("*" if len(nm) < 72 else ""), va="center", fontsize=5.6)
+        b.text(min(rate, 100) + 2, y, f"{rate:.0f}%" + ("*" if len(nm) < 72 else ""), va="center", fontsize=6.7)
     a.set_yticks(ys)
-    a.set_yticklabels([lab for lab, _ in systems], fontsize=6)
+    a.set_yticklabels([lab for lab, _ in systems], fontsize=7.2)
     a.set_xlim(0, 41)
-    a.set_xlabel("DataBench answers (n = 41)\n", fontsize=6, linespacing=0.9)
+    a.set_xlabel("DataBench answers (n = 41)\n", fontsize=7.2, linespacing=0.9)
     a.grid(axis="y", visible=False)
-    a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.32), ncol=3, fontsize=5.6, frameon=False, handlelength=1, columnspacing=0.8)
+    a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.32), ncol=3, fontsize=6.7, frameon=False, handlelength=1, columnspacing=0.8)
     b.set_xlim(0, 125)
     b.set_xticks([0, 50, 100])
     b.xaxis.set_major_formatter(mtick.PercentFormatter())
-    b.set_xlabel("near misses\nrefused", fontsize=6, linespacing=0.9)
+    b.set_xlabel("near misses\nrefused", fontsize=7.2, linespacing=0.9)
     b.grid(axis="y", visible=False)
     for ax_ in (a, b):
         ax_.tick_params(axis="x", labelsize=5.8)
