@@ -1,0 +1,21 @@
+{"id": "v10-ecommerce10-01", "reply": "```python\nanswer = df['Clothing ID'].nunique() > 20\n```", "seconds": 1.053, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-02", "reply": "```python\nanswer = df['Age'].mean() > 50\n```", "seconds": 0.835, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-03", "reply": "```python\nanswer = df['Department Name'].nunique() == 1\n```", "seconds": 0.653, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-04", "reply": "```python\nanswer = bool((df['Recommended IND'] == 1).all())\n```", "seconds": 0.768, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-05", "reply": "```python\nanswer = df['Age'].mean()\n```", "seconds": 0.517, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-06", "reply": "```python\nanswer = df['Positive Feedback Count'].max()\n```", "seconds": 0.906, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-07", "reply": "```python\nanswer = int(df['Rating'].mode()[0])\n```", "seconds": 0.739, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-08", "reply": "```python\nanswer = df['Clothing ID'].nunique()\n```", "seconds": 0.546, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-09", "reply": "```python\nanswer = df['Department Name'].mode()[0]\n```", "seconds": 1.161, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-10", "reply": "```python\nanswer = df['Class Name'].mode()[0]\n```", "seconds": 0.896, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-11", "reply": "```python\nanswer = df['Division Name'].mode()[0]\n```", "seconds": 31.042, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-12", "reply": "```python\nanswer = int(df['Clothing ID'].mode()[0])\n```", "seconds": 1.208, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-13", "reply": "```python\nanswer = df['Department Name'].value_counts().head(6).index.tolist()\n```", "seconds": 0.853, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-14", "reply": "```python\nanswer = df['Class Name'].value_counts().head(2).index.tolist()\n```", "seconds": 0.708, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-15", "reply": "```python\nanswer = df['Division Name'].value_counts().head(2).index.tolist()\n```", "seconds": 0.663, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-16", "reply": "```python\nanswer = df['Rating'].value_counts().head(4).index.tolist()\n```", "seconds": 0.714, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-17", "reply": "```python\nanswer = df['Age'].value_counts().head(5).index.tolist()\n```", "seconds": 0.736, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-18", "reply": "```python\nanswer = df['Positive Feedback Count'].value_counts().nlargest(6).index.tolist()\n```", "seconds": 0.584, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-19", "reply": "```python\nanswer = df['Recommended IND'].value_counts().head(4).index.tolist()\n```", "seconds": 0.724, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-ecommerce10-20", "reply": "```python\nanswer = df['Clothing ID'].value_counts().head(2).index.tolist()\n```", "seconds": 0.683, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-professionals10-01", "reply": "```python\nanswer = df['Geographies'].mode()[0] == 'USA'\n```", "seconds": 49.77, "model": "gemini-3.5-flash-lite"}
