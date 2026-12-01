@@ -1,0 +1,1 @@
+{"id": "v10-ecommerce10-01", "outcome": "correct", "status": "answer", "answered": true, "operation": "query_pipeline", "candidates": ["True"], "output": "Answer: yes. Steps: group by Clothing ID and take the count of rows \u2192 1,206 row(s); reduce to the count; test whether the value gt 20.", "seconds": 2.338}

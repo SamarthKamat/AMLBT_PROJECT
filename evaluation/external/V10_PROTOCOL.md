@@ -23,3 +23,9 @@ Test, on questions no earlier set used, whether the second round of fixes, desig
 ## Scoring
 Identical to v9 (`run_v4.match`; UDI candidates from `run_v4.udi_headline`). Primary metric: correct of 99 with Wilson 95%
 CI; exact McNemar tests udi-after vs udi-before and udi-after vs code-agent. API failures retried, never scored.
+
+## Run record
+* 2026-12-01 05:10 UTC: udi-before (worktree at b69e1a8), udi-after (a01d497) and code-agent started. The Gemini daily limit
+  stopped them after 17 / 14 / 47 questions; every finished answer was saved and failed calls were never scored.
+* 2026-12-01 09:20 UTC (after the reset): the runs resumed from the saved answers and completed all 99 questions with no
+  failed call. udi-after-grounding started afterwards.

@@ -121,3 +121,31 @@
 {"id": "v10-deli10-05", "reply": "```python\nanswer = len(df)\n```", "seconds": 0.636, "model": "gemini-3.5-flash-lite"}
 {"id": "v10-deli10-06", "reply": "```python\nanswer = df['Income'].mean()\n```", "seconds": 0.835, "model": "gemini-3.5-flash-lite"}
 {"id": "v10-deli10-07", "reply": "```python\nanswer = int(df['NumWebPurchases'].max())\n```", "seconds": 52.292, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-08", "reply": "```python\nanswer = int(df['Recency'].min())\n```", "seconds": 0.671, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-09", "reply": "```python\nanswer = df['Education'].mode()[0]\n```", "seconds": 0.533, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-10", "reply": "```python\nanswer = df['Marital_Status'].mode()[0]\n```", "seconds": 0.764, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-11", "reply": "```python\nanswer = df.loc[df['Income'].idxmax(), 'ID']\n```", "seconds": 10.675, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-12", "reply": "```python\nanswer = df.loc[df['Recency'].idxmin(), 'ID']\n```", "seconds": 0.506, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-13", "reply": "```python\nanswer = df.nlargest(3, 'Income')['ID'].tolist()\n```", "seconds": 46.923, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-15", "reply": "```python\nanswer = df['Marital_Status'].value_counts().head(3).index.tolist()\n```", "seconds": 0.772, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-16", "reply": "```python\nanswer = df.nlargest(4, 'NumWebPurchases')['ID'].tolist()\n```", "seconds": 0.595, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-18", "reply": "```python\nanswer = df['Recency'].value_counts().nlargest(2).index.tolist()\n```", "seconds": 0.692, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-19", "reply": "```python\nanswer = df['Income'].dropna().drop_duplicates().nsmallest(3).tolist()\n```", "seconds": 0.536, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-20", "reply": "```python\nanswer = df['Recency'].drop_duplicates().nsmallest(2).tolist()\n```", "seconds": 0.773, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-01", "reply": "```python\nanswer = (df['retweet_count'] > 10).any()\n```", "seconds": 0.793, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-02", "reply": "```python\nanswer = ((df['airline'] == 'United') & (df['airline_sentiment'] == 'negative')).any()\n```", "seconds": 0.769, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-03", "reply": "```python\nanswer = (df['negativereason'] == 'Late Flight').any()\n```", "seconds": 0.559, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-04", "reply": "```python\nanswer = ((df['user_timezone'] == 'Eastern Time (US & Canada)') & (df['airline_sentiment'] == 'positive')).any()\n```", "seconds": 53.686, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-05", "reply": "```python\nanswer = df['user_timezone'].nunique()\n```", "seconds": 0.829, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-06", "reply": "```python\nanswer = df['airline_sentiment_confidence'].mean()\n```", "seconds": 0.916, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-07", "reply": "```python\nanswer = int(df['retweet_count'].max())\n```", "seconds": 0.647, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-08", "reply": "```python\nanswer = int((df['airline'] == 'Virgin America').sum())\n```", "seconds": 0.58, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-10", "reply": "```python\nanswer = df[df['airline'] == 'American']['negativereason'].mode()[0]\n```", "seconds": 0.576, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-11", "reply": "```python\nanswer = df.loc[df['airline_sentiment_confidence'].idxmax(), 'user_timezone']\n```", "seconds": 0.602, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-12", "reply": "```python\nanswer = df[df['airline_sentiment'] == 'negative']['airline'].value_counts().index[0]\n```", "seconds": 0.962, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-13", "reply": "```python\nanswer = df.groupby('airline')['airline_sentiment_confidence'].mean().nlargest(3).index.tolist()\n```", "seconds": 0.712, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-15", "reply": "```python\nanswer = df['user_timezone'].value_counts().nlargest(5).index.tolist()\n```", "seconds": 0.825, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-16", "reply": "```python\nanswer = df['airline'].value_counts().nsmallest(2).index.tolist()\n```", "seconds": 0.753, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-17", "reply": "```python\nanswer = df.nlargest(4, 'airline_sentiment_confidence')['tweet_id'].tolist()\n```", "seconds": 0.663, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-19", "reply": "```python\nanswer = df.nsmallest(5, 'airline_sentiment_confidence')['tweet_id'].tolist()\n```", "seconds": 0.668, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-airline10-20", "reply": "```python\nanswer = df.nlargest(6, 'retweet_count')['airline_sentiment_confidence'].tolist()\n```", "seconds": 51.211, "model": "gemini-3.5-flash-lite"}
