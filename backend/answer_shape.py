@@ -38,8 +38,41 @@ def _int(tok: str) -> Optional[int]:
     return v if 1 <= v <= 100 else None
 
 
+_MODE = re.compile(r"\b(most (?:common|frequent|popular|usual|prevalent)|mode)\b", re.I)
+_SPLIT = re.compile(r"\b(?:with|who|whose|that|which has|has|had|having|where|among)\b", re.I)
+_STOP = set("what which who is are was were the a an of for in on by to do does did list name give report show identify enumerate provide "
+            "mention top bottom highest lowest largest smallest most least first last value values".split())
+
+
+def _toks(text: str) -> set:
+    out = set()
+    spaced = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(text)).replace("_", " ")   # customerID -> customer ID
+    for t in re.findall(r"[a-z][a-z0-9]*", spaced.lower()):
+        if t in _STOP or len(t) < 3:
+            continue
+        out.add(t[:-1] if t.endswith("s") and not t.endswith("ss") and len(t) > 3 else t)
+    return out
+
+
+def asked_column(question: str, columns: List[str], exclude: List[str]) -> Optional[str]:
+    """The column whose name the question asks for, read from the words before 'with/who/that/has ...'
+    ("the payment method of the purchase with the highest total" -> Payment)."""
+    head = _SPLIT.split(question, maxsplit=1)[0]
+    want = _toks(head)
+    first = _toks(re.split(r"\bof\b", head, maxsplit=1)[0]) if re.search(r"\bof\b", head) else set()   # "the gender of the customer"
+    best, score = None, 0
+    for c in columns:
+        if c in exclude or c == "row":
+            continue
+        ct = _toks(c)
+        sc = len(want & ct) + len(first & ct)
+        if sc > score or (sc == score and sc and best is not None and len(ct) < len(_toks(best))):
+            best, score = c, sc
+    return best if score else None
+
+
 def detect(question: str) -> Dict[str, Any]:
-    """{'shape': 'boolean'|'list'|None, 'n': int|None, 'bottom': bool, 'exists': bool}."""
+    """{'shape': 'boolean'|'list'|'mode'|None, 'n': int|None, 'bottom': bool, 'exists': bool}."""
     q = question.strip()
     if _BOOL.match(q) and not re.match(r"^\s*can you\b", q, re.I):
         return {"shape": "boolean", "n": None, "bottom": False, "exists": bool(_EXIST.search(q))}
@@ -50,6 +83,10 @@ def detect(question: str) -> Dict[str, Any]:
                 n = _int(nums[0])
                 if n and n > 1:
                     return {"shape": "list", "n": n, "bottom": bool(_BOTTOM.search(q)), "exists": False}
+    if _MODE.search(q):
+        return {"shape": "mode", "n": None, "bottom": False, "exists": False}
+    if re.match(r"^\s*(which|what|who)\b", q, re.I) and re.search(r"\b(highest|lowest|largest|smallest|biggest|most|least|maximum|minimum|oldest|youngest|longest|shortest|first|last)\b", q, re.I):
+        return {"shape": "record", "n": None, "bottom": bool(_BOTTOM.search(q)), "exists": False}
     return {"shape": None, "n": None, "bottom": False, "exists": False}
 
 
@@ -89,8 +126,24 @@ def compose(question: str, shape: Dict[str, Any], operation: str, result: Dict[s
         if operation == "query_records":
             tgt = plan.get("target_column")
             rows = result.get("table") or []
-            if tgt and len(rows) >= n and all(tgt in r for r in rows[:n]):
-                return {"answer": [r[tgt] for r in rows[:n]], "note": f"'{tgt}' of the first {n} verified records in the requested order."}
+            col = asked_column(question, list(rows[0].keys()), [tgt] if tgt else []) if rows else None
+            col = col or tgt
+            if col and len(rows) >= n and all(col in r for r in rows[:n]):
+                return {"answer": [r[col] for r in rows[:n]], "note": f"'{col}' of the first {n} verified records in the requested order."}
+        return None
+    if kind == "mode":
+        if "Most common" in m:
+            return {"answer": m["Most common"], "note": "the most common value in the verified distribution."}
+        if operation == "compare_groups" and m.get("Top group") is not None:
+            return {"answer": m["Top group"], "note": "the top group of the verified ranking."}
+        return None
+    if kind == "record":
+        rows = result.get("table") or []
+        if operation == "query_records" and rows:
+            tgt = plan.get("target_column")
+            col = asked_column(question, list(rows[0].keys()), [tgt] if tgt else [])
+            if col:
+                return {"answer": rows[0][col], "note": f"'{col}' of the top verified record."}
         return None
     # boolean
     if operation == "query_records" and shape.get("exists") and "Matching records" in m:

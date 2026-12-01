@@ -11,8 +11,9 @@ def test_detect_lists_and_booleans():
     assert A.detect("Which 2 regions had the fewest orders?") == {"shape": "list", "n": 2, "bottom": True, "exists": False}
     assert A.detect("Were there any orders above 500?") == {"shape": "boolean", "n": None, "bottom": False, "exists": True}
     assert A.detect("Is the average age above 30?")["shape"] == "boolean"
-    for q in ("Which country sells most?", "What is the average fare?", "How many orders were returned?", "Can you show sales by region?"):
+    for q in ("What is the average fare?", "How many orders were returned?", "Can you show sales by region?"):
         assert A.detect(q)["shape"] is None
+    assert A.detect("Which country sells most?")["shape"] not in ("list", "boolean")
 
 
 def test_compose_list_from_ranking_both_directions():
@@ -49,3 +50,29 @@ def test_pipeline_reduce_on_table_reads_label_column_and_count_alias():
     steps = validate_steps([{"step": "groupby", "by": ["flag"], "agg": "count"}, {"step": "filter", "column": "count", "operator": "gt", "value": 1},
                             {"step": "reduce", "agg": "count"}], df, lambda n: n)
     assert run_steps(steps, df)[0] == 2
+
+
+def test_mode_and_record_answers_read_off_verified_results():
+    q = "What's the most common payment method?"
+    assert A.detect(q)["shape"] == "mode"
+    assert A.compose(q, A.detect(q), "get_summary", {"metrics": {"Records": 7043, "Most common": "Electronic check"}}, {})["answer"] == "Electronic check"
+    q = "Which customer has the highest total charge?"
+    rows = [{"row": 5, "TotalCharges": 8684.8, "customerID": "2889-FPWRM", "gender": "Male"}]
+    assert A.compose(q, A.detect(q), "query_records", {"metrics": {"Matching records": 7032}, "table": rows}, {"target_column": "TotalCharges"})["answer"] == "2889-FPWRM"
+    q = "What is the gender of the customer with the highest total charge?"
+    assert A.compose(q, A.detect(q), "query_records", {"metrics": {}, "table": rows}, {"target_column": "TotalCharges"})["answer"] == "Male"
+
+
+def test_grounding_abbreviations_generic_totals_and_people_nouns():
+    import grounding
+    from data_profiler import profile_dataframe
+    df = pd.DataFrame({"CLIENTNUM": range(50), "Total_Trans_Amt": range(50), "Total_Revolving_Bal": range(50),
+                       "Gender": ["M", "F"] * 25})
+    v = grounding.Vocabulary(df, profile_dataframe(df))
+    assert v.owners("transaction") and v.owners("balance")
+    df2 = pd.DataFrame({"Invoice ID": [f"I{i}" for i in range(40)], "Total": [float(i % 13) + 0.5 for i in range(40)], "Branch": ["A", "B"] * 20})
+    v2 = grounding.Vocabulary(df2, profile_dataframe(df2))
+    assert grounding._grounded(["total", "cost"], v2)[0]
+    assert not v2.is_row_entity("employee")            # a sales table keyed by invoice: employees are not its rows
+    df3 = pd.DataFrame({"satisfaction_level": [0.1 * (i % 10) for i in range(40)], "Department": ["sales", "it"] * 20})
+    assert grounding.Vocabulary(df3, profile_dataframe(df3)).is_row_entity("employees")

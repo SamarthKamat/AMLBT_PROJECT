@@ -34,11 +34,13 @@ OUT = ROOT / "evaluation" / "results"
 HF = ROOT / "evaluation" / "external" / "databench" / "hf"
 
 
-EXCLUDED = {"v9-employee9-08"}   # malformed gold (type number, value 'Together'); excluded before any run (V9_PROTOCOL addendum)
+SET = os.environ.get("UDI_EVAL_SET", "v9")          # v10 uses the same runner and scoring (V10_PROTOCOL.md)
+EXCLUDED = {"v9-employee9-08",                       # malformed gold (type number, value 'Together'); V9_PROTOCOL addendum
+            "v10-airline10-14"}                      # list gold that is not a valid literal; V10_PROTOCOL
 
 
 def load_items():
-    return [it for it in (json.loads(l) for l in open(ROOT / "evaluation" / "benchmark_questions_v9.jsonl", encoding="utf-8"))
+    return [it for it in (json.loads(l) for l in open(ROOT / "evaluation" / f"benchmark_questions_{SET}.jsonl", encoding="utf-8"))
             if it["id"] not in EXCLUDED]
 
 
@@ -49,7 +51,7 @@ def path_of(it):
 def run_udi(items, tag):
     """Each finished question is appended to results/v9_partial_<tag>.jsonl; a rerun skips questions already answered
     without an API error (failed calls are retried, never scored)."""
-    part_p = OUT / f"v9_partial_{tag}.jsonl"
+    part_p = OUT / f"{SET}_partial_{tag}.jsonl"
     done = {}
     if part_p.exists():
         for l in open(part_p, encoding="utf-8"):
@@ -99,7 +101,7 @@ def run_udi(items, tag):
 
 def run_llm(system, items):
     from data_profiler import load_dataset
-    cache_p = OUT / f"v9_cache_{system}.jsonl"
+    cache_p = OUT / f"{SET}_cache_{system}.jsonl"
     cache = {}
     if cache_p.exists():
         for l in open(cache_p, encoding="utf-8"):
@@ -150,7 +152,7 @@ def run_llm(system, items):
 
 def summarize():
     items = {i["id"]: i for i in load_items()}
-    logs = {p.name[3:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob("v9_*_log.json"))}
+    logs = {p.name[len(SET) + 1:-9]: {r["id"]: r for r in json.loads(p.read_text())} for p in sorted(OUT.glob(f"{SET}_*_log.json"))}
     res = {}
     for s, rs in logs.items():
         run = [r for r in rs.values() if r["outcome"] != "not run (API error)"]
@@ -174,7 +176,7 @@ def summarize():
                 ok = {s: {i: r["outcome"] == "correct" for i, r in logs[s].items() if r["outcome"] != "not run (API error)"} for s in (a, b)}
                 common = set(ok[a]) & set(ok[b])
                 pairs[f"{a} vs {b}"] = run_v4.mcnemar({i: ok[a][i] for i in common}, {i: ok[b][i] for i in common})
-    (OUT / "v9_summary.json").write_text(json.dumps({"systems": res, "pairs": pairs}, indent=2))
+    (OUT / f"{SET}_summary.json").write_text(json.dumps({"systems": res, "pairs": pairs}, indent=2))
     for s, v in res.items():
         print(f"{s:22s} correct {v['correct']}/{v['n']} {v['ci95']} wrong {v['wrong']} declined {v['declined']} exec-fail {v['execution_failures']} not-run {v['not_run']} | {v['by_type']}")
     for k, v in pairs.items():
@@ -192,7 +194,7 @@ def main():
         return
     items = load_items()
     rows = run_udi(items, a.tag or a.system) if a.system.startswith("udi") else run_llm(a.system, items)
-    (OUT / f"v9_{a.tag or a.system}_log.json").write_text(json.dumps(rows, indent=1, default=str))
+    (OUT / f"{SET}_{a.tag or a.system}_log.json").write_text(json.dumps(rows, indent=1, default=str))
     summarize()
 
 
