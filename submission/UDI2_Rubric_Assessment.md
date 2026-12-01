@@ -14,7 +14,7 @@ the authors can rely on; they are deliberately conservative.
 | Technical quality | 4 | 3.4 | 3.7–3.9 | §IV, §V, `audit.json` | Frozen sets, exact McNemar, Wilson CIs, independent gold answers, API failures never scored, live check of the grounding scoring | v8 has no original collection record and only 9 answerable questions; plain LLM incomplete on v9 |
 | **Total** | **30** | **25.4** | **≈ 27.3–28.3** | | | |
 
-**Most likely: about 27.5–28 / 30** (an independent reviewer estimated 26.7). v10 showed the code agent significantly ahead of UDI
+**Most likely: about 27.5–28 / 30** (independent reviews estimated 26.7 and 26.8). v10 showed the code agent significantly ahead of UDI
 (85% vs 75%) and two rounds of fixes did not transfer to unseen sets; the paper reports both. 29–30 is not supported by the evidence.
 
 ## What could still raise the mark
