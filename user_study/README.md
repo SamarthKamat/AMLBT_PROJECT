@@ -51,3 +51,9 @@ and writes `results.json` and `scored_responses.csv`. Report every participant w
 Per tool: answerable questions correct, unanswerable questions flagged, median time, answers that were wrong with confidence
 ≥ 4; per participant, the paired difference (UDI − spreadsheet) with a Wilcoxon test as exploratory evidence. With 6–10
 people the study can show a direction, not prove an effect.
+
+## Run record
+
+* 2026-12-01: live site checked before any session: `gemini_enabled: true`, model `gemini-3.5-flash-lite`, planner `gemini`
+  (`GEMINI_TRANSPORT=openai`); answer wording by Gemini (narration on), numbers from the verified result. A facilitator test of
+  task A1 returned the correct answer. This differs from the paper's benchmark runs only in the narration setting.
