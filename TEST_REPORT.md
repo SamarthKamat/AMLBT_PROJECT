@@ -7,7 +7,7 @@ This report records tests that were **executed**, not only defined.
 | Date (UTC) | 2026-11-30 |
 | Environment | Linux, Python 3.13.18, packages exactly as pinned in `backend/requirements.txt` (venv); Node 22, npm 10 |
 | Command | `cd backend && python -m pytest -q --junitxml=../evaluation/results/pytest_junit.xml` |
-| Result | **208 passed, 0 failed, 0 errors, 0 skipped** (2026-12-01; includes the 5 answer-shape tests) |
+| Result | **210 passed, 0 failed, 0 errors, 0 skipped** (2026-12-01; includes the 7 answer-shape and grounding tests) |
 | Machine-readable log | `evaluation/results/pytest_junit.xml` |
 
 ## Executed tests per module

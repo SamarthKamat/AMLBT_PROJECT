@@ -29,7 +29,7 @@ Run the application: `./run_unix.sh` (or `docker compose up --build`) → http:/
 ## 3. Tests
 
 ```bash
-cd backend && .venv/bin/python -m pytest -q --junitxml=../evaluation/results/pytest_junit.xml   # 208 passed on 2026-12-01
+cd backend && .venv/bin/python -m pytest -q --junitxml=../evaluation/results/pytest_junit.xml   # 210 passed on 2026-12-01
 ```
 
 ## 4. Data
@@ -57,6 +57,7 @@ UDI_EVAL_SET=v8 $PY evaluation/run_v7.py --system udi-gemini   # v8 participant 
 $PY evaluation/external/fetch_databench_v9.py                   # v9 tables from Hugging Face (needs pyarrow)
 UDI_BACKEND=<checkout of 9c52511>/backend UDI_GROUNDING=off $PY evaluation/run_v9.py --system udi-before
 UDI_GROUNDING=off $PY evaluation/run_v9.py --system udi-after   # also: UDI_GROUNDING=on ... --tag udi-after-grounding; --system code-agent; --summary
+UDI_EVAL_SET=v10 ...                                            # v10: same commands (before = checkout of b69e1a8)
 $PY evaluation/audit.py                              # recomputes every statistic → results/audit.json, per_question_all.csv
 $PY evaluation/quality_precision.py                  # quality checks: false alarms, subtle defects
 $PY evaluation/run_real_datasets.py                  # models, robustness, forecasting

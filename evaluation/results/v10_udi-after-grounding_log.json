@@ -1,0 +1,1181 @@
+[
+ {
+  "id": "v10-ecommerce10-01",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: group by Clothing ID and take the count of rows \u2192 1,206 row(s); reduce to the count; test whether the value gt 20.",
+  "seconds": 2.338
+ },
+ {
+  "id": "v10-ecommerce10-02",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "query_pipeline",
+  "candidates": [],
+  "output": "The 'groupby' step needs the columns to group by.",
+  "seconds": 1.927
+ },
+ {
+  "id": "v10-ecommerce10-03",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "False"
+  ],
+  "output": "Answer: no. Steps: group by Department Name and take the count of rows \u2192 6 row(s); reduce to the nunique; test whether the value eq 1.",
+  "seconds": 1.758
+ },
+ {
+  "id": "v10-ecommerce10-04",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "False"
+  ],
+  "output": "Answer: no. Steps: keep rows where Recommended IND eq 0 \u2192 4,172 row(s); reduce to the count; test whether the value eq 0.",
+  "seconds": 2.135
+ },
+ {
+  "id": "v10-ecommerce10-05",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "43.198543813335604"
+  ],
+  "output": "Average of Age = 43.20 across 23,486 records.",
+  "seconds": 29.674
+ },
+ {
+  "id": "v10-ecommerce10-06",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "122.0"
+  ],
+  "output": "Maximum of Positive Feedback Count = 122 across 23,486 records.",
+  "seconds": 1.778
+ },
+ {
+  "id": "v10-ecommerce10-07",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "get_summary",
+  "candidates": [],
+  "output": "A distribution breakdown needs a categorical column; 'Rating' is numeric. Categorical columns: Title, Recommended IND, Division Name, Department Name and Class Name.",
+  "seconds": 1.643
+ },
+ {
+  "id": "v10-ecommerce10-08",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "1206"
+  ],
+  "output": "Distinct count of Clothing ID = 1,206 across 23,486 records.",
+  "seconds": 1.697
+ },
+ {
+  "id": "v10-ecommerce10-09",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "6",
+   "Tops"
+  ],
+  "output": "Records is highest for 'Tops' at 10,468 and lowest for 'Trend' at 119, across 6 group(s).",
+  "seconds": 1.675
+ },
+ {
+  "id": "v10-ecommerce10-10",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "20",
+   "Dresses"
+  ],
+  "output": "Records is highest for 'Dresses' at 6,319 and lowest for 'Chemises' at 1, across 20 group(s).",
+  "seconds": 11.705
+ },
+ {
+  "id": "v10-ecommerce10-11",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "3",
+   "General"
+  ],
+  "output": "Records is highest for 'General' at 13,850 and lowest for 'Initmates' at 1,502, across 3 group(s).",
+  "seconds": 1.861
+ },
+ {
+  "id": "v10-ecommerce10-12",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "1206",
+   "1078.0"
+  ],
+  "output": "Records is highest for '1078.0' at 1,024 and lowest for '25.0' at 1, across 1,206 group(s).",
+  "seconds": 1.935
+ },
+ {
+  "id": "v10-ecommerce10-13",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "['Tops', 'Dresses', 'Bottoms', 'Intimate', 'Jackets', 'Trend']"
+  ],
+  "output": "Answer: Tops, Dresses, Bottoms, Intimate, Jackets, Trend. Steps: count rows per Department Name \u2192 6 row(s); take the first 6 row(s) \u2192 6 row(s); take column Department Name \u2192 6 row(s); reduce to the list.",
+  "seconds": 1.676
+ },
+ {
+  "id": "v10-ecommerce10-14",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "['Dresses', 'Knits']"
+  ],
+  "output": "Answer: Dresses, Knits. Steps: count rows per Class Name \u2192 20 row(s); take the first 2 row(s) \u2192 2 row(s); take column Class Name \u2192 2 row(s); reduce to the list.",
+  "seconds": 2.226
+ },
+ {
+  "id": "v10-ecommerce10-15",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['Dresses', 'Knits']",
+   "Dresses"
+  ],
+  "output": "Answer: Dresses, Knits. Records is highest for 'Dresses' at 6,319 and lowest for 'Chemises' at 1, across 20 group(s).",
+  "seconds": 2.047
+ },
+ {
+  "id": "v10-ecommerce10-16",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[5, 4, 3, 2]"
+  ],
+  "output": "Answer: 5, 4, 3, 2. Steps: count rows per Rating \u2192 5 row(s); take the first 4 row(s) \u2192 4 row(s); take column Rating \u2192 4 row(s); reduce to the list.",
+  "seconds": 1.773
+ },
+ {
+  "id": "v10-ecommerce10-17",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "[39, 35, 36, 34, 38]",
+   "39.0"
+  ],
+  "output": "Answer: 39, 35, 36, 34, 38. Records is highest for '39.0' at 1,269 and lowest for '92.0' at 1, across 77 group(s).",
+  "seconds": 1.844
+ },
+ {
+  "id": "v10-ecommerce10-18",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[0, 1, 2, 3, 4, 5]"
+  ],
+  "output": "Answer: 0, 1, 2, 3, 4, 5. Steps: count rows per Positive Feedback Count \u2192 82 row(s); take the first 6 row(s) \u2192 6 row(s); take column Positive Feedback Count \u2192 6 row(s); reduce to the list.",
+  "seconds": 13.231
+ },
+ {
+  "id": "v10-ecommerce10-19",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[1, 0]"
+  ],
+  "output": "Answer: 1, 0. Steps: count rows per Recommended IND \u2192 2 row(s); take the first 4 row(s) \u2192 2 row(s); take column Recommended IND \u2192 2 row(s); reduce to the list.",
+  "seconds": 1.876
+ },
+ {
+  "id": "v10-ecommerce10-20",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[1078, 862]"
+  ],
+  "output": "Answer: 1078, 862. Steps: count rows per Clothing ID \u2192 1,206 row(s); take the first 2 row(s) \u2192 2 row(s); take column Clothing ID \u2192 2 row(s); reduce to the list.",
+  "seconds": 1.863
+ },
+ {
+  "id": "v10-professionals10-01",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "False"
+  ],
+  "output": "Answer: no. Steps: count rows per Geographies \u2192 10 row(s); take column Geographies \u2192 10 row(s); reduce to the first; test whether the value eq ['USA'].",
+  "seconds": 3.613
+ },
+ {
+  "id": "v10-professionals10-02",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where Labeled Clusters contains Unemployed - Bachelors \u2192 816 row(s); keep rows where Geographies contains Africa \u2192 108 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 3.772
+ },
+ {
+  "id": "v10-professionals10-03",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "False"
+  ],
+  "output": "Answer: no. Steps: keep rows where What programming language would you recommend an aspiring data scientist to learn first? ne Python \u2192 3,468 row(s); reduce to the count; test whether the value eq 0.",
+  "seconds": 22.185
+ },
+ {
+  "id": "v10-professionals10-04",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where Which of the following cloud computing platforms do you hope to become more familiar with in the next 2 years? contains Amazon Web Services (AWS) \u2192 4,301 row(s); reduce to the count; test whether the value gt 1000.",
+  "seconds": 3.638
+ },
+ {
+  "id": "v10-professionals10-05",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "14"
+  ],
+  "output": "'Select the title most similar to your current role (or most recent title if retired)' has 14 distinct values across 19,169 records.",
+  "seconds": 17.494
+ },
+ {
+  "id": "v10-professionals10-06",
+  "outcome": "declined",
+  "status": "clarification",
+  "answered": false,
+  "operation": "get_summary",
+  "candidates": [],
+  "output": "I could not find 'years participants' in this table, so I will not substitute another column. The closest columns are General Segments, Geographies, Time from Start to finish (seconds). Which column did you mean, or is this information not in the data?",
+  "seconds": 14.395
+ },
+ {
+  "id": "v10-professionals10-07",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "450"
+  ],
+  "output": "The selection contains 450 records.",
+  "seconds": 15.852
+ },
+ {
+  "id": "v10-professionals10-08",
+  "outcome": "declined",
+  "status": "clarification",
+  "answered": false,
+  "operation": "get_summary",
+  "candidates": [],
+  "output": "I could not find 'participants' in this table, so I will not substitute another column. The closest columns are General Segments. Which column did you mean, or is this information not in the data?",
+  "seconds": 4.3
+ },
+ {
+  "id": "v10-professionals10-09",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "A laptop"
+  ],
+  "output": "Answer: A laptop. What type of computing platform do you use most often for your data science projects? has 5 distinct value(s) across 17,881 records; the most common is 'A laptop' with 11,242 records (62.9%).",
+  "seconds": 4.984
+ },
+ {
+  "id": "v10-professionals10-10",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "['Python']"
+  ],
+  "output": "Answer: ['Python']. What programming languages do you use on a regular basis? has 765 distinct value(s) across 19,169 records; the most common is '['Python']' with 3,392 records (17.7%).",
+  "seconds": 2.742
+ },
+ {
+  "id": "v10-professionals10-11",
+  "outcome": "declined",
+  "status": "clarification",
+  "answered": false,
+  "operation": "compare_groups",
+  "candidates": [],
+  "output": "I could not find 'participants' in this table, so I will not substitute another column. The closest columns are General Segments. Which column did you mean, or is this information not in the data?",
+  "seconds": 14.087
+ },
+ {
+  "id": "v10-professionals10-12",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "14",
+   "Developer Relations/Advocacy"
+  ],
+  "output": "Records is lowest for 'Developer Relations/Advocacy' at 99 and highest for 'Data Scientist' at 3,616, across 14 group(s).",
+  "seconds": 3.127
+ },
+ {
+  "id": "v10-professionals10-13",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "[\"['India']\", '[]', \"['USA']\", \"['Western Europe']\"]",
+   "['India']"
+  ],
+  "output": "Answer: ['India'], [], ['USA'], ['Western Europe']. Records is highest for '['India']' at 4,589 and lowest for '['UK']' at 450, across 10 group(s).",
+  "seconds": 3.923
+ },
+ {
+  "id": "v10-professionals10-14",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['[]', \"['Analysts']\", \"['Data Scientists']\"]",
+   "[]"
+  ],
+  "output": "Answer: [], ['Analysts'], ['Data Scientists']. Records is highest for '[]' at 7,180 and lowest for '['Academics']' at 2,892, across 4 group(s).",
+  "seconds": 3.557
+ },
+ {
+  "id": "v10-professionals10-15",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['Data Scientist', 'Software Engineer', 'Other', 'Data Analyst', 'Currently not employed']",
+   "Data Scientist"
+  ],
+  "output": "Answer: Data Scientist, Software Engineer, Other, Data Analyst, Currently not employed. Records is highest for 'Data Scientist' at 3,616 and lowest for 'Developer Relations/Advocacy' at 99, across 14 group(s).",
+  "seconds": 2.497
+ },
+ {
+  "id": "v10-professionals10-16",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[\"['Python']\", \"['Python' 'SQL']\", '[]', \"['Python' 'R' 'SQL']\", \"['Python' 'R']\", \"['Python' 'C++']\"]"
+  ],
+  "output": "Answer: ['Python'], ['Python' 'SQL'], [], ['Python' 'R' 'SQL'], ['Python' 'R'], ['Python' 'C++']. Steps: count rows per What programming languages do you use on a regular basis? \u2192 765 row(s); take the first 6 row(s) \u2192 6 row(s); take column What programming languages do you use on a regular basis? \u2192 ",
+  "seconds": 2.922
+ },
+ {
+  "id": "v10-professionals10-17",
+  "outcome": "declined",
+  "status": "clarification",
+  "answered": false,
+  "operation": "query_pipeline",
+  "candidates": [],
+  "output": "I could not find 'frequency' in this table, so I will not substitute another column. Which column did you mean, or is this information not in the data?",
+  "seconds": 3.909
+ },
+ {
+  "id": "v10-professionals10-18",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[20.0, 20.0, 20.0]"
+  ],
+  "output": "Answer: 20.0, 20.0, 20.0. Steps: sort by (Average) For how many years have you used machine learning methods? (highest first) \u2192 19,169 row(s); take the first 3 row(s) \u2192 3 row(s); take column (Average) For how many years have you used machine learning methods? \u2192 3 row(s); reduce to the list.",
+  "seconds": 3.901
+ },
+ {
+  "id": "v10-professionals10-19",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[174999.5, 174999.5, 174999.5, 174999.5, 174999.5]"
+  ],
+  "output": "Answer: 174999.5, 174999.5, 174999.5, 174999.5, 174999.5. Steps: sort by (Average) What is your current yearly compensation (approximate $USD)?_rx_K (highest first) \u2192 19,169 row(s); take the first 5 row(s) \u2192 5 row(s); take column (Average) What is your current yearly compensation (approximate $USD)?",
+  "seconds": 5.61
+ },
+ {
+  "id": "v10-professionals10-20",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "5",
+   "0-49 employees"
+  ],
+  "output": "Records is highest for '0-49 employees' at 5,055 and lowest for '250-999 employees' at 2,154, across 5 group(s).",
+  "seconds": 2.534
+ },
+ {
+  "id": "v10-trustpilot10-01",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "['GB', 'US']"
+  ],
+  "output": "Answer: GB, US. Steps: keep rows where rating eq 5 \u2192 5,589 row(s); keep rows where country_code in ['GB', 'US'] \u2192 1,603 row(s); group by country_code and take the count of rows \u2192 2 row(s); reduce to the list.",
+  "seconds": 2.095
+ },
+ {
+  "id": "v10-trustpilot10-02",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where Company eq Wise \u2192 3,840 row(s); keep rows where country_code eq GB \u2192 1,177 row(s); reduce to the mean; test whether the value gt 4.",
+  "seconds": 2.69
+ },
+ {
+  "id": "v10-trustpilot10-03",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where country_code eq AO \u2192 4 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.553
+ },
+ {
+  "id": "v10-trustpilot10-04",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where rating eq 1 \u2192 1,426 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.73
+ },
+ {
+  "id": "v10-trustpilot10-05",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "3840"
+  ],
+  "output": "The selection contains 3,840 records.",
+  "seconds": 2.06
+ },
+ {
+  "id": "v10-trustpilot10-06",
+  "outcome": "declined",
+  "status": "clarification",
+  "answered": false,
+  "operation": "query_pipeline",
+  "candidates": [],
+  "output": "This table has no column for 'countries gave'. Each row is one record: should I count the records, or is 'countries gave' something the table does not contain?",
+  "seconds": 2.638
+ },
+ {
+  "id": "v10-trustpilot10-07",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "5.0"
+  ],
+  "output": "Maximum of rating = 5 across 8,020 records.",
+  "seconds": 1.953
+ },
+ {
+  "id": "v10-trustpilot10-08",
+  "outcome": "declined",
+  "status": "clarification",
+  "answered": false,
+  "operation": "get_summary",
+  "candidates": [],
+  "output": "I could not find 'reviews' in this table, so I will not substitute another column. The closest columns are title, rating. Which column did you mean, or is this information not in the data?",
+  "seconds": 2.147
+ },
+ {
+  "id": "v10-trustpilot10-09",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "Wise"
+  ],
+  "output": "Answer: Wise. Steps: keep rows where rating eq 5 \u2192 5,589 row(s); group by Company and take the count of rows \u2192 2 row(s); sort by value (highest first) \u2192 2 row(s); take the first 1 row(s) \u2192 1 row(s); take column Company \u2192 1 row(s); reduce to the first.",
+  "seconds": 13.147
+ },
+ {
+  "id": "v10-trustpilot10-10",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "compare_groups",
+  "candidates": [],
+  "output": "'country_code' cannot be used to form comparison groups (identifier).",
+  "seconds": 22.89
+ },
+ {
+  "id": "v10-trustpilot10-11",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "compare_groups",
+  "candidates": [],
+  "output": "'country_code' cannot be used to form comparison groups (identifier).",
+  "seconds": 1.708
+ },
+ {
+  "id": "v10-trustpilot10-12",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "2",
+   "N26"
+  ],
+  "output": "Average of rating is lowest for 'N26' at 3.64 and highest for 'Wise' at 4.60, across 2 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.05e-173).",
+  "seconds": 3.768
+ },
+ {
+  "id": "v10-trustpilot10-13",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "['GB', 'US', 'ES']"
+  ],
+  "output": "Answer: GB, US, ES. Steps: keep rows where Company eq Wise \u2192 3,229 row(s); keep rows where rating eq 5 \u2192 3,229 row(s); count rows per country_code \u2192 120 row(s); take the first 3 row(s) \u2192 3 row(s); take column country_code \u2192 3 row(s); reduce to the list.",
+  "seconds": 2.417
+ },
+ {
+  "id": "v10-trustpilot10-14",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "['N26', 'Wise']"
+  ],
+  "output": "Answer: N26, Wise. Steps: count rows per Company \u2192 2 row(s); take column Company \u2192 2 row(s); take the first 2 row(s) \u2192 2 row(s); reduce to the list.",
+  "seconds": 2.15
+ },
+ {
+  "id": "v10-trustpilot10-15",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "compare_groups",
+  "candidates": [],
+  "output": "'country_code' cannot be used to form comparison groups (identifier).",
+  "seconds": 11.836
+ },
+ {
+  "id": "v10-trustpilot10-16",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "compare_groups",
+  "candidates": [],
+  "output": "'country_code' cannot be used to form comparison groups (identifier).",
+  "seconds": 1.842
+ },
+ {
+  "id": "v10-trustpilot10-17",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[5, 1, 4]"
+  ],
+  "output": "Answer: 5, 1, 4. Steps: count rows per rating \u2192 5 row(s); take the first 3 row(s) \u2192 3 row(s); take column rating \u2192 3 row(s); reduce to the list.",
+  "seconds": 1.749
+ },
+ {
+  "id": "v10-trustpilot10-18",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[3, 2]"
+  ],
+  "output": "Answer: 3, 2. Steps: count rows per rating \u2192 5 row(s); sort by count (lowest first) \u2192 5 row(s); take the first 2 row(s) \u2192 2 row(s); take column rating \u2192 2 row(s); reduce to the list.",
+  "seconds": 1.97
+ },
+ {
+  "id": "v10-trustpilot10-19",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[5, 1, 4, 2]"
+  ],
+  "output": "Answer: 5, 1, 4, 2. Steps: keep rows where Company eq Wise \u2192 3,840 row(s); count rows per rating \u2192 5 row(s); take the first 4 row(s) \u2192 4 row(s); take column rating \u2192 4 row(s); reduce to the list.",
+  "seconds": 32.472
+ },
+ {
+  "id": "v10-trustpilot10-20",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[1, 1, 1, 1, 1]"
+  ],
+  "output": "Answer: 1, 1, 1, 1, 1. Steps: keep rows where Company eq N26 \u2192 4,180 row(s); sort by rating (lowest first) \u2192 4,180 row(s); take the first 5 row(s) \u2192 5 row(s); take column rating \u2192 5 row(s); reduce to the list.",
+  "seconds": 2.875
+ },
+ {
+  "id": "v10-deli10-01",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where Education eq PhD \u2192 486 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.445
+ },
+ {
+  "id": "v10-deli10-02",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where Marital_Status eq Married \u2192 864 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 1.996
+ },
+ {
+  "id": "v10-deli10-03",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where Income gt 100000 \u2192 13 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.071
+ },
+ {
+  "id": "v10-deli10-04",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where NumWebPurchases gt 10 \u2192 48 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.407
+ },
+ {
+  "id": "v10-deli10-05",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "2240"
+  ],
+  "output": "The selection contains 2,240 records.",
+  "seconds": 2.142
+ },
+ {
+  "id": "v10-deli10-06",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "52247.25135379061"
+  ],
+  "output": "Average of Income = 52,247.25 across 2,216 records.",
+  "seconds": 12.153
+ },
+ {
+  "id": "v10-deli10-07",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "27.0"
+  ],
+  "output": "Maximum of NumWebPurchases = 27 across 2,240 records.",
+  "seconds": 2.268
+ },
+ {
+  "id": "v10-deli10-08",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "0.0"
+  ],
+  "output": "Minimum of Recency = 0 across 2,240 records.",
+  "seconds": 1.46
+ },
+ {
+  "id": "v10-deli10-09",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "Graduation"
+  ],
+  "output": "Answer: Graduation. Education has 5 distinct value(s) across 2,240 records; the most common is 'Graduation' with 1,127 records (50.3%).",
+  "seconds": 1.673
+ },
+ {
+  "id": "v10-deli10-10",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "Married"
+  ],
+  "output": "Answer: Married. Marital_Status has 8 distinct value(s) across 2,240 records; the most common is 'Married' with 864 records (38.6%).",
+  "seconds": 1.698
+ },
+ {
+  "id": "v10-deli10-11",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_records",
+  "candidates": [
+   "2216"
+  ],
+  "output": "2,216 record(s) match (no filter). Showing the 1 with the highest 'Income': the first has 666,666.",
+  "seconds": 1.724
+ },
+ {
+  "id": "v10-deli10-12",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_current_state",
+  "candidates": [
+   "2014-06-29"
+  ],
+  "output": "The most recent record is dated 2014-06-29 (2 record(s) on that date).",
+  "seconds": 1.758
+ },
+ {
+  "id": "v10-deli10-13",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[9432, 1503, 1501]"
+  ],
+  "output": "Answer: 9432, 1503, 1501. Steps: sort by Income (highest first) \u2192 2,240 row(s); take the first 3 row(s) \u2192 3 row(s); take column ID \u2192 3 row(s); reduce to the list.",
+  "seconds": 1.921
+ },
+ {
+  "id": "v10-deli10-14",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['Graduation', 'PhD']",
+   "Graduation"
+  ],
+  "output": "Answer: Graduation, PhD. Records is highest for 'Graduation' at 1,127 and lowest for 'Basic' at 54, across 5 group(s).",
+  "seconds": 63.957
+ },
+ {
+  "id": "v10-deli10-15",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['Married', 'Together', 'Single']",
+   "Married"
+  ],
+  "output": "Answer: Married, Together, Single. Records is highest for 'Married' at 864 and lowest for 'YOLO' at 2, across 8 group(s).",
+  "seconds": 1.813
+ },
+ {
+  "id": "v10-deli10-16",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_records",
+  "candidates": [
+   "2240"
+  ],
+  "output": "2,240 record(s) match (no filter). Showing the 4 with the highest 'NumWebPurchases': the first has 27.",
+  "seconds": 12.577
+ },
+ {
+  "id": "v10-deli10-17",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "query_pipeline",
+  "candidates": [],
+  "output": "Filter on 'Income' has no values.",
+  "seconds": 14.062
+ },
+ {
+  "id": "v10-deli10-18",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[56, 54]"
+  ],
+  "output": "Answer: 56, 54. Steps: count rows per Recency \u2192 100 row(s); take the first 2 row(s) \u2192 2 row(s); take column Recency \u2192 2 row(s); reduce to the list.",
+  "seconds": 122.78
+ },
+ {
+  "id": "v10-deli10-19",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[1730.0, 2447.0, 3502.0]"
+  ],
+  "output": "Answer: 1730.0, 2447.0, 3502.0. Steps: keep rows where Income is present \u2192 2,216 row(s); sort by Income (lowest first) \u2192 2,216 row(s); take the first 3 row(s) \u2192 3 row(s); take column Income \u2192 3 row(s); reduce to the list.",
+  "seconds": 31.824
+ },
+ {
+  "id": "v10-deli10-20",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[0, 0]"
+  ],
+  "output": "Answer: 0, 0. Steps: sort by Recency (lowest first) \u2192 2,240 row(s); take the first 2 row(s) \u2192 2 row(s); take column Recency \u2192 2 row(s); reduce to the list.",
+  "seconds": 2.206
+ },
+ {
+  "id": "v10-airline10-01",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where retweet_count gt 10 \u2192 9 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 12.936
+ },
+ {
+  "id": "v10-airline10-02",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where airline eq United \u2192 3,822 row(s); keep rows where airline_sentiment eq negative \u2192 2,633 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.004
+ },
+ {
+  "id": "v10-airline10-03",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where negativereason eq Late Flight \u2192 1,665 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 12.253
+ },
+ {
+  "id": "v10-airline10-04",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "True"
+  ],
+  "output": "Answer: yes. Steps: keep rows where user_timezone eq Eastern Time (US & Canada) \u2192 3,744 row(s); keep rows where airline_sentiment eq positive \u2192 662 row(s); reduce to the count; test whether the value gt 0.",
+  "seconds": 2.248
+ },
+ {
+  "id": "v10-airline10-05",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "85"
+  ],
+  "output": "'user_timezone' has 85 distinct values across 9,820 records.",
+  "seconds": 2.108
+ },
+ {
+  "id": "v10-airline10-06",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "0.9001688524590165"
+  ],
+  "output": "Average of airline_sentiment_confidence = 0.90 across 14,640 records.",
+  "seconds": 1.825
+ },
+ {
+  "id": "v10-airline10-07",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "44.0"
+  ],
+  "output": "Maximum of retweet_count = 44 across 14,640 records.",
+  "seconds": 1.72
+ },
+ {
+  "id": "v10-airline10-08",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "get_summary",
+  "candidates": [
+   "504"
+  ],
+  "output": "The selection contains 504 records.",
+  "seconds": 1.775
+ },
+ {
+  "id": "v10-airline10-09",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "6",
+   "US Airways"
+  ],
+  "output": "Average of airline_sentiment_confidence is highest for 'US Airways' at 0.92 and lowest for 'Delta' at 0.87, across 6 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.06e-38).",
+  "seconds": 1.811
+ },
+ {
+  "id": "v10-airline10-10",
+  "outcome": "declined",
+  "status": "INVALID_PLAN",
+  "answered": false,
+  "operation": "compare_groups",
+  "candidates": [],
+  "output": "Value(s) ['nan'] not found in column 'negativereason'. Available values include: Bad Flight, Can't Tell, Cancelled Flight, Customer Service Issue, Damaged Luggage, Flight Attendant Complaints, Flight Booking Problems, Late Flight, Lost Luggage, longlines.",
+  "seconds": 1.745
+ },
+ {
+  "id": "v10-airline10-11",
+  "outcome": "wrong",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_records",
+  "candidates": [
+   "14640"
+  ],
+  "output": "14,640 record(s) match (no filter). Showing the 1 with the highest 'airline_sentiment_confidence': the first has 1.",
+  "seconds": 1.826
+ },
+ {
+  "id": "v10-airline10-12",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "6",
+   "United"
+  ],
+  "output": "Records is highest for 'United' at 2,633 and lowest for 'Virgin America' at 181, across 6 group(s).",
+  "seconds": 12.006
+ },
+ {
+  "id": "v10-airline10-13",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['US Airways', 'American', 'United']",
+   "US Airways"
+  ],
+  "output": "Answer: US Airways, American, United. Average of airline_sentiment_confidence is highest for 'US Airways' at 0.92 and lowest for 'Delta' at 0.87, across 6 group(s). The differences between groups are statistically distinguishable (Kruskal\u2013Wallis p = 1.06e-38).",
+  "seconds": 1.977
+ },
+ {
+  "id": "v10-airline10-15",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['Eastern Time (US & Canada)', 'Central Time (US & Canada)', 'Pacific Time (US & Canada)', 'Quito', 'Atlantic Time (Canada)']",
+   "Eastern Time (US & Canada)"
+  ],
+  "output": "Answer: Eastern Time (US & Canada), Central Time (US & Canada), Pacific Time (US & Canada), Quito, Atlantic Time (Canada). Records is highest for 'Eastern Time (US & Canada)' at 3,744 and lowest for 'West Central Africa' at 1, across 85 group(s).",
+  "seconds": 11.039
+ },
+ {
+  "id": "v10-airline10-16",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "compare_groups",
+  "candidates": [
+   "['Virgin America', 'Delta']",
+   "Virgin America"
+  ],
+  "output": "Answer: Virgin America, Delta. Records is lowest for 'Virgin America' at 504 and highest for 'United' at 3,822, across 6 group(s).",
+  "seconds": 1.88
+ },
+ {
+  "id": "v10-airline10-17",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[5.703061336777605e+17, 5.703010314076242e+17, 5.703008170744627e+17, 5.703007670741811e+17]"
+  ],
+  "output": "Answer: 5.703061336777605e+17, 5.703010314076242e+17, 5.703008170744627e+17, 5.703007670741811e+17. Steps: sort by airline_sentiment_confidence (highest first) \u2192 14,640 row(s); take the first 4 row(s) \u2192 4 row(s); take column tweet_id \u2192 4 row(s); reduce to the list.",
+  "seconds": 2.069
+ },
+ {
+  "id": "v10-airline10-18",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[44, 32, 31]"
+  ],
+  "output": "Answer: 44, 32, 31. Steps: sort by retweet_count (highest first) \u2192 14,640 row(s); take the first 3 row(s) \u2192 3 row(s); take column retweet_count \u2192 3 row(s); reduce to the list.",
+  "seconds": 1.978
+ },
+ {
+  "id": "v10-airline10-19",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[5.699720974531379e+17, 5.680925377867489e+17, 5.680281832676393e+17, 5.689937732770693e+17, 5.692273722238116e+17]"
+  ],
+  "output": "Answer: 5.699720974531379e+17, 5.680925377867489e+17, 5.680281832676393e+17, 5.689937732770693e+17, 5.692273722238116e+17. Steps: sort by airline_sentiment_confidence (lowest first) \u2192 14,640 row(s); take the first 5 row(s) \u2192 5 row(s); take column tweet_id \u2192 5 row(s); reduce to the list.",
+  "seconds": 1.825
+ },
+ {
+  "id": "v10-airline10-20",
+  "outcome": "correct",
+  "status": "answer",
+  "answered": true,
+  "operation": "query_pipeline",
+  "candidates": [
+   "[1.0, 1.0, 1.0, 0.6593, 1.0, 0.6940000000000001]"
+  ],
+  "output": "Answer: 1.0, 1.0, 1.0, 0.6593, 1.0, 0.6940000000000001. Steps: sort by retweet_count (highest first) \u2192 14,640 row(s); take the first 6 row(s) \u2192 6 row(s); take column airline_sentiment_confidence \u2192 6 row(s); reduce to the list.",
+  "seconds": 2.517
+ }
+]

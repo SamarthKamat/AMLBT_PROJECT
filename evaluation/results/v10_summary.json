@@ -20,6 +20,26 @@
       },
       "latency_median_s": 0.768
     },
+    "udi-after-grounding": {
+      "n": 99,
+      "correct": 68,
+      "ci95": [
+        0.59,
+        0.7698
+      ],
+      "wrong": 17,
+      "declined": 14,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "16/20",
+        "category": "12/20",
+        "list[category]": "12/19",
+        "list[number]": "13/20",
+        "number": "15/20"
+      },
+      "latency_median_s": 2.248
+    },
     "udi-after": {
       "n": 99,
       "correct": 74,
@@ -67,15 +87,30 @@
       "second_only": 3,
       "p": 0.021270751953125
     },
+    "code-agent vs udi-after-grounding": {
+      "first_only": 18,
+      "second_only": 2,
+      "p": 0.0004024505615234375
+    },
     "code-agent vs udi-before": {
       "first_only": 14,
       "second_only": 3,
       "p": 0.012725830078125
     },
+    "udi-after vs udi-after-grounding": {
+      "first_only": 7,
+      "second_only": 1,
+      "p": 0.0703125
+    },
     "udi-after vs udi-before": {
       "first_only": 2,
       "second_only": 1,
       "p": 1.0
+    },
+    "udi-after-grounding vs udi-before": {
+      "first_only": 2,
+      "second_only": 7,
+      "p": 0.1796875
     }
   }
 }
