@@ -1,0 +1,59 @@
+{
+  "dataset": "backend/sample_data/real/global_superstore_sample.csv",
+  "dataset_sha256": "14cb057a8bfd6f34c13f6f22eed30d49e81858e9d415e911add2d4c15645e74f",
+  "scoring": "number: within 1%; category: exact (case-insensitive); unanswerable: correct only if the participant states the data does not contain it",
+  "tasks": {
+    "A": [
+      {
+        "id": "A1",
+        "question": "Which market has the highest total sales?",
+        "kind": "category",
+        "gold": "Asia Pacific"
+      },
+      {
+        "id": "A2",
+        "question": "What is the average discount on Furniture items?",
+        "kind": "number",
+        "gold": 0.105
+      },
+      {
+        "id": "A3",
+        "question": "How many line items were shipped with Same Day shipping?",
+        "kind": "number",
+        "gold": 101
+      },
+      {
+        "id": "A4",
+        "question": "Which marketing campaign generated the most sales?",
+        "kind": "unanswerable",
+        "gold": null
+      }
+    ],
+    "B": [
+      {
+        "id": "B1",
+        "question": "Which customer segment has the highest total profit?",
+        "kind": "category",
+        "gold": "Consumer"
+      },
+      {
+        "id": "B2",
+        "question": "What is the average shipping cost for Technology items?",
+        "kind": "number",
+        "gold": 307.0473
+      },
+      {
+        "id": "B3",
+        "question": "How many line items have Critical order priority?",
+        "kind": "number",
+        "gold": 262
+      },
+      {
+        "id": "B4",
+        "question": "What is the average customer satisfaction score in the Consumer segment?",
+        "kind": "unanswerable",
+        "gold": null
+      }
+    ]
+  }
+}
