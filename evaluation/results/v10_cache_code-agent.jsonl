@@ -97,3 +97,27 @@
 {"id": "v10-airline10-18", "reply": "```python\nanswer = df['retweet_count'].nlargest(3).tolist()\n```", "seconds": 0.577, "model": "gemini-3.5-flash-lite"}
 {"id": "v10-airline10-19", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
 {"id": "v10-airline10-20", "error": "Gemini quota exceeded for today. [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/d"}
+{"id": "v10-professionals10-13", "reply": "```python\nanswer = df['Geographies'].value_counts().head(4).index.tolist()\n```", "seconds": 1.7, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-professionals10-14", "reply": "```python\nanswer = df['General Segments'].value_counts().head(3).index.tolist()\n```", "seconds": 1.273, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-professionals10-18", "reply": "```python\nml_col = \"(Average) For how many years have you used machine learning methods?\"\nanswer = df[ml_col].dropna().nlargest(3).tolist()\n```", "seconds": 1.351, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-01", "reply": "```python\ncount_gb = len(df[(df['rating'] == 5) & (df['country_code'] == 'GB')])\ncount_us = len(df[(df['rating'] == 5) & (df['country_code'] == 'US')])\nanswer = count_gb > count_us\n```", "seconds": 3.036, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-02", "reply": "```python\nsubset = df[(df['Company'] == 'Wise') & (df['country_code'] == 'GB')]\nanswer = bool(subset['rating'].mean() > 4)\n```", "seconds": 0.81, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-04", "reply": "```python\nanswer = bool((df['rating'] == 1).any())\n```", "seconds": 0.715, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-05", "reply": "```python\nanswer = int((df['Company'] == 'Wise').sum())\n```", "seconds": 0.693, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-06", "reply": "```python\nanswer = df[(df['Company'] == 'Wise') & (df['rating'] == 5)]['country_code'].nunique()\n```", "seconds": 0.823, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-07", "reply": "```python\nanswer = df['rating'].max()\n```", "seconds": 0.637, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-08", "reply": "```python\nanswer = df['rating'].mean()\n```", "seconds": 0.53, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-09", "reply": "```python\nanswer = df[df['rating'] == 5]['Company'].mode()[0]\n```", "seconds": 31.145, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-10", "reply": "```python\nanswer = df[df['Company'] == 'Wise']['country_code'].mode()[0]\n```", "seconds": 0.648, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-11", "reply": "```python\nanswer = df['country_code'].value_counts().idxmin()\n```", "seconds": 0.569, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-12", "reply": "```python\nanswer = df.groupby('Company')['rating'].mean().idxmin()\n```", "seconds": 0.674, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-13", "reply": "```python\nanswer = (\n    df[(df['Company'] == 'Wise') & (df['rating'] == 5)]['country_code']\n    .value_counts()\n    .head(3)\n    .index.tolist()\n)\n```", "seconds": 0.662, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-15", "reply": "```python\nanswer = df['country_code'].value_counts().nsmallest(4).index.tolist()\n```", "seconds": 0.604, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-16", "reply": "```python\nanswer = df['country_code'].value_counts().head(5).index.tolist()\n```", "seconds": 0.675, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-19", "reply": "```python\nanswer = df[df['Company'] == 'Wise']['rating'].value_counts().head(4).index.tolist()\n```", "seconds": 0.591, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-trustpilot10-20", "reply": "```python\nanswer = df[df['Company'] == 'N26']['rating'].nsmallest(5).tolist()\n```", "seconds": 0.572, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-03", "reply": "```python\nanswer = bool((df['Income'] > 100000).any())\n```", "seconds": 0.62, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-04", "reply": "```python\nanswer = bool((df['NumWebPurchases'] > 10).any())\n```", "seconds": 0.561, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-05", "reply": "```python\nanswer = len(df)\n```", "seconds": 0.636, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-06", "reply": "```python\nanswer = df['Income'].mean()\n```", "seconds": 0.835, "model": "gemini-3.5-flash-lite"}
+{"id": "v10-deli10-07", "reply": "```python\nanswer = int(df['NumWebPurchases'].max())\n```", "seconds": 52.292, "model": "gemini-3.5-flash-lite"}
