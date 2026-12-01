@@ -1,0 +1,116 @@
+{
+  "systems": {
+    "code-agent": {
+      "n": 99,
+      "correct": 84,
+      "ci95": [
+        0.765,
+        0.906
+      ],
+      "wrong": 14,
+      "declined": 0,
+      "execution_failures": 1,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "20/20",
+        "category": "18/20",
+        "list[category]": "14/19",
+        "list[number]": "14/20",
+        "number": "18/20"
+      },
+      "latency_median_s": 0.768
+    },
+    "udi-after-grounding": {
+      "n": 99,
+      "correct": 68,
+      "ci95": [
+        0.59,
+        0.7698
+      ],
+      "wrong": 17,
+      "declined": 14,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "16/20",
+        "category": "12/20",
+        "list[category]": "12/19",
+        "list[number]": "13/20",
+        "number": "15/20"
+      },
+      "latency_median_s": 2.248
+    },
+    "udi-after": {
+      "n": 99,
+      "correct": 74,
+      "ci95": [
+        0.6538,
+        0.8227
+      ],
+      "wrong": 16,
+      "declined": 9,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "16/20",
+        "category": "14/20",
+        "list[category]": "12/19",
+        "list[number]": "14/20",
+        "number": "18/20"
+      },
+      "latency_median_s": 1.918
+    },
+    "udi-before": {
+      "n": 99,
+      "correct": 73,
+      "ci95": [
+        0.643,
+        0.814
+      ],
+      "wrong": 18,
+      "declined": 8,
+      "execution_failures": 0,
+      "not_run": 0,
+      "by_type": {
+        "boolean": "15/20",
+        "category": "13/20",
+        "list[category]": "12/19",
+        "list[number]": "15/20",
+        "number": "18/20"
+      },
+      "latency_median_s": 1.947
+    }
+  },
+  "pairs": {
+    "code-agent vs udi-after": {
+      "first_only": 13,
+      "second_only": 3,
+      "p": 0.021270751953125
+    },
+    "code-agent vs udi-after-grounding": {
+      "first_only": 18,
+      "second_only": 2,
+      "p": 0.0004024505615234375
+    },
+    "code-agent vs udi-before": {
+      "first_only": 14,
+      "second_only": 3,
+      "p": 0.012725830078125
+    },
+    "udi-after vs udi-after-grounding": {
+      "first_only": 7,
+      "second_only": 1,
+      "p": 0.0703125
+    },
+    "udi-after vs udi-before": {
+      "first_only": 2,
+      "second_only": 1,
+      "p": 1.0
+    },
+    "udi-after-grounding vs udi-before": {
+      "first_only": 2,
+      "second_only": 7,
+      "p": 0.1796875
+    }
+  }
+}

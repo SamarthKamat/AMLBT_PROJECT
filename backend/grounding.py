@@ -58,6 +58,17 @@ VERBS = set("generated generate generates produced produce produces received rec
             "belongs belong belonged identify identifies took take takes contains contain contained employs employ employed look looks "
             "looked seem seems happen happens happened move moves moved tend tends stay stays go goes went change changed changes rise rises "
             "fall falls fell increase increased decrease decreased compare compared vary varies".split())
+# common abbreviations in column names ("Total_Trans_Amt", "Total_Revolving_Bal")
+ABBREV = {"amt": "amount", "bal": "balance", "trans": "transaction", "txn": "transaction", "trx": "transaction", "qty": "quantity",
+          "num": "number", "avg": "average", "pct": "percent", "perc": "percent", "cnt": "count", "ct": "count", "cust": "customer",
+          "prod": "product", "rev": "revenue", "dept": "department", "emp": "employee", "yr": "year", "mon": "month", "chng": "change",
+          "chg": "change", "inc": "income", "util": "utilization", "addr": "address", "desc": "description", "dob": "birth",
+          "mgr": "manager", "acct": "account", "freq": "frequency", "temp": "temperature", "pop": "population"}
+# money words that refer to a column whose own name is only generic ("Total", "Amount")
+MONEY = {"cost", "costs", "spend", "spending", "price", "value", "payment", "bill", "charge", "charges", "expenditure"}
+# nouns for people: when the table's identifiers do not name another entity, they mean "the rows" ("how many employees")
+PEOPLE = {"employee", "staff", "worker", "customer", "client", "member", "user", "person", "people", "respondent", "patient", "student",
+          "passenger", "applicant", "participant", "subscriber", "guest", "buyer", "shopper", "reviewer"}
 SKIP_AFTER_HOW_MANY = {"unique", "distinct", "different", "of", "the", "total"}
 
 
@@ -89,6 +100,8 @@ class Vocabulary:
         for c in self.columns:
             toks = {_sing(t) for t in column_tokens(c) for t in _words(t)} | {_sing(t) for t in _words(c)}
             toks = {t for t in toks if t not in STOPWORDS and len(t) > 1}
+            raw = set(_words(c)) | {w for t in column_tokens(c) for w in _words(t)}
+            toks |= {_sing(ABBREV[t]) for t in raw | toks if t in ABBREV}
             syn = set()
             for group in SYNONYMS:
                 if "time" in group:                       # date/day/time is too loose to ground a concept
@@ -97,6 +110,22 @@ class Vocabulary:
                 if toks & g:
                     syn |= g
             self.col_tokens[c] = toks | syn
+        # columns whose name is only generic ("Total"): money words ("total cost") refer to them
+        self.money_cols = [c for c in self.columns if self.roles.get(c) == "numeric" and self.col_tokens[c] and self.col_tokens[c] <= ({"total", "grand", "amount", "sum"} | GENERIC)]
+        ident = set()
+        for c in self.columns:
+            if self.roles.get(c) == "identifier":
+                ident |= {t for t in self.col_tokens.get(c, set()) if t not in ("id", "number", "key", "no", "code", "num", "count")}
+        self.entity_tokens = ident
+        self._init_values(df, profile)
+
+    def is_row_entity(self, token: str) -> bool:
+        t = _sing(token)
+        if t in self.entity_tokens:
+            return True
+        return t in PEOPLE and not (self.entity_tokens - PEOPLE)
+
+    def _init_values(self, df: pd.DataFrame, profile: Dict[str, Any]) -> None:
         self.value_tokens: Set[str] = set()
         for c in profile["columns"]:
             if c.get("role") in ("categorical", "binary") and c.get("unique_values", 0) <= 400:
@@ -164,6 +193,8 @@ def _grounded(words: List[str], vocab: Vocabulary) -> Tuple[bool, List[str]]:
     head = content[-1]
     mods = content[:-1]
     head_cols = vocab.owners(head)
+    if not head_cols and head in MONEY and vocab.money_cols:
+        head_cols = list(vocab.money_cols)
     if not head_cols and (head in DESCRIPTORS or _sing(head) in DESCRIPTORS) and mods:
         head, mods = mods[-1], mods[:-1]
         head_cols = vocab.owners(head)
@@ -178,7 +209,7 @@ def _grounded(words: List[str], vocab: Vocabulary) -> Tuple[bool, List[str]]:
         ok = True
         for m in mods:
             mc = [x for x in vocab.owners(m) if x not in vocab.entity_cols]
-            if c in mc or vocab.is_value(m) or _sing(m) in vocab.row_nouns:
+            if c in mc or vocab.is_value(m) or _sing(m) in vocab.row_nouns or vocab.is_row_entity(m):
                 continue                                   # same column, a category value, or the row entity ("employee salary")
             if not mc:
                 ok = False                                 # an unknown modifier makes a new concept ("sick days", "volunteer age")
@@ -200,6 +231,9 @@ def check(question: str, plan: Any, df: pd.DataFrame, profile: Dict[str, Any], v
     for kind, words in concept_phrases(question):
         if kind == "count":
             ok, missing = _grounded(words, vocab)
+            content = [w for w in words if w not in GENERIC]
+            if not ok and content and all(vocab.is_row_entity(w) for w in content):
+                ok = True                                  # "how many employees" in a table of employees: count the rows
             real = set(vocab.columns)
             constrained = bool(plan.filters or any(g in real for g in (plan.group_by or [])) or plan.target_column in real)
             if ok or constrained:

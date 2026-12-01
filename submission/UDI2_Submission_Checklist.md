@@ -6,7 +6,7 @@ Status as of 2026-11-30 (UTC). ✅ done and verified · ⚠️ needs the authors
 |---|---|---|
 | 1 | Report is exactly 6 pages including references (IEEE conference template) | ✅ `report/UDI2_Final_Report.pdf` |
 | 2 | Every number in the abstract and text matches `evaluation/results/audit.json` | ✅ |
-| 3 | All denominators explicit (v4 41 + 72, v5 100, v6 29 + 10, v7 29 + 9, v8 9 + 26, v9 119) | ✅ |
+| 3 | All denominators explicit (v4 41 + 72, v5 100, v6 29 + 10, v7 29 + 9, v8 9 + 26, v9 119, v10 99) | ✅ |
 | 4 | No pending-run notes; all runs complete; API failures never scored | ✅ |
 | 5 | Gold answers recomputed with pandas; corrections recorded | ✅ |
 | 6 | Ambiguous questions excluded and rewrites documented before any run | ✅ (`benchmark_questions_v7.jsonl`, `V7_PROTOCOL.md`) |
@@ -15,7 +15,7 @@ Status as of 2026-11-30 (UTC). ✅ done and verified · ⚠️ needs the authors
 | 9 | Statistics recomputed independently (Wilson CIs, exact McNemar) | ✅ |
 | 10 | Figures regenerated from the final logs and legible | ✅ |
 | 11 | References: 23, each cited in the text | ✅ |
-| 12 | Tests pass on the final code: `cd backend && python -m pytest -q` | ✅ 208 passed (2026-12-01; log `evaluation/results/pytest_junit.xml`) |
+| 12 | Tests pass on the final code: `cd backend && python -m pytest -q` | ✅ 210 passed (2026-12-01; log `evaluation/results/pytest_junit.xml`) |
 | 13 | Editable report | ✅ `submission/UDI2_Final_Report.docx` (generated from the LaTeX source; the PDF is authoritative) |
 | 14 | Verified results workbook | ✅ `submission/UDI2_Verified_Results.xlsx` |
 | 15 | AI-use declaration accurate (Gemini at runtime; ChatGPT and Claude Code during development; v6/v7 banks AI-assisted; v8 participant-written) | ✅ |

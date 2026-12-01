@@ -16,7 +16,7 @@ Audit date: 2026-11-30 (UTC). Repository: `github.com/SamarthKamat/AMLBT_PROJECT
 | Statistics | Wilson 95% intervals, exact McNemar on paired outcomes, recomputed | all match |
 | Scorers | self-tests: gold answers score correct, wrong answers wrong, refusals as refusals | pass (v6, v7) |
 | Grounding offline vs live (v4) | live run with the check on | identical outcome on all 176 questions |
-| Tests | `cd backend && python -m pytest -q` | 208 passed (2026-12-01) |
+| Tests | `cd backend && python -m pytest -q` | 210 passed (2026-12-01) |
 | Repository access | signed-out HTTP requests | repository and branch pages: 200. `main` was updated by merging this branch (merge commit 27aa93d, 2026-11-30; final merge after this audit); README on `main` mentions `query_pipeline`. |
 
 ## 2. Experiments (each system run once on a frozen, hashed file)
@@ -29,6 +29,7 @@ Audit date: 2026-11-30 (UTC). Repository: `github.com/SamarthKamat/AMLBT_PROJECT
 | v6 | 40 (authors' AI-assisted bank; 29 + 10 scored) | UDI local, UDI + Gemini, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
 | v7 | 40 (authors' AI-assisted evaluation bank; 29 + 9 scored) | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete |
 | v9 | 120 DataBench questions on six unused business tables (DataBench authors); 119 scored | UDI + Gemini before/after answer shape, + grounding, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete except plain LLM (not completed, not reported) |
+| v10 | 100 DataBench questions on five further unused business tables; 99 scored | UDI + Gemini before/after second round, + grounding, code agent | Gemini 3.5 Flash-Lite | complete |
 | v8 | 42 questions by six contributors P01–P06 (five classmates and one working professional; by the authors' account none had seen UDI; no original collection record); 9 answerable + 26 unanswerable scored, 7 excluded | UDI local ±G, UDI + Gemini ±G, code agent, plain LLM | Gemini 3.5 Flash-Lite | complete (plain LLM resumed with a second project's key after a rate-limit stall; same model and prompt) |
 | Quality checks | 9 unmodified tables + subtle defects in 6 | quality engine | — | complete |
 | Models / forecasting | 4 public datasets | AutoML, forecasting | — | complete |
@@ -50,6 +51,8 @@ plain LLM 6/29 & 9/9 (19 refusals of answerable questions). One code-agent answe
 vs 0.17) is arguably correct under the protocol's wording but scored wrong by the frozen scorer; the reported 25 keeps the scorer's verdict.
 
 **v9 (119 unseen DataBench business-table questions; frozen before any change or run).** UDI + Gemini + pipeline 85/119 [63–79%] before and after the answer-shape step (2/2 discordant, p = 1: the development gain on v4, 37 → 81 of 104, did not transfer); code agent 91/119 [68–83%] (vs UDI 10/4, p = 0.18, not significant); UDI with grounding 66/119 (20/1, p = 2×10⁻⁵). Plain LLM not completed (per-minute token limits on its long prompts; partial cache kept, not scored). One malformed DataBench gold (v9-employee9-08) was excluded before the run. A first attempt was stopped by the daily quota and rerun in full (`V9_PROTOCOL.md`).
+
+**v10 (99 unseen DataBench business-table questions; frozen before the second round of fixes).** UDI + Gemini + pipeline 73/99 before and 74/99 after the second round (2/1, p = 1: again no transfer); code agent 84/99 [77–91%] (vs UDI after 13/3, p = 0.02, significant); UDI with grounding 68/99 (vs without 1/7, p = 0.07; the grounding cost fell from 19 answers on v9 to 6, indicative only because the sets differ). One malformed gold (v10-airline10-14) excluded before the run; a daily-quota stop was resumed from saved answers (`V10_PROTOCOL.md`).
 
 **v8 (9 answerable + 26 unanswerable; participants).** Code agent 9/9 [70–100%] & 23/26 declined; UDI + Gemini + pipeline 3/9 & 18/26, with grounding 2/9 & 23/26 (grounding 5/0 on unanswerable, p = 0.06); UDI local 1/9 & 12/26, with grounding 1/9 & 18/26 (6/0, p = 0.03); plain LLM 0/9 & 26/26 (declined 34 of 35). Code agent vs UDI + Gemini + G on answerable: 7/0, p = 0.016. One code-agent answer (P06-Q01: 343 vs gold 343.775 days) is accepted by the frozen 1% tolerance. Questions were classified (answerable / unanswerable / excluded) and gold answers computed before any run; wording was not changed (`build_v8.py`, `V8_PROTOCOL.md`).
 
