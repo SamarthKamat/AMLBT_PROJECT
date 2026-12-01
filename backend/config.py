@@ -21,6 +21,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip()
 PIPELINE = os.getenv("UDI_PIPELINE", "on").strip().lower() not in ("off", "0", "false")   # verified query pipeline operation offered to the LLM planner
 GROUNDING = os.getenv("UDI_GROUNDING", "on").strip().lower() not in ("off", "0", "false")   # concept-grounding check: clarify instead of substituting
+ANSWER_SHAPE = os.getenv("UDI_ANSWER_SHAPE", "on").lower() not in ("0", "off", "false", "no")
 GEMINI_NARRATION = os.getenv("GEMINI_NARRATION", "on").strip().lower() not in ("off", "0", "false")   # off = plan with Gemini, word answers in Python
 GEMINI_TRANSPORT = os.getenv("GEMINI_TRANSPORT", "sdk").strip().lower()      # sdk | openai (OpenAI-compatible endpoint)
 GEMINI_OPENAI_BASE = os.getenv("GEMINI_OPENAI_BASE", "https://generativelanguage.googleapis.com/v1beta/openai").strip()

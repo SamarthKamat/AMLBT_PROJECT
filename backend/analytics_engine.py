@@ -318,5 +318,7 @@ def compare_groups(vp: ValidatedPlan, ctx: ExecContext) -> Dict[str, Any]:
     horizontal = len(chart_df) > 8 or chart_df[label_col].astype(str).str.len().max() > 12
     charts = [{"type": "bar", "title": f"{measure_label} by {label_col}", "x": label_col, "y": measure_label,
                "data": records(chart_df), "horizontal": bool(horizontal)}]
+    ranking = [v.item() if hasattr(v, "item") else v for v in out[label_col].head(5000).tolist()]
     return make_result("compare_groups", summary, title=f"{measure_label} by {label_col}", metrics=metrics, table=rows,
-                       table_title=f"{measure_label} by {label_col}", charts=charts, limitations=limitations, assumptions=assumptions)
+                       table_title=f"{measure_label} by {label_col}", charts=charts, limitations=limitations, assumptions=assumptions,
+                       ranking=ranking, ranking_ascending=not desc)

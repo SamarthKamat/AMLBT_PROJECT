@@ -1,0 +1,4 @@
+{"id": "v9-telco9-01", "reply": "True", "seconds": 1.168, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-telco9-02", "reply": "False", "seconds": 65.42, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-telco9-03", "reply": "True", "seconds": 63.079, "model": "gemini-3.5-flash-lite"}
+{"id": "v9-telco9-04", "reply": "True", "seconds": 54.21, "model": "gemini-3.5-flash-lite"}

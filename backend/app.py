@@ -32,6 +32,7 @@ from data_profiler import load_dataset
 from data_quality import ALL_ACTIONS, DEFAULT_ACTIONS, assess_quality, clean_dataset, compare_quality, public
 from errors import UDIError
 from executor import execute
+import answer_shape
 from explainer import digest
 from gemini_client import GeminiService
 from ops import Auth, JobQueue, Metrics, RateLimiter
@@ -534,6 +535,14 @@ def create_app(llm: Any = None, store: Optional[SessionStore] = None, planner_mo
             t_exec = time.perf_counter()
             agent = "ML agent" if result["provenance"]["uses_machine_learning"] else "Data Analyst agent"
             trace.append({"agent": agent, "tool": vp.plan.operation, "status": "ok", "seconds": round(t_exec - t_v, 2), "headline": result["summary"][:200]})
+            if config.ANSWER_SHAPE:            # answer in the shape the question asks for (a list of N, yes/no), read off the verified result
+                shape = answer_shape.detect(question)
+                comp = answer_shape.compose(question, shape, vp.plan.operation, result, executed)
+                if comp:
+                    result["metrics"] = {"Answer": comp["answer"], **(result.get("metrics") or {})}
+                    result["assumptions"] = list(result.get("assumptions") or []) + [f"Answer read off the verified result: {comp['note']}"]
+                    shown = "yes" if comp["answer"] is True else "no" if comp["answer"] is False else ", ".join(map(str, comp["answer"])) if isinstance(comp["answer"], list) else str(comp["answer"])
+                    result["summary"] = f"Answer: {shown}. " + (result.get("summary") or "")
             result["business_insights"] = business_insights(result, executed, vp.data, s.ctx.semantics)
             if vp.plan.chart_type:
                 result["preferred_chart"] = vp.plan.chart_type
@@ -564,6 +573,18 @@ def create_app(llm: Any = None, store: Optional[SessionStore] = None, planner_mo
                     "planner": src, "planner_info": pinfo or None, "agent_trace": trace,
                     "timing": {"plan_s": round(t_plan - t0, 2), "execute_s": round(t_exec - t_v, 2), "explain_s": round(t_end - t_exec, 2)}}
         except UDIError as e:
+            if config.ANSWER_SHAPE and e.code == "INSUFFICIENT_DATA" and "No rows remain" in e.message and plan is not None:
+                shape = answer_shape.detect(question)
+                if shape.get("shape") == "boolean" and shape.get("exists"):     # "are there any ...?" with no matching row: the answer is no
+                    from result_formatter import make_result
+                    result = make_result("query_records", f"Answer: no. {e.message}", title="Matching records", metrics={"Answer": False, "Matching records": 0},
+                                         assumptions=["No record satisfies the verified conditions, so the answer to the yes/no question is no."])
+                    executed = plan.model_dump(exclude_none=True)
+                    route.update(status="ok", operation=plan.operation, seconds=round(time.perf_counter() - t0, 2))
+                    s.routing_log.append(route)
+                    _record_turn(s, {"question": question, "status": "ok", "plan": executed, "digest": digest(result)}, src)
+                    return {"type": "answer", "answer": result["summary"], "answer_source": "udi", "explanation_note": None, "plan": executed, "result": result,
+                            "planner": src, "planner_info": pinfo or None, "agent_trace": trace, "timing": {"plan_s": round(time.perf_counter() - t0, 2)}}
             route.update(status="error", error=e.code, seconds=round(time.perf_counter() - t0, 2))
             s.routing_log.append(route)
             _record_turn(s, {"question": question, "status": "error", "plan": plan.model_dump(exclude_none=True) if plan else {}, "error": f"{e.code}: {e.message[:200]}"}, src)
