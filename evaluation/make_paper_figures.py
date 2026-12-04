@@ -370,10 +370,47 @@ def benchmark_figure():
     plt.close(fig)
 
 
+
+def grounding_figure():
+    """Grounding trade-off across sets, from audit.json: accuracy on answerable questions and refusal of unanswerable ones."""
+    a = json.loads((OUT / "audit.json").read_text())
+    acc = []   # (label, without, with) in %
+    s = a["v4"]["systems"]
+    acc.append(("v4", 100 * s["udi-gemini"]["in_scope"]["correct"] / 41, 100 * s["udi-gemini+grounding"]["in_scope"]["correct"] / 41))
+    for st in ("v7", "v8"):
+        s = a[st]["systems"]
+        n = s["udi-gemini"]["answerable"]["n"]
+        acc.append((st, 100 * s["udi-gemini-nogrounding"]["answerable"]["correct"] / n, 100 * s["udi-gemini"]["answerable"]["correct"] / n))
+    for st in ("v9", "v10"):
+        s = a[st]["systems"]
+        acc.append((st, 100 * s["udi-after"]["correct"] / s["udi-after"]["n"], 100 * s["udi-after-grounding"]["correct"] / s["udi-after-grounding"]["n"]))
+    ref = []
+    s = a["v4"]["systems"]
+    ref.append(("v4", 100 * s["udi-gemini"]["near_miss"]["declined"] / 72, 100 * s["udi-gemini+grounding"]["near_miss"]["declined"] / 72))
+    s = a["v8"]["systems"]
+    ref.append(("v8", 100 * s["udi-gemini-nogrounding"]["near_miss"]["refused"] / 26, 100 * s["udi-gemini"]["near_miss"]["refused"] / 26))
+    fig, (x, y) = plt.subplots(1, 2, figsize=(COL, 1.5), gridspec_kw={"width_ratios": [2.6, 1.1]})
+    w = 0.38
+    for ax, rows, title in ((x, acc, "(a) answerable correct"), (y, ref, "(b) unanswerable refused")):
+        idx = range(len(rows))
+        b1 = ax.bar([i - w / 2 for i in idx], [r[1] for r in rows], w, color=NAVY, label="grounding off")
+        b2 = ax.bar([i + w / 2 for i in idx], [r[2] for r in rows], w, color=AMBER, label="grounding on")
+        for bars in (b1, b2):
+            for b_ in bars:
+                ax.text(b_.get_x() + b_.get_width() / 2, b_.get_height() + 1.5, f"{b_.get_height():.0f}", ha="center", va="bottom", fontsize=6.4)
+        ax.set_xticks(list(idx)); ax.set_xticklabels([r[0] for r in rows])
+        ax.set_ylim(0, 112); ax.set_yticks([0, 50, 100]); ax.set_title(title, fontsize=7.2, loc="left")
+    x.legend(loc="upper center", bbox_to_anchor=(0.75, -0.16), ncol=2, frameon=False, fontsize=7.2)
+    fig.subplots_adjust(wspace=0.28)
+    fig.savefig(OUT / "fig_grounding.pdf")
+    import shutil
+    shutil.copy(OUT / "fig_grounding.pdf", ROOT / "report" / "figures" / "fig_grounding.pdf")
+
 if __name__ == "__main__":
     v4_figure()
     example_figure()
     ops_figure()
     benchmark_figure()
     gallery_figure()
+    grounding_figure()
     print("figures written to", OUT)
